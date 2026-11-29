@@ -7,27 +7,27 @@ import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { roMetadata } from '@/lib/ro/metadata'
 import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
+import { formatRoPrice, RO_INTRO_MONTHS, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
 import { SITE_URL } from '@/lib/seo'
 
-const TITLE = 'LeadBuddie RO Pricing | Starter Rs 999, Growth Rs 1,999, Scale Rs 3,999'
+const TITLE = `LeadBuddie RO Pricing | Plans from ${formatRoPrice(RO_PLANS.starter.standard.monthly)} per month`
 const DESCRIPTION =
-  'LeadBuddie RO pricing: Starter is Rs 999 per month. Growth is Rs 1,999 per month for the first 12 months, then Rs 2,499, including the Engineer app. Scale is Rs 3,999 per month for the first 12 months, then Rs 4,999. Yearly plans save 2 months.'
+  'Compare LeadBuddie RO Starter, Growth and Scale. See monthly and yearly prices, the 12-month introductory offer, and service and AMC reminder limits.'
 
 const FAQ = [
   {
-    question: 'How much is LeadBuddie RO Growth?',
-    answer:
-      'Growth is Rs 1,999 per month for the first 12 months, then Rs 2,499 per month. Growth includes the LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone.',
+    question: 'Is there a free trial?',
+    answer: 'New businesses can start with a 30-day free trial.',
   },
   {
-    question: 'How much is LeadBuddie RO Scale?',
+    question: 'When does the introductory offer end for my business?',
     answer:
-      'Scale is Rs 3,999 per month for the first 12 months, then Rs 4,999 per month. It adds 15 engineer logins, 20 campaigns a month, up to 2,000 automatic service and AMC reminders and priority support.',
+      `Eligible Growth and Scale customers get the offer for ${RO_INTRO_MONTHS} months from their first paid billing date. The standard monthly price applies from month ${RO_INTRO_MONTHS + 1}. If you pay yearly upfront, the standard yearly price applies at your next annual renewal. Billing shows your price and the date the standard rate starts before you pay.`,
   },
   {
-    question: 'Is there a yearly price?',
+    question: 'What do the reminder limits cover?',
     answer:
-      'Yes. Pay yearly and get 2 months free: Starter Rs 9,990, Growth Rs 19,990 and Scale Rs 39,990 for the first year, then list yearly prices.',
+      'Service-due and AMC reminders share one allowance each calendar month. Connect WhatsApp to send reminders from LeadBuddie RO. Starter drafts are ready for you to review and send.',
   },
   {
     question: 'Does Growth include the Engineer app?',
@@ -37,7 +37,7 @@ const FAQ = [
   {
     question: 'Do I need WhatsApp?',
     answer:
-      'No. Without WhatsApp the whole flow works manually: customers, service due, booking, engineer assignment, job cards, payments and AMC renewals. Connecting WhatsApp automates reminders, follow-ups and more. WhatsApp conversation charges may apply separately via your Meta account.',
+      'You can manage customers, book visits, assign engineers, record payments and track AMC renewals without WhatsApp. Connect WhatsApp to send reminders and follow-ups. WhatsApp charges may apply separately through your Meta account.',
   },
 ]
 
@@ -97,7 +97,7 @@ export default function LeadbuddieRoPricingPage() {
       </section>
 
       <section id="pricing" className="scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-6xl">
           <Breadcrumb
             items={[
               { label: 'Home', href: '/' },
@@ -106,93 +106,65 @@ export default function LeadbuddieRoPricingPage() {
             ]}
           />
 
-          <table className="mt-6 w-full text-left text-sm">
-            <caption className="pb-3 text-left text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500">
-              Listed LeadBuddie RO prices
-            </caption>
-            <thead>
-              <tr className="border-b border-slate-200 text-slate-950">
-                <th scope="col" className="py-3 pr-4 font-extrabold">Plan</th>
-                <th scope="col" className="py-3 font-extrabold">Price</th>
-              </tr>
-            </thead>
-            <tbody className="text-slate-700">
-              <tr className="border-b border-slate-100">
-                <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Starter</th>
-                <td className="py-4">Rs 999 per month. One owner login for customers, jobs, AMCs and payments.</td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Growth</th>
-                <td className="py-4">Rs 1,999 per month for the first 12 months, then Rs 2,499. Includes the LeadBuddie Engineer app.</td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Scale</th>
-                <td className="py-4">Rs 3,999 per month for the first 12 months, then Rs 4,999.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Yearly</th>
-                <td className="py-4">Pay yearly and get 2 months free. See all plans and what each unlocks on the <Link href="/pricing" className="font-extrabold text-[#087c5a] underline-offset-2 hover:underline">pricing page</Link>.</td>
-              </tr>
-            </tbody>
-          </table>
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-700">
+            The introductory offer is available to eligible Growth and Scale customers for their first {RO_INTRO_MONTHS} paid months.
+            Yearly plans are paid upfront.
+          </p>
 
-          <div className="mt-8 grid gap-4">
-            <article className="rounded-[28px] border border-[#087c5a] bg-[#06271f] p-6 text-white sm:p-8">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9af3c1]">Recommended</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-[-0.04em]">Growth</h2>
-              <p className="mt-3 font-heading text-4xl font-extrabold tracking-[-0.04em]">
-                ₹1,999 <span className="text-base font-semibold text-slate-300">per month</span>
-              </p>
-              <p className="mt-2 text-sm text-[#9af3c1]">Rs 1,999 per month for the first 12 months, then Rs 2,499.</p>
-              <ul className="mt-5 space-y-2 text-sm">
-                {[
-                  'Customer database and Excel import',
-                  'RO purifier and installation records',
-                  'Service schedules, booking and upcoming dues',
-                  'Engineer assignment and digital job cards',
-                  'LeadBuddie Engineer app on the engineer’s phone',
-                  'Job completion, service history and payment tracking',
-                  'AMC tracking and renewals',
-                  'Works manually without WhatsApp',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#67f3bd]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={APP_URL}
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] sm:w-auto"
-              >
-                Sign up and upload your Excel
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </article>
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            {RO_PLAN_LIST.map((plan) => {
+              const rates = plan.offer ?? plan.standard
+              const isGrowth = plan.name === 'Growth'
 
-            <article className="rounded-[28px] border border-slate-200 bg-white p-6 sm:p-8">
-              <h2 className="font-heading text-3xl font-extrabold tracking-[-0.04em] text-slate-950">Scale</h2>
-              <p className="mt-3 font-heading text-4xl font-extrabold tracking-[-0.04em] text-slate-950">
-                ₹3,999 <span className="text-base font-semibold text-slate-500">per month</span>
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                More engineers and numbers, 20 campaigns a month, up to 2,000 automatic reminders, Buddie-drafted payment reminders and priority support.
-              </p>
-              <a
-                href={APP_URL}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 px-5 py-3.5 text-sm font-extrabold text-slate-900 sm:w-auto"
-              >
-                Sign up for Scale
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </article>
+              return (
+                <article
+                  key={plan.name}
+                  className={`flex flex-col rounded-[28px] border p-6 sm:p-8 ${isGrowth ? 'border-[#087c5a] bg-[#06271f] text-white' : 'border-slate-200 bg-white text-slate-950'}`}
+                >
+                  <h2 className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{plan.name}</h2>
+                  <dl className="mt-5 space-y-4 text-sm">
+                    <div>
+                      <dt className="font-semibold">Monthly billing</dt>
+                      <dd className="mt-1">
+                        <strong className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{formatRoPrice(rates.monthly)}</strong> / month
+                        {plan.offer && <span className="block opacity-85">First {RO_INTRO_MONTHS} months, then {formatRoPrice(plan.standard.monthly)} / month</span>}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold">Yearly billing</dt>
+                      <dd className="mt-1">
+                        <strong className="font-heading text-2xl font-extrabold tracking-[-0.04em]">{formatRoPrice(rates.yearly)}</strong> / year
+                        {plan.offer && <span className="block opacity-85">First year, then {formatRoPrice(plan.standard.yearly)} / year</span>}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className={`mt-5 border-t pt-5 text-sm font-bold ${isGrowth ? 'border-white/20 text-[#9af3c1]' : 'border-slate-200 text-[#087c5a]'}`}>
+                    {roReminderAllowance(plan.reminders)}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-sm">
+                    {plan.features.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isGrowth ? 'text-[#67f3bd]' : 'text-[#087c5a]'}`} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-7">
+                    <a
+                      href={APP_URL}
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-extrabold ${isGrowth ? 'bg-[#67f3bd] text-[#06271f]' : 'border border-slate-300 text-slate-900'}`}
+                    >
+                      Get started with {plan.name}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              )
+            })}
           </div>
 
-          <p className="mt-6 text-sm leading-relaxed text-slate-600">
-            Need a smaller start? Starter is Rs 999 per month for one owner login. Growth is the plan for an RO service centre with engineers.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-500">
-            WhatsApp conversation charges may apply separately via your Meta account. You can use LeadBuddie RO fully without connecting WhatsApp.
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Service and AMC reminders share a monthly allowance. WhatsApp message charges may apply separately through your Meta account.
           </p>
           <p className="mt-6 text-sm text-slate-600">
             Support: <a className="font-bold text-[#087c5a]" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>

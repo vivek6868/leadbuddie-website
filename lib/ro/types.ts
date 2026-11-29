@@ -72,15 +72,12 @@ export type RoCopy = {
   growthPoints: string[]
   growthCta: string
   scaleName: string
-  scalePrice: string
-  scalePeriod: string
+  scaleTimeline: RoCopy['growthTimeline']
   scaleKicker: string
   scaleCopy: string
   scalePoints: string[]
   scaleCta: string
   starterNote: string
-  annualLead: string
-  annualCta: string
   pricingNote: string
   guidesEyebrow: string
   guidesTitle: string

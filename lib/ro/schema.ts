@@ -1,40 +1,28 @@
 import { SITE_URL } from '@/lib/seo'
-import { SUPPORT_EMAIL } from '@/lib/ro/paths'
+import { RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
+import { formatRoPrice, RO_INTRO_MONTHS, RO_PLAN_LIST } from '@/lib/ro/pricing'
 import type { RoFaq } from '@/lib/ro/types'
 
-/** Listed RO prices. No yearly figure — that discount is quoted by the team. */
 export function roPriceOffers(url: string) {
-  return [
-    {
-      '@type': 'Offer',
-      name: 'Growth',
-      price: '1999',
-      priceCurrency: 'INR',
-      url,
-      availability: 'https://schema.org/InStock',
-      description:
-        'Rs 1,999 per month for the first 12 months, then Rs 2,499. Includes the LeadBuddie Engineer app. Yearly plans save 2 months.',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Scale',
-      price: '3999',
-      priceCurrency: 'INR',
-      url,
-      availability: 'https://schema.org/InStock',
-      description:
-        'Rs 3,999 per month for the first 12 months, then Rs 4,999. More engineers and numbers, 20 campaigns a month and priority support.',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Starter',
-      price: '999',
-      priceCurrency: 'INR',
-      url,
-      availability: 'https://schema.org/InStock',
-      description: 'Rs 999 per month. One owner login for customers, jobs, AMCs and payments.',
-    },
-  ]
+  return RO_PLAN_LIST.flatMap((plan) =>
+    (['monthly', 'yearly'] as const).map((cycle) => {
+      const price = (plan.offer ?? plan.standard)[cycle]
+      const unit = cycle === 'monthly' ? 'month' : 'year'
+      const introductoryPeriod = cycle === 'monthly' ? `first ${RO_INTRO_MONTHS} paid months` : 'first year paid upfront'
+
+      return {
+        '@type': 'Offer',
+        name: `${plan.name} ${cycle} plan`,
+        price: String(price),
+        priceCurrency: 'INR',
+        url,
+        availability: 'https://schema.org/InStock',
+        description: plan.offer
+          ? `${formatRoPrice(price)} per ${unit} for the ${introductoryPeriod} for eligible customers, then ${formatRoPrice(plan.standard[cycle])} per ${unit}.`
+          : `${formatRoPrice(price)} per ${unit}.`,
+      }
+    }),
+  )
 }
 
 const FEATURES = [
@@ -79,7 +67,7 @@ export function leadbuddieRoSoftwareSchema(opts: {
       audienceType: 'Indian residential RO dealers, installers, service centres and AMC businesses',
       geographicArea: { '@type': 'Country', name: 'India' },
     },
-    offers: roPriceOffers(`${SITE_URL}${opts.path}`),
+    offers: roPriceOffers(`${SITE_URL}${RO_PRICING_PATH}`),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }
 }

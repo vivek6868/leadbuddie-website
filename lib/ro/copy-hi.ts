@@ -1,3 +1,4 @@
+import { formatRoPrice, RO_INTRO_MONTHS, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -5,6 +6,17 @@ import {
   RO_EXCEL_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
+
+const starterPrice = formatRoPrice(RO_PLANS.starter.standard.monthly)
+const counts = {
+  starter: RO_PLANS.starter.reminders.count.toLocaleString('en-IN'),
+  growth: RO_PLANS.growth.reminders.count.toLocaleString('en-IN'),
+  scale: RO_PLANS.scale.reminders.count.toLocaleString('en-IN'),
+}
+const timeline = ({ offer, standard }: typeof RO_PLANS.growth | typeof RO_PLANS.scale) => [
+  { when: `भुगतान के पहले ${RO_INTRO_MONTHS} महीने`, price: formatRoPrice(offer.monthly), detail: 'प्रति माह' },
+  { when: `${RO_INTRO_MONTHS} महीने के बाद`, price: formatRoPrice(standard.monthly), detail: 'प्रति माह' },
+]
 
 export const roCopyHi: RoCopy = {
   eyebrow: 'भारतीय RO डीलर, इंस्टॉलर और सर्विस सेंटर के लिए',
@@ -134,18 +146,15 @@ export const roCopyHi: RoCopy = {
   jobCardTitle: 'डिजिटल जॉब कार्ड पर',
   jobCardItems: ['ग्राहक और पता', 'एरिया और फ़ोन', 'प्यूरीफायर मॉडल', 'विज़िट किस लिए है'],
   pricingEyebrow: 'LeadBuddie RO कीमत',
-  pricingTitle: 'Growth से शुरू करें। पहला महीना मुफ़्त है।',
-  pricingLede:
-    'साइन अप के बाद Growth पहला महीना मुफ़्त है, फिर ₹1,999 प्रति माह। इसमें ग्राहक रिकॉर्ड, सर्विस का काम और LeadBuddie Engineer ऐप शामिल है। यह ऑफ़र LeadBuddie RO के लिए है।',
-  priceListLabel: 'LeadBuddie RO की आधिकारिक कीमत सूची',
+  pricingTitle: 'LeadBuddie RO के प्लान देखें',
+  pricingLede: 'पात्र ग्राहकों को Growth और Scale पर शुरुआती कीमत मिलती है। ऑफ़र पहले भुगतान से शुरू होता है।',
+  priceListLabel: 'सालाना कीमतें और रिमाइंडर की सीमा देखें',
   growthName: 'Growth',
   growthKicker: 'RO सर्विस सेंटर के लिए प्लान',
-  growthTimeline: [
-    { when: 'पहला महीना', price: '₹0', detail: 'साइन अप के बाद मुफ़्त' },
-    { when: 'उसके बाद', price: '₹1,999', detail: 'प्रति माह' },
-  ],
+  growthTimeline: timeline(RO_PLANS.growth),
   growthIncludes: 'Growth पर आप क्या चलाते हैं',
   growthPoints: [
+    `हर महीने सर्विस और AMC के कुल ${counts.growth} ऑटोमैटिक रिमाइंडर`,
     'ग्राहक डेटाबेस और Excel इम्पोर्ट',
     'RO प्यूरीफायर और इंस्टॉलेशन रिकॉर्ड',
     'सर्विस शेड्यूल और आने वाली ड्यू',
@@ -158,22 +167,16 @@ export const roCopyHi: RoCopy = {
   ],
   growthCta: 'Growth शुरू करें और Excel अपलोड करें',
   scaleName: 'Scale',
-  scalePrice: '₹3,999',
-  scalePeriod: 'प्रति माह',
-  scaleKicker: 'Water-treatment Autopilot',
-  scaleCopy:
-    'Scale उस ऑफिस के लिए है जो फॉलो-अप खुद नहीं करना चाहता। Autopilot उन्हीं ग्राहक, सर्विस और AMC रिकॉर्ड पर काम करता है।',
+  scaleTimeline: timeline(RO_PLANS.scale),
+  scaleKicker: 'बढ़ती टीम के लिए',
+  scaleCopy: 'Scale में Growth की सभी सुविधाएँ, ज़्यादा इंजीनियर लॉगिन और रिमाइंडर की ज़्यादा सीमा मिलती है।',
   scalePoints: [
-    'AMC रिन्यूअल का पीछा',
-    'ग्राहक के जवाब से सर्विस बुक करना',
-    'इंजीनियर असाइन करना',
-    'पेमेंट का फॉलो-अप',
+    `हर महीने सर्विस और AMC के कुल ${counts.scale} ऑटोमैटिक रिमाइंडर`,
+    'Buddie पेमेंट रिमाइंडर के ड्राफ़्ट बनाता है, जिन्हें आपकी टीम मंज़ूर कर सकती है',
+    'प्राथमिकता वाला सपोर्ट',
   ],
   scaleCta: 'Scale के लिए साइन अप करें',
-  starterNote:
-    'छोटी शुरुआत चाहिए? Starter ₹1,499 प्रति माह है। सर्विस रिकॉर्ड, Engineer ऐप और AMC तारीख एक जगह चाहने वाले RO डीलर के लिए हम Growth रखते हैं।',
-  annualLead: 'सालाना भुगतान पर और छूट —',
-  annualCta: 'हमारी टीम से बात करें',
+  starterNote: `Starter ${starterPrice} प्रति माह है। इसमें हर महीने सर्विस और AMC के कुल ${counts.starter} रिमाइंडर ड्राफ़्ट मिलते हैं।`,
   pricingNote:
     'WhatsApp बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है। WhatsApp जोड़े बिना भी LeadBuddie RO पूरा चलता है।',
   guidesEyebrow: 'गाइड',
@@ -214,9 +217,8 @@ export const roCopyHi: RoCopy = {
         'हाँ। app.leadbuddie.com पर साइन अप करें और जो ग्राहक Excel आप पहले से रखते हैं, उसे अपलोड करें। जिन कॉलम की ज़रूरत है, उनकी नमूना फ़ाइल Excel गाइड पर है।',
     },
     {
-      question: 'क्या पहला महीना मुफ़्त है?',
-      answer:
-        'हाँ। साइन अप के बाद Growth पहला महीना मुफ़्त है, फिर ₹1,999 प्रति माह। सालाना भुगतान पर और छूट — हमारी टीम से बात करें।',
+      question: 'क्या मुफ़्त ट्रायल है?',
+      answer: 'नए कारोबार 30 दिन का मुफ़्त ट्रायल पा सकते हैं। पात्र ग्राहकों के लिए शुरुआती ऑफ़र पहले भुगतान से शुरू होता है।',
     },
     {
       question: 'सपोर्ट से कैसे बात करें?',
@@ -230,12 +232,12 @@ export const roCopyHi: RoCopy = {
     {
       question: 'Scale क्या जोड़ता है?',
       answer:
-        'Scale ₹3,999 प्रति माह है। Water-treatment Autopilot रिन्यूअल का पीछा करता है, ग्राहक के जवाब से सर्विस बुक करता है, इंजीनियर असाइन करता है और पेमेंट का फॉलो-अप करता है। LeadBuddie Engineer ऐप Growth में पहले से है।',
+        `Scale में ज़्यादा इंजीनियर लॉगिन और हर महीने सर्विस और AMC के कुल ${counts.scale} ऑटोमैटिक रिमाइंडर मिलते हैं। Buddie आपकी टीम की मंज़ूरी के लिए पेमेंट रिमाइंडर के ड्राफ़्ट भी बनाता है।`,
     },
   ],
   supportLabel: 'सपोर्ट ईमेल',
   finalEyebrow: 'जो फ़ाइल आपके पास है, उसी से शुरू करें',
   finalTitle: 'ग्राहक Excel अपलोड करें और सर्विस लिस्ट खोलें।',
-  finalLede: 'LeadBuddie RO के लिए साइन अप करें। Growth पहला महीना मुफ़्त है। नोटिफिकेशन चाहिए तब तक WhatsApp रुक सकता है।',
+  finalLede: '30 दिन के मुफ़्त ट्रायल के लिए साइन अप करें। रिमाइंडर भेजने के लिए तैयार होने पर WhatsApp जोड़ें।',
   finalCta: 'साइन अप करें और Excel अपलोड करें',
 }
