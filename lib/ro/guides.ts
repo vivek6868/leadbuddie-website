@@ -1,3 +1,4 @@
+import { formatRoPrice, RO_INTRO_MONTHS, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoGuideContent } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -100,11 +101,11 @@ export const amcGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'Growth is the plan most RO service centres start on. It is free for the first month after signup, then ₹1,999 per month. Growth includes the LeadBuddie Engineer app, so field engineers see assigned jobs, digital job cards and job completion on their phone. On Growth your team works the renewal list. Pay yearly for a further discount — talk to our team.',
+      text: 'Growth includes the LeadBuddie Engineer app, so field engineers see assigned jobs, digital job cards and job completion on their phone. Connect WhatsApp to send automatic service and AMC reminders within your plan’s monthly allowance.',
     },
     {
       type: 'p',
-      text: 'Scale is ₹3,999 per month. Water-treatment Autopilot chases renewals, books a service from a customer reply, assigns the engineer and follows up on payment. Your team handles what Autopilot cannot close. A smaller Starter plan is ₹1,499 per month if you want a lighter start.',
+      text: 'Scale includes a larger monthly allowance for automatic service and AMC reminders. Buddie also drafts payment reminders for your team to approve.',
     },
     {
       type: 'h2',
@@ -134,7 +135,7 @@ export const amcGuide: RoGuideContent = {
     {
       question: 'How much is LeadBuddie RO for AMC renewals?',
       answer:
-        'Growth is free for the first month after signup, then ₹1,999 per month, including the LeadBuddie Engineer app. Scale, with Autopilot for renewals, booking, engineer assignment and payment follow-up, is ₹3,999 per month. Pay yearly for a further discount — talk to our team.',
+        `From ${formatRoPrice(RO_PLANS.starter.standard.monthly)} per month for Starter, with monthly and yearly billing available. Growth and Scale have ${RO_INTRO_MONTHS}-month introductory pricing for eligible customers.`,
     },
   ],
   related: relatedExcept(RO_AMC_PATH),
@@ -206,7 +207,7 @@ export const serviceDueGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'Connecting WhatsApp automates reminders, follow-ups and more. Conversation charges may apply separately via your Meta account. On Scale (₹3,999 per month), water-treatment Autopilot can book a service from a customer reply, assign the engineer, follow up on payment, and chase AMC renewals.',
+      text: 'Connect WhatsApp to send reminder drafts on Starter or automatic reminders on Growth and Scale. Service-due and AMC reminders share one monthly allowance. WhatsApp charges may apply separately through your Meta account.',
     },
     {
       type: 'h2',
@@ -215,7 +216,7 @@ export const serviceDueGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'You do not need a fresh register. Download the sample customer sheet, line your columns up, and upload the file when you sign up. Growth is free for the first month after signup, then ₹1,999 per month. Starter, if you want a smaller plan, is ₹1,499 per month. Pay yearly for a further discount — talk to our team.',
+      text: 'Download the sample customer sheet, line your columns up, and upload the file when you sign up.',
     },
     {
       type: 'p',
@@ -332,7 +333,7 @@ export const excelGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'Without WhatsApp that flow works manually. Connecting WhatsApp automates reminders, follow-ups and more. Conversation charges may apply separately via your Meta account. Growth also includes the LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone. On Scale, Autopilot can chase renewals, book a service from a customer reply, assign the engineer and follow up on payment.',
+      text: 'Without WhatsApp that flow works manually. Connecting WhatsApp automates reminders, follow-ups and more. Conversation charges may apply separately via your Meta account. Growth also includes the LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone. Scale includes a larger monthly allowance for automatic service and AMC reminders and drafts payment reminders for your team to approve.',
     },
     {
       type: 'h2',
@@ -341,7 +342,7 @@ export const excelGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'Growth is free for the first month after signup, then ₹1,999 per month. Scale is ₹3,999 per month. Starter, a smaller option, is ₹1,499 per month. Pay yearly for a further discount — talk to our team. Support is hello@hutliv.com — write if the sheet will not upload and say which column is causing trouble.',
+      text: `From ${formatRoPrice(RO_PLANS.starter.standard.monthly)} per month for Starter, with yearly billing available. Write to ${SUPPORT_EMAIL} if the sheet will not upload and tell us which column is causing trouble.`,
     },
   ],
   faq: [

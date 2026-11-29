@@ -324,10 +324,15 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
             <article className="flex flex-col rounded-[28px] border border-slate-200 bg-white p-6 sm:p-8">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#087c5a]">{copy.scaleKicker}</p>
               <h3 className="mt-3 font-heading text-3xl font-extrabold tracking-[-0.04em] text-slate-950">{copy.scaleName}</h3>
-              <p className="mt-3 font-heading text-4xl font-extrabold tracking-[-0.04em] text-slate-950">
-                {copy.scalePrice}{' '}
-                <span className="text-base font-semibold text-slate-500">{copy.scalePeriod}</span>
-              </p>
+              <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+                {copy.scaleTimeline.map((step) => (
+                  <li key={step.when} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#087c5a]">{step.when}</p>
+                    <p className="mt-2 font-heading text-3xl font-extrabold tracking-[-0.04em] text-slate-950">{step.price}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-700">{step.detail}</p>
+                  </li>
+                ))}
+              </ol>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">{copy.scaleCopy}</p>
               <ul className="mt-5 space-y-2">
                 {copy.scalePoints.map((item) => (
@@ -349,12 +354,6 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
             </article>
           </div>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">{copy.starterNote}</p>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
-            {copy.annualLead}{' '}
-            <Link href="/contact" className="font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
-              {copy.annualCta}
-            </Link>
-          </p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-500">{copy.pricingNote}</p>
         </div>
       </section>

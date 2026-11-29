@@ -4,6 +4,8 @@ import { PricingGrid } from '@/components/pricing/PricingGrid'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { breadcrumbSchema, SITE_URL } from '@/lib/seo'
 import { PRICING_PLANS } from '@/lib/constants'
+import { RO_PRICING_PATH } from '@/lib/ro/paths'
+import { formatRoPrice, RO_INTRO_MONTHS, RO_PLAN_LIST } from '@/lib/ro/pricing'
 
 export const metadata: Metadata = {
   title: 'Pricing — LeadBuddie AI Sales Employee for WhatsApp',
@@ -66,18 +68,21 @@ export default function PricingPage() {
         <div className="mx-auto max-w-3xl rounded-[28px] border border-[#bcebd8] bg-[#e9faf3] p-6 sm:p-8">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">LeadBuddie RO</p>
           <h2 id="leadbuddie-ro-pricing" className="mt-3 font-heading text-2xl font-extrabold tracking-[-0.04em] text-slate-950 sm:text-3xl">
-            RO dealers have a separate price list
+            Plans for RO dealers and service centres
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-700">
-            The plans above are unchanged. LeadBuddie RO, for water-purifier dealers and service centres, is listed on its own page.
+            LeadBuddie RO includes customer records, service jobs and AMC tracking. Growth and Scale introductory prices apply to eligible customers.
           </p>
           <ul className="mt-4 space-y-2 text-sm font-semibold text-slate-800">
-            <li>Growth: free for the first month after signup, then Rs 1,999 per month. Includes the LeadBuddie Engineer app.</li>
-            <li>Scale: Rs 3,999 per month.</li>
-            <li>Pay yearly for a further discount — talk to our team.</li>
+            {RO_PLAN_LIST.map((plan) => (
+              <li key={plan.name}>
+                {plan.name} · {formatRoPrice((plan.offer ?? plan.standard).monthly)}/month
+                {plan.offer && ` for the first ${RO_INTRO_MONTHS} paid months, then ${formatRoPrice(plan.standard.monthly)}/month`}
+              </li>
+            ))}
           </ul>
-          <a href="/ro/pricing" className="mt-5 inline-flex text-sm font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
-            LeadBuddie RO price list
+          <a href={RO_PRICING_PATH} className="mt-5 inline-flex text-sm font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
+            See yearly prices and reminder limits
           </a>
         </div>
       </section>
