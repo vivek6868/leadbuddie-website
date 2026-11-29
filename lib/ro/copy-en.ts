@@ -1,3 +1,4 @@
+import { formatRoPrice, RO_INTRO_MONTHS, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -5,6 +6,17 @@ import {
   RO_EXCEL_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
+
+const starterPrice = formatRoPrice(RO_PLANS.starter.standard.monthly)
+const counts = {
+  starter: RO_PLANS.starter.reminders.count.toLocaleString('en-IN'),
+  growth: RO_PLANS.growth.reminders.count.toLocaleString('en-IN'),
+  scale: RO_PLANS.scale.reminders.count.toLocaleString('en-IN'),
+}
+const timeline = ({ offer, standard }: typeof RO_PLANS.growth | typeof RO_PLANS.scale) => [
+  { when: `First ${RO_INTRO_MONTHS} paid months`, price: formatRoPrice(offer.monthly), detail: 'Per month' },
+  { when: `After ${RO_INTRO_MONTHS} months`, price: formatRoPrice(standard.monthly), detail: 'Per month' },
+]
 
 export const roCopyEn: RoCopy = {
   eyebrow: 'For Indian RO dealers, installers and service centres',
@@ -134,18 +146,15 @@ export const roCopyEn: RoCopy = {
   jobCardTitle: 'On the digital job card',
   jobCardItems: ['Customer and address', 'Area and phone', 'Purifier model', 'What the visit is for'],
   pricingEyebrow: 'LeadBuddie RO pricing',
-  pricingTitle: 'Start on Growth. The first month is free.',
-  pricingLede:
-    'Growth is free for the first month after signup, then ₹1,999 per month. It includes the customer records, the service flow and the LeadBuddie Engineer app. This offer is for LeadBuddie RO.',
-  priceListLabel: 'Official LeadBuddie RO price list',
+  pricingTitle: 'Compare LeadBuddie RO plans',
+  pricingLede: 'Growth and Scale have introductory pricing for eligible customers. The offer starts with your first paid bill.',
+  priceListLabel: 'See yearly prices and reminder limits',
   growthName: 'Growth',
   growthKicker: 'The plan for an RO service centre',
-  growthTimeline: [
-    { when: 'First month', price: '₹0', detail: 'Free after signup' },
-    { when: 'Then', price: '₹1,999', detail: 'Per month' },
-  ],
+  growthTimeline: timeline(RO_PLANS.growth),
   growthIncludes: 'What you run on Growth',
   growthPoints: [
+    `${counts.growth} automatic service and AMC reminders per month, combined`,
     'Customer database and Excel import',
     'RO purifier and installation records',
     'Service schedules and upcoming dues',
@@ -158,22 +167,16 @@ export const roCopyEn: RoCopy = {
   ],
   growthCta: 'Start Growth and upload Excel',
   scaleName: 'Scale',
-  scalePrice: '₹3,999',
-  scalePeriod: 'per month',
-  scaleKicker: 'Water-treatment Autopilot',
-  scaleCopy:
-    'Scale is for the office that wants the chasing done. Autopilot works on top of the same customer, service and AMC records.',
+  scaleTimeline: timeline(RO_PLANS.scale),
+  scaleKicker: 'More room for a growing team',
+  scaleCopy: 'Scale includes everything in Growth, with more engineer logins and a larger reminder allowance.',
   scalePoints: [
-    'Chase AMC renewals',
-    'Book a service from a customer reply',
-    'Assign the engineer',
-    'Follow up on payment',
+    `${counts.scale} automatic service and AMC reminders per month, combined`,
+    'Buddie drafts payment reminders for your team to approve',
+    'Priority support',
   ],
   scaleCta: 'Sign up for Scale',
-  starterNote:
-    'Need a smaller start? Starter is ₹1,499 per month. Growth is the plan we set up for RO dealers who want the service records, the Engineer app and AMC dates in one place.',
-  annualLead: 'Pay yearly for a further discount —',
-  annualCta: 'talk to our team',
+  starterNote: `Starter is ${starterPrice} per month and includes ${counts.starter} service and AMC reminder drafts per month.`,
   pricingNote:
     'WhatsApp conversation charges may apply separately via your Meta account. You can use LeadBuddie RO fully without connecting WhatsApp.',
   guidesEyebrow: 'Practical guides',
@@ -214,9 +217,8 @@ export const roCopyEn: RoCopy = {
         'Yes. Sign up at app.leadbuddie.com and upload the customer Excel you already use. A sample file, with the columns we expect, is on the Excel guide.',
     },
     {
-      question: 'Is the first month free?',
-      answer:
-        'Yes. Growth is free for the first month after signup, then ₹1,999 per month. Pay yearly for a further discount — talk to our team.',
+      question: 'Is there a free trial?',
+      answer: 'New businesses start with a 30-day free trial. The introductory offer starts with your first paid bill if you are eligible.',
     },
     {
       question: 'How do I contact support?',
@@ -230,13 +232,12 @@ export const roCopyEn: RoCopy = {
     {
       question: 'What does Scale add?',
       answer:
-        'Scale is ₹3,999 per month. Water-treatment Autopilot chases renewals, books a service from a customer reply, assigns the engineer and follows up on payment. Growth already includes the LeadBuddie Engineer app.',
+        `Scale gives you more engineer logins and ${counts.scale} automatic service and AMC reminders per month, combined. Buddie also drafts payment reminders for your team to approve.`,
     },
   ],
   supportLabel: 'Email support',
   finalEyebrow: 'Start from the file you have',
   finalTitle: 'Upload your customer Excel and open the service list.',
-  finalLede:
-    'Sign up for LeadBuddie RO. Growth is free for the first month. WhatsApp can wait until you want notifications.',
+  finalLede: 'Sign up for a 30-day free trial. Connect WhatsApp when you are ready to send reminders.',
   finalCta: 'Sign up and upload your Excel',
 }

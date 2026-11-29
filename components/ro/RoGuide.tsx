@@ -3,7 +3,7 @@ import { ArrowRight, Download } from 'lucide-react'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { AmcListMock, CustomerListMock, EngineerPhoneMock, ExcelUploadMock, ServiceDueMock } from '@/components/ro/RoMocks'
-import { APP_URL, RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_PATH, RO_PATH, RO_TEMPLATE_CSV, RO_TEMPLATE_XLSX, RO_UPDATED } from '@/lib/ro/paths'
+import { APP_URL, RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_PATH, RO_PATH, RO_PRICING_PATH, RO_TEMPLATE_CSV, RO_TEMPLATE_XLSX, RO_UPDATED } from '@/lib/ro/paths'
 import type { RoGuideContent } from '@/lib/ro/types'
 import { visualsEn } from '@/lib/ro/visuals'
 
@@ -160,7 +160,11 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
           <div className="mt-12 rounded-[28px] bg-[#06271f] p-6 text-white sm:p-8">
             <h2 className="font-heading text-2xl font-extrabold tracking-[-0.04em]">Start with the customer file you have.</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Growth is free for the first month after signup, then ₹1,999 per month. Pay yearly for a further discount — talk to our team. WhatsApp can wait.
+              New businesses can start with a 30-day free trial.{' '}
+              <Link href={RO_PRICING_PATH} className="font-bold text-[#9af3c1] underline underline-offset-2">
+                Compare monthly and yearly prices
+              </Link>
+              .
             </p>
             <a
               href={APP_URL}
