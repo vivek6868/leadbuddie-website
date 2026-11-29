@@ -13,7 +13,7 @@ export function roPriceOffers(url: string) {
       url,
       availability: 'https://schema.org/InStock',
       description:
-        'Free for the first month after signup, then Rs 1,999 per month. Includes the LeadBuddie Engineer app. Pay yearly for a further discount — talk to the team.',
+        'Rs 1,999 per month for the first 12 months, then Rs 2,499. Includes the LeadBuddie Engineer app. Yearly plans save 2 months.',
     },
     {
       '@type': 'Offer',
@@ -23,16 +23,16 @@ export function roPriceOffers(url: string) {
       url,
       availability: 'https://schema.org/InStock',
       description:
-        'Rs 3,999 per month. Water-treatment Autopilot: chase renewals, book service from a customer reply, assign the engineer, and follow up on payment.',
+        'Rs 3,999 per month for the first 12 months, then Rs 4,999. More engineers and numbers, 20 campaigns a month and priority support.',
     },
     {
       '@type': 'Offer',
       name: 'Starter',
-      price: '1499',
+      price: '999',
       priceCurrency: 'INR',
       url,
       availability: 'https://schema.org/InStock',
-      description: 'Smaller plan at Rs 1,499 per month.',
+      description: 'Rs 999 per month. One owner login for customers, jobs, AMCs and payments.',
     },
   ]
 }

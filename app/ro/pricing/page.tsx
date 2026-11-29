@@ -9,25 +9,25 @@ import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
 import { SITE_URL } from '@/lib/seo'
 
-const TITLE = 'LeadBuddie RO Pricing | Rs 1,999 per month after a free month'
+const TITLE = 'LeadBuddie RO Pricing | Starter Rs 999, Growth Rs 1,999, Scale Rs 3,999'
 const DESCRIPTION =
-  'LeadBuddie RO pricing: Growth is free for the first month, then Rs 1,999 per month, including the Engineer app. Scale is Rs 3,999 per month. Pay yearly for a further discount — talk to our team.'
+  'LeadBuddie RO pricing: Starter is Rs 999 per month. Growth is Rs 1,999 per month for the first 12 months, then Rs 2,499, including the Engineer app. Scale is Rs 3,999 per month for the first 12 months, then Rs 4,999. Yearly plans save 2 months.'
 
 const FAQ = [
   {
     question: 'How much is LeadBuddie RO Growth?',
     answer:
-      'Growth is free for the first month after signup, then Rs 1,999 per month. Growth includes the LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone.',
+      'Growth is Rs 1,999 per month for the first 12 months, then Rs 2,499 per month. Growth includes the LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone.',
   },
   {
     question: 'How much is LeadBuddie RO Scale?',
     answer:
-      'Scale is Rs 3,999 per month. Water-treatment Autopilot chases renewals, books a service from a customer reply, assigns the engineer and follows up on payment.',
+      'Scale is Rs 3,999 per month for the first 12 months, then Rs 4,999 per month. It adds 15 engineer logins, 20 campaigns a month, up to 2,000 automatic service and AMC reminders and priority support.',
   },
   {
     question: 'Is there a yearly price?',
     answer:
-      'Pay yearly for a further discount — talk to our team. A yearly figure is not published on this page.',
+      'Yes. Pay yearly and get 2 months free: Starter Rs 9,990, Growth Rs 19,990 and Scale Rs 39,990 for the first year, then list yearly prices.',
   },
   {
     question: 'Does Growth include the Engineer app?',
@@ -118,22 +118,20 @@ export default function LeadbuddieRoPricingPage() {
             </thead>
             <tbody className="text-slate-700">
               <tr className="border-b border-slate-100">
+                <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Starter</th>
+                <td className="py-4">Rs 999 per month. One owner login for customers, jobs, AMCs and payments.</td>
+              </tr>
+              <tr className="border-b border-slate-100">
                 <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Growth</th>
-                <td className="py-4">Free for the first month after signup, then Rs 1,999 per month. Includes the LeadBuddie Engineer app.</td>
+                <td className="py-4">Rs 1,999 per month for the first 12 months, then Rs 2,499. Includes the LeadBuddie Engineer app.</td>
               </tr>
               <tr className="border-b border-slate-100">
                 <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Scale</th>
-                <td className="py-4">Rs 3,999 per month.</td>
+                <td className="py-4">Rs 3,999 per month for the first 12 months, then Rs 4,999.</td>
               </tr>
               <tr>
                 <th scope="row" className="py-4 pr-4 align-top font-extrabold text-slate-950">Yearly</th>
-                <td className="py-4">
-                  Pay yearly for a further discount —{' '}
-                  <Link href="/contact" className="font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
-                    talk to our team
-                  </Link>
-                  .
-                </td>
+                <td className="py-4">Pay yearly and get 2 months free. See all plans and what each unlocks on the <Link href="/pricing" className="font-extrabold text-[#087c5a] underline-offset-2 hover:underline">pricing page</Link>.</td>
               </tr>
             </tbody>
           </table>
@@ -145,7 +143,7 @@ export default function LeadbuddieRoPricingPage() {
               <p className="mt-3 font-heading text-4xl font-extrabold tracking-[-0.04em]">
                 ₹1,999 <span className="text-base font-semibold text-slate-300">per month</span>
               </p>
-              <p className="mt-2 text-sm text-[#9af3c1]">Free for the first month after signup, then Rs 1,999 per month.</p>
+              <p className="mt-2 text-sm text-[#9af3c1]">Rs 1,999 per month for the first 12 months, then Rs 2,499.</p>
               <ul className="mt-5 space-y-2 text-sm">
                 {[
                   'Customer database and Excel import',
@@ -178,7 +176,7 @@ export default function LeadbuddieRoPricingPage() {
                 ₹3,999 <span className="text-base font-semibold text-slate-500">per month</span>
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Water-treatment Autopilot: chase renewals, book a service from a customer reply, assign the engineer, and follow up on payment.
+                More engineers and numbers, 20 campaigns a month, up to 2,000 automatic reminders, Buddie-drafted payment reminders and priority support.
               </p>
               <a
                 href={APP_URL}
@@ -191,14 +189,7 @@ export default function LeadbuddieRoPricingPage() {
           </div>
 
           <p className="mt-6 text-sm leading-relaxed text-slate-600">
-            Need a smaller start? Starter is Rs 1,499 per month. Growth is the plan for an RO service centre.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-700">
-            Pay yearly for a further discount —{' '}
-            <Link href="/contact" className="font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
-              talk to our team
-            </Link>
-            .
+            Need a smaller start? Starter is Rs 999 per month for one owner login. Growth is the plan for an RO service centre with engineers.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-500">
             WhatsApp conversation charges may apply separately via your Meta account. You can use LeadBuddie RO fully without connecting WhatsApp.
