@@ -153,8 +153,16 @@ export default function TermsPage() {
 
             <h3 className="text-lg font-bold text-text-primary mb-2 mt-4">6.3 Payment Processing</h3>
             <p className="text-text-secondary mb-4 leading-relaxed">
-              Payments are processed through secure third-party payment processors. You agree to provide accurate 
-              payment information and authorize us to charge your payment method for all fees.
+              Payments are processed through secure third-party payment processors (such as Razorpay and Cashfree).
+              You agree to provide accurate payment information and authorize us to charge your payment method for all fees.
+            </p>
+            <p className="text-text-secondary mb-4 leading-relaxed">
+              <strong>Automatic renewal.</strong> When you subscribe with UPI AutoPay, an e-mandate or a saved card,
+              your subscription renews automatically at the start of each billing cycle and the fee for your plan is
+              charged to the payment method you authorized, until you cancel. Your bank or payment provider notifies
+              you before each automatic debit. If you subscribed during your free trial, the first charge is made
+              when the trial ends. You can cancel from the Billing page at any time to stop future charges, and you
+              can also revoke the mandate from your UPI app or bank.
             </p>
 
             <h3 className="text-lg font-bold text-text-primary mb-2 mt-4">6.4 Price Changes</h3>
