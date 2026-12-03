@@ -18,8 +18,9 @@ const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '27328051046851553'
  *
  * - PageView on first load (base snippet) and on every client-side route change
  *   (App Router navigations don't reload the page, so the base snippet alone misses them).
- * - Lead on clicks to app.leadbuddie.com (signup/login CTAs — same links the Google Ads
- *   conversion listens to in app/layout.tsx).
+ * - Lead on clicks to app.leadbuddie.com (signup and login CTAs — the same links
+ *   as the Google Ads conversion in app/layout.tsx), including middle-click and
+ *   cmd/ctrl-click.
  * - Contact on clicks to wa.me (WhatsApp CTAs).
  */
 export function MetaPixel() {
@@ -38,15 +39,23 @@ export function MetaPixel() {
   useEffect(() => {
     if (!PIXEL_ID) return
     const onClick = (e: MouseEvent) => {
+      // Primary clicks, including cmd/ctrl-click. Middle-click is auxclick
+      // (button 1) and does not emit a click in current browsers.
+      if (e.type === 'click' && e.button !== 0) return
+      if (e.type === 'auxclick' && e.button !== 1) return
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
       if (!a) return
       if (a.href.includes('app.leadbuddie.com')) window.fbq?.('track', 'Lead')
       else if (a.href.includes('wa.me/')) window.fbq?.('track', 'Contact')
     }
-    // Capture phase so we record the click before the gtag conversion handler
-    // calls preventDefault and redirects.
+    // Capture phase so the hit is queued even if another handler cancels the click.
+    // The listener does not call preventDefault, so new-tab clicks still open.
     document.addEventListener('click', onClick, true)
-    return () => document.removeEventListener('click', onClick, true)
+    document.addEventListener('auxclick', onClick, true)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      document.removeEventListener('auxclick', onClick, true)
+    }
   }, [])
 
   if (!PIXEL_ID) return null
