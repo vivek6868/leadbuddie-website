@@ -2,26 +2,20 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AmcCalculator } from '@/components/tools/AmcCalculator'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { faqSchema, breadcrumbSchema, SITE_URL } from '@/lib/seo'
+import { faqSchema, breadcrumbSchema, pageMetadata, SITE_URL } from '@/lib/seo'
 
 const PATH = '/amc-revenue-calculator'
 const TITLE = 'AMC & Contract Revenue Leak Calculator | LeadBuddie'
 const DESCRIPTION =
   'Free calculator: model potential contract and AMC renewal revenue using your own account count, contract value and renewal-rate assumptions. No sign-up needed.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
+  path: PATH,
   keywords:
     'AMC revenue calculator, contract renewal calculator, renewal revenue calculator, AMC revenue loss, service dealer revenue, contract leak calculator',
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE_URL}${PATH}`,
-    type: 'website',
-  },
-}
+})
 
 const FAQ = [
   {

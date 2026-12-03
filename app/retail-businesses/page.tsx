@@ -2,19 +2,19 @@ import type { Metadata } from 'next'
 import { ShoppingBag } from 'lucide-react'
 import { AgentVerticalPage } from '@/components/landing/AgentVerticalPage'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { breadcrumbSchema, faqSchema, serviceSchema, SITE_URL, softwareApplicationSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema, SITE_URL, softwareApplicationSchema } from '@/lib/seo'
 
 const PATH = '/retail-businesses'
 const TITLE = 'AI Agent for Retail Businesses — Product Enquiry to Next Action | LeadBuddie'
 const DESCRIPTION = 'Buddie answers product enquiries for your shop, finds the right item from your own catalogue, asks what is missing and raises an order or quote for your team. It never invents stock or prices.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
+  path: PATH,
   keywords: 'retail business software India, product enquiry management, order request software, catalogue enquiry on WhatsApp, WhatsApp automation for shops, retail lead management India',
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, type: 'website', images: ['/images/stories/retail-owner-order-request.webp'] },
-}
+  image: '/images/stories/retail-owner-order-request.webp',
+})
 
 const FAQ = [
   { question: 'Can Buddie recommend products?', answer: 'Yes — from your catalogue and your own product descriptions. If it is not sure which item the customer means, it asks a question or brings your team in.' },

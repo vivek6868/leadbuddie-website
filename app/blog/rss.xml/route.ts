@@ -1,6 +1,8 @@
 import { getAllPosts } from '@/lib/blog'
 
-const BASE_URL = 'https://leadbuddie.com'
+import { SITE_URL } from '@/lib/seo'
+
+const BASE_URL = SITE_URL
 
 function escapeXml(unsafe: string): string {
   return unsafe

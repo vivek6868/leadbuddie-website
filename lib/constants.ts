@@ -1,3 +1,5 @@
+import { GROWTH_FREE_LINE, PUBLIC_MONTHLY, STARTER_NAME } from '@/lib/public-pricing'
+
 export const BRAND = {
   name: 'LeadBuddie',
   tagline: 'Your AI Sales Employee for WhatsApp — built for growing businesses',
@@ -17,18 +19,9 @@ export const CONTACT = {
   whatsappUrl: 'https://wa.me/918870733673',
 } as const
 
-/**
- * Android Play Store presence.
- *
- * TODO when the direct app URL is available: replace `url` with
- * `https://play.google.com/store/apps/details?id=<actual.package.id>`. The search URL below
- * works (lands users on Play Store search results) but a direct URL gives rich previews,
- * "Install" deep-link behaviour from Chrome, and better attribution. The current search URL
- * also includes `hl=en_SG` (Singapore locale) — fine for Indian SMBs reading English, but
- * dropping the hl param entirely would defer to the user's device locale, which is friendlier.
- */
+/** Public Google Play listing for com.hutliv.leadbuddie. */
 export const PLAY_STORE = {
-  url: 'https://play.google.com/store/search?q=leadbuddie&c=apps&hl=en',
+  url: 'https://play.google.com/store/apps/details?id=com.hutliv.leadbuddie',
   appName: 'LeadBuddie',
   developer: 'Hutliv Technologies LLP',
 } as const
@@ -200,11 +193,9 @@ export const PLAN_VISIBLE_FEATURES: Record<string, string[]> = {
   ],
 } as const
 
-// Public 2026 pricing ladder. Mirrors the product's own plan config (the visible Starter,
-// `growth_v2` and `scale` plans). Old Basic/Starter ₹499 / Growth ₹999 / Team ₹1,999 /
-// Enterprise ₹4,999 are grandfathered-only in the product and have been removed from this
-// public-facing list. Growth is highlighted as recommended (the trust bridge tier — Buddie
-// auto-replies, brochures and eligible AMC renewals).
+// Public monthly prices. Same ladder for every business: Starter (LeadBuddie Lite),
+// Growth and Scale. Growth is highlighted as recommended. No yearly total and no
+// later-year rate — those were not confirmed.
 export const PRICING_PLANS = [
   {
     id: 'basic',
@@ -219,35 +210,35 @@ export const PRICING_PLANS = [
   },
   {
     id: 'starter_v3',
-    name: 'Starter',
-    price: 1499,
+    name: STARTER_NAME,
+    price: PUBLIC_MONTHLY.starter,
     currency: '₹',
     period: 'month',
     description: 'Buddie auto-replies to WhatsApp enquiries — up to 100 AI replies a day.',
     features: PLAN_VISIBLE_FEATURES.starter,
-    cta: 'Start Free Trial',
+    cta: 'Get started',
     highlighted: false,
   },
   {
     id: 'growth_v2',
     name: 'Growth',
-    price: 2499,
+    price: PUBLIC_MONTHLY.growth,
     currency: '₹',
     period: 'month',
     description: 'Run your service business here — product-aware replies, booking requests, follow-ups, AMC renewals and campaigns.',
     features: PLAN_VISIBLE_FEATURES.growth,
-    cta: 'Start Free Trial',
+    cta: 'Get started',
     highlighted: true,
   },
   {
     id: 'scale',
     name: 'Scale',
-    price: 4999,
+    price: PUBLIC_MONTHLY.scale,
     currency: '₹',
     period: 'month',
     description: 'Buddie does the chasing, not just the reminding. Shown as Autopilot for water-treatment businesses.',
     features: PLAN_VISIBLE_FEATURES.scale,
-    cta: 'Start Free Trial',
+    cta: 'Get started',
     highlighted: false,
   },
 ] as const
@@ -256,7 +247,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: 1,
     title: 'Create your workspace',
-    description: 'Start with the Growth plan free for 30 days. No credit card is required, and the trial falls back to the Free plan unless you choose a paid plan.',
+    description: `${GROWTH_FREE_LINE} No credit card is required, and the account falls back to the Free plan unless you choose a paid plan.`,
     icon: 'UserPlus',
   },
   {
@@ -326,9 +317,9 @@ export const TESTIMONIALS = [
 ] as const
 
 export const SEO = {
-  title: 'LeadBuddie — Your AI Employee for Customers and Service Work',
+  title: 'LeadBuddie for RO & Water-Treatment Service Businesses',
   description:
-    'LeadBuddie keeps track of your customers, service visits, AMC renewals and enquiries, and tells your team what needs doing today. Built for water purifier, travel and retail businesses in India. WhatsApp optional.',
+    'RO and water-treatment service software for Tamil Nadu businesses. Your customers, AMC renewals, filter changes, technician jobs and WhatsApp reminders.',
   keywords:
     'water purifier service management software, RO service management software India, water treatment business software, AMC renewal software India, water purifier dealer software, service due management software, RO service CRM, AMC reminder app India, travel agency software India, retail business software India, WhatsApp CRM India, WhatsApp automation for business',
 } as const

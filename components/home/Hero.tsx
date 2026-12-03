@@ -55,7 +55,7 @@ export function Hero() {
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button href="https://app.leadbuddie.com" variant="primary" size="lg" className="w-full sm:w-auto">
-              Start free 30-day trial <span className="ml-1">→</span>
+              Start free <span className="ml-1">→</span>
             </Button>
             <Button href="/demo" variant="outline" size="lg" className="w-full sm:w-auto">
               <span className="mr-1.5 text-brand">▶</span> Watch Buddie book a lead
@@ -73,7 +73,7 @@ export function Hero() {
           </div>
 
           <div className="mt-4 text-xs text-text-muted sm:text-[0.8125rem]">
-            ✓ Works with your existing WhatsApp number &nbsp;·&nbsp; ✓ Set up in minutes &nbsp;·&nbsp; ✓ No credit card
+            Starts from ₹999. Every new signup gets 1 month of Growth free. &nbsp;·&nbsp; ✓ No credit card
           </div>
         </div>
 

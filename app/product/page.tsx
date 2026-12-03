@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -17,14 +18,14 @@ import {
 } from 'lucide-react'
 import { ActionScene, TrainBuddieScene } from '@/components/home/AIEmployeeVisuals'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Product — How LeadBuddie Works | LeadBuddie',
   description:
     'See how Buddie learns your business, answers customers from what you approved, collects the details your team needs and hands the work over with everything attached.',
+  path: '/product',
   keywords:
     'AI employee for business, WhatsApp automation India, customer enquiry software, quote request software, booking requests on WhatsApp, WhatsApp CRM India',
-  alternates: { canonical: '/product' },
-}
+})
 
 const APP_URL = 'https://app.leadbuddie.com'
 
@@ -46,7 +47,7 @@ const OPERATIONS: { title: string; copy: string; icon: LucideIcon }[] = [
 function TrialButton({ dark = false }: { dark?: boolean }) {
   return (
     <a href={APP_URL} className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold shadow-[0_14px_34px_rgba(37,211,102,0.22)] transition hover:-translate-y-0.5 ${dark ? 'bg-[#25d366] text-[#082315] hover:bg-[#6dec99]' : 'bg-[#092015] text-white hover:bg-[#183126]'}`}>
-      Start your 30-day trial <ArrowRight className="h-4 w-4" />
+      Start free <ArrowRight className="h-4 w-4" />
     </a>
   )
 }

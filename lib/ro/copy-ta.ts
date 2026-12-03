@@ -1,4 +1,4 @@
-import { formatRoPrice, RO_INTRO_MONTHS, RO_PLANS } from '@/lib/ro/pricing'
+import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -7,25 +7,25 @@ import {
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
-const starterPrice = formatRoPrice(RO_PLANS.starter.standard.monthly)
+const starterPrice = formatRoPrice(RO_PLANS.starter.monthly)
+const growthPrice = formatRoPrice(RO_PLANS.growth.monthly)
+const scalePrice = formatRoPrice(RO_PLANS.scale.monthly)
 const counts = {
   starter: RO_PLANS.starter.reminders.count.toLocaleString('en-IN'),
   growth: RO_PLANS.growth.reminders.count.toLocaleString('en-IN'),
   scale: RO_PLANS.scale.reminders.count.toLocaleString('en-IN'),
 }
-const timeline = ({ offer, standard }: typeof RO_PLANS.growth | typeof RO_PLANS.scale) => [
-  { when: `கட்டணம் செலுத்தும் முதல் ${RO_INTRO_MONTHS} மாதங்கள்`, price: formatRoPrice(offer.monthly), detail: 'மாதத்துக்கு' },
-  { when: `${RO_INTRO_MONTHS} மாதங்களுக்குப் பிறகு`, price: formatRoPrice(standard.monthly), detail: 'மாதத்துக்கு' },
-]
 
 export const roCopyTa: RoCopy = {
   eyebrow: 'தமிழ்நாடு RO டீலர்கள், சேவை மையங்கள் மற்றும் AMC வணிகங்களுக்கு',
   productName: 'LeadBuddie RO',
-  h1: 'வாடிக்கையாளர் பதிவு, சேவை வேலை, AMC renewal — ஒரே இடத்தில்.',
+  h1: 'RO சேவை வணிகங்களுக்கான LeadBuddie',
   lede:
-    'உங்கள் வாடிக்கையாளர் பதிவுகள், RO நிறுவல் விவரங்கள், வரவிருக்கும் சேவைகள், இன்ஜினியர் வேலைகள் மற்றும் AMC renewal-கள் ஒரே இடத்தில். WhatsApp-ஐ இணைக்காமலே, இருக்கும் வாடிக்கையாளர் Excel கோப்பிலிருந்து தொடங்குங்கள்.',
+    'வாடிக்கையாளர்கள், AMC புதுப்பிப்பு, வடிகட்டி மாற்றம் மற்றும் சேவை நிலுவை நினைவூட்டல்கள், தொழில்நுட்ப வல்லுநர் வேலைகள் — ஒரே இடத்தில். தயாரானதும் WhatsApp நினைவூட்டல் அனுப்பலாம்.',
   intro:
-    'LeadBuddie RO இந்தியாவின் நீர் சுத்திகரிப்பு சேவை மென்பொருள். சுமார் 200 முதல் 5,000 அல்லது அதற்கு மேற்பட்ட வாடிக்கையாளர்களைப் பார்க்கும் குடியிருப்பு RO டீலர்கள், நிறுவுபவர்கள், சேவை மையங்கள் மற்றும் AMC வணிகங்களுக்கு. இன்று அந்த வேலை Excel-லும், காகிதப் பதிவேட்டிலும், அல்லது ஒன்றுக்கொன்று பேசாத மென்பொருளிலும் இருக்கும்.',
+    'தமிழ்நாட்டில் RO மற்றும் நீர் சுத்திகரிப்பு சேவை செய்யும் உரிமையாளர்களுக்கான LeadBuddie RO. இருக்கும் வாடிக்கையாளர் பட்டியலிலிருந்து தொடங்குங்கள். WhatsApp கட்டாயம் அல்ல.',
+  priceLine: `₹999 முதல். ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம்.`,
+  plansLink: 'திட்டங்களைப் பாருங்கள்',
   primaryCta: 'பதிவு செய்து Excel பதிவேற்றுங்கள்',
   secondaryCta: 'வாடிக்கையாளர் Excel மாதிரியைப் பாருங்கள்',
   trust: [
@@ -73,7 +73,7 @@ export const roCopyTa: RoCopy = {
     {
       id: 'dues',
       title: 'சேவை அட்டவணை மற்றும் வரவிருக்கும் நிலுவை',
-      copy: 'அடுத்த சேவைகள் எவை என்று பாருங்கள். பதிவேடு அல்லது பழைய தாளைத் தேட வேண்டாம்.',
+      copy: 'வடிகட்டி மாற்றம் மற்றும் அடுத்த சேவைகள் எவை என்று பாருங்கள். பதிவேடு அல்லது பழைய தாளைத் தேட வேண்டாம்.',
     },
     {
       id: 'requests',
@@ -147,11 +147,11 @@ export const roCopyTa: RoCopy = {
   jobCardItems: ['வாடிக்கையாளரும் முகவரியும்', 'ஏரியாவும் போனும்', 'பியூரிஃபையர் மாடல்', 'வருகை எதற்கு'],
   pricingEyebrow: 'LeadBuddie RO விலை',
   pricingTitle: 'LeadBuddie RO திட்டங்களை ஒப்பிடுங்கள்',
-  pricingLede: 'தகுதியுள்ள வாடிக்கையாளர்களுக்கு Growth மற்றும் Scale அறிமுக விலையில் கிடைக்கும். முதல் கட்டணம் செலுத்தும்போது சலுகை தொடங்கும்.',
-  priceListLabel: 'ஆண்டு விலைகளையும் நினைவூட்டல் வரம்புகளையும் பாருங்கள்',
+  pricingLede: `Starter (LeadBuddie Lite) மாதம் ${starterPrice}. Growth மாதம் ${growthPrice}. Scale மாதம் ${scalePrice}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம்.`,
+  priceListLabel: 'மாத விலைகளையும் நினைவூட்டல் வரம்புகளையும் பாருங்கள்',
   growthName: 'Growth',
   growthKicker: 'RO சேவை மையத்துக்கான திட்டம்',
-  growthTimeline: timeline(RO_PLANS.growth),
+  growthPrice,
   growthIncludes: 'Growth-ல் நீங்கள் நடத்துவது',
   growthPoints: [
     `சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${counts.growth} தானியங்கி நினைவூட்டல்கள்`,
@@ -167,7 +167,7 @@ export const roCopyTa: RoCopy = {
   ],
   growthCta: 'Growth-ஐத் தொடங்கி Excel பதிவேற்றுங்கள்',
   scaleName: 'Scale',
-  scaleTimeline: timeline(RO_PLANS.scale),
+  scalePrice,
   scaleKicker: 'வளரும் குழுக்களுக்கு',
   scaleCopy: 'Scale-ல் Growth-இன் எல்லா வசதிகளும், கூடுதல் இன்ஜினியர் கணக்குகளும், அதிக நினைவூட்டல் வரம்பும் கிடைக்கும்.',
   scalePoints: [
@@ -176,7 +176,7 @@ export const roCopyTa: RoCopy = {
     'முன்னுரிமை ஆதரவு',
   ],
   scaleCta: 'Scale-க்குப் பதிவு செய்யுங்கள்',
-  starterNote: `Starter மாதம் ${starterPrice}. சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${counts.starter} நினைவூட்டல் வரைவுகள் கிடைக்கும்.`,
+  starterNote: `Starter (LeadBuddie Lite) மாதம் ${starterPrice}. சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${counts.starter} நினைவூட்டல் வரைவுகள் கிடைக்கும்.`,
   pricingNote:
     'WhatsApp உரையாடல் கட்டணம் உங்கள் Meta கணக்கில் தனியாக வரலாம். WhatsApp-ஐ இணைக்காமலே LeadBuddie RO-வை முழுமையாகப் பயன்படுத்தலாம்.',
   guidesEyebrow: 'வழிகாட்டிகள்',
@@ -218,7 +218,7 @@ export const roCopyTa: RoCopy = {
     },
     {
       question: 'இலவச சோதனைக் காலம் உள்ளதா?',
-      answer: 'புதிய வணிகங்களுக்கு 30 நாள் இலவச சோதனைக் காலம் கிடைக்கும். தகுதியுள்ள வாடிக்கையாளர்களுக்கு முதல் கட்டணம் செலுத்தும்போது அறிமுகச் சலுகை தொடங்கும்.',
+      answer: 'ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம்.',
     },
     {
       question: 'ஆதரவை எப்படித் தொடர்பு கொள்வது?',
@@ -238,6 +238,6 @@ export const roCopyTa: RoCopy = {
   supportLabel: 'ஆதரவு மின்னஞ்சல்',
   finalEyebrow: 'இருக்கும் கோப்பிலிருந்து தொடங்குங்கள்',
   finalTitle: 'வாடிக்கையாளர் Excel-ஐப் பதிவேற்றி சேவைப் பட்டியலைத் திறங்கள்.',
-  finalLede: '30 நாள் இலவச சோதனைக் காலத்துக்குப் பதிவு செய்யுங்கள். நினைவூட்டல் அனுப்பத் தயாரானதும் WhatsApp-ஐ இணைக்கலாம்.',
+  finalLede: 'ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம். நினைவூட்டல் அனுப்பத் தயாரானதும் WhatsApp-ஐ இணைக்கலாம்.',
   finalCta: 'பதிவு செய்து Excel பதிவேற்றுங்கள்',
 }

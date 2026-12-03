@@ -53,7 +53,7 @@ sequenceDiagram
 ### 2. The T-30 Day Alert: Renewal Details & Pricing
 *   **Goal**: Present the formal renewal options.
 *   **Message**: 
-    > *"Hi [Customer Name], your water purifier AMC is due for renewal on [Expiry Date]. We have generated your package invoice for ₹2,499. You can pay via the secure payment link below to activate another year of clean water: [Payment Link]"*
+    > *"Hi [Customer Name], your water purifier AMC is due for renewal on [Expiry Date]. We have generated your package invoice for ₹2,800. You can pay via the secure payment link below to activate another year of clean water: [Payment Link]"*
 *   **Why it helps**: A secure payment link can reduce back-and-forth for customers who are ready to renew.
 
 ### 3. The T-15 Day Nudge: Urgent Follow-Up

@@ -65,11 +65,10 @@ All new reusable components created in `components/ui/`:
 
 ### 4. Pricing Page (`/pricing`) - Updated
 - New plan structure:
-  - **Basic (Free)**: Up to 10 leads, no WhatsApp/AI
-  - **Starter (₹499)**: WhatsApp CRM, AI summaries, 50 AI actions/month
-  - **Growth (₹999)**: Full AI automation, unlimited AI, 3 campaigns/month, 50 recipients/campaign
-  - **Team (₹1,999)**: Up to 5 members, shared inbox, 20 campaigns/month, 500 recipients/campaign
-  - **Enterprise (₹4,999)**: Multiple businesses, unlimited campaigns, unlimited recipients, multiple WhatsApp numbers, audit logs
+  - **Free**: manual inbox
+  - **Starter (LeadBuddie Lite)**: ₹999/month
+  - **Growth**: ₹1,999/month
+  - **Scale**: ₹3,999/month
 - FAQ accordion
 - Note about Meta conversation charges
 

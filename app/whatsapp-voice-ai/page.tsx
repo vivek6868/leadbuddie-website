@@ -5,31 +5,20 @@ import { BuddieVoice } from '@/components/home/BuddieVoice'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { VOICE_FAQ } from '@/lib/faq'
-import { breadcrumbSchema, faqSchema, serviceSchema, softwareApplicationSchema, SITE_URL } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema, softwareApplicationSchema, SITE_URL } from '@/lib/seo'
 
 const PATH = '/whatsapp-voice-ai'
 const TITLE = 'WhatsApp Voice AI — Understand Voice Notes & Reply in Voice | LeadBuddie'
 const DESCRIPTION =
   'Buddie understands customer WhatsApp voice notes, replies with a natural voice note in English, Hindi, Tamil or Malayalam, and turns what was said into a complete lead or request for your team.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
+  path: PATH,
   keywords:
     'whatsapp voice ai, whatsapp voice note ai, ai reply to whatsapp voice notes, voice note transcription whatsapp business, ai voice reply whatsapp, whatsapp voice bot india, tamil voice ai whatsapp, hindi voice ai whatsapp, malayalam voice ai, voice to lead, whatsapp ai employee',
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: 'WhatsApp Voice AI for Business | LeadBuddie',
-    description: DESCRIPTION,
-    url: `${SITE_URL}${PATH}`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'WhatsApp Voice AI for Business | LeadBuddie',
-    description: 'Customers send voice notes. Buddie understands, replies in voice, and files the request.',
-  },
-}
+})
 
 const STEPS = [
   {
@@ -127,7 +116,7 @@ export default function WhatsAppVoiceAiPage() {
           <div className="mt-10"><FAQAccordion items={VOICE_FAQ} /></div>
           <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="https://app.leadbuddie.com" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-[#082315] shadow-[0_14px_34px_rgba(37,211,102,0.24)] transition hover:-translate-y-0.5 hover:bg-[#65ed94]">
-              Start your 30-day trial <ArrowRight className="h-4 w-4" />
+              Start free <ArrowRight className="h-4 w-4" />
             </a>
             <Link href="/pricing" className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-100">
               Compare plans

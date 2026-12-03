@@ -1,12 +1,13 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { BRAND, CONTACT } from '@/lib/constants'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service — LeadBuddie',
   description: 'Terms of Service for LeadBuddie. Read our terms and conditions for using our lead management platform.',
-  alternates: { canonical: '/terms' },
-}
+  path: '/terms',
+})
 
 export default function TermsPage() {
   return (
@@ -145,10 +146,9 @@ export default function TermsPage() {
 
             <h3 className="text-lg font-bold text-text-primary mb-2 mt-4">6.2 Free Trial</h3>
             <p className="text-text-secondary mb-4 leading-relaxed">
-              We offer a 30-day free trial period on the Growth plan for every new signup. During the trial,
-              you have full access to the Growth plan features. No payment information is required to start
-              the trial. At the end of the trial period, you may choose to subscribe to a paid plan or your
-              account will be moved to the Free plan.
+              Every new signup gets 1 month of the Growth plan free. During that month,
+              you have full access to the Growth plan features. No payment information is required to start.
+              When the month ends, you may choose a paid plan or your account will be moved to the Free plan.
             </p>
 
             <h3 className="text-lg font-bold text-text-primary mb-2 mt-4">6.3 Payment Processing</h3>

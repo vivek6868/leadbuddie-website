@@ -11,8 +11,55 @@
  * real reviews are displayed on the page.
  */
 
-export const SITE_URL = 'https://leadbuddie.com'
+import type { Metadata } from 'next'
+import { PLAY_STORE } from '@/lib/constants'
+import { GROWTH_FREE_LINE, PUBLIC_MONTHLY, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+
+/** Preferred host. The apex 307-redirects here. */
+export const SITE_URL = 'https://www.leadbuddie.com'
 export const APP_URL = 'https://app.leadbuddie.com'
+
+export const OG_IMAGE = {
+  url: '/images/og/home.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'LeadBuddie for RO and water-treatment service businesses',
+} as const
+
+/** Title, description, canonical, Open Graph and Twitter for one page. */
+export function pageMetadata(opts: {
+  title: string
+  description: string
+  path: string
+  keywords?: string
+  type?: 'website' | 'article'
+  image?: { url: string; width?: number; height?: number; alt?: string } | string
+}): Metadata {
+  const path = opts.path === '/' ? '/' : opts.path.startsWith('/') ? opts.path : `/${opts.path}`
+  const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
+  const image = opts.image ?? OG_IMAGE
+  return {
+    title: opts.title,
+    description: opts.description,
+    keywords: opts.keywords,
+    alternates: { canonical: path },
+    openGraph: {
+      title: opts.title,
+      description: opts.description,
+      url,
+      type: opts.type ?? 'website',
+      siteName: 'LeadBuddie',
+      locale: 'en_IN',
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: opts.title,
+      description: opts.description,
+      images: [typeof image === 'string' ? image : image.url],
+    },
+  }
+}
 
 const ORG_DESCRIPTION =
   'LeadBuddie is customer and service software for Indian businesses. It keeps customers, installed products, service visits, AMC renewals and enquiries in one place, tells the team what needs doing and follows up — with the owner in control of what goes out.'
@@ -37,15 +84,11 @@ export const ORGANIZATION_SCHEMA = {
     telephone: '+91-88707-33673',
     contactType: 'customer support',
     areaServed: 'IN',
-    availableLanguage: ['en', 'hi'],
+    availableLanguage: ['en', 'hi', 'ta'],
   },
 }
 
-/**
- * MobileApplication — describes the LeadBuddie Android app. A direct Play Store URL is not yet
- * available, so the schema deliberately points to the product site rather than claiming a
- * specific store listing.
- */
+/** MobileApplication — the public Google Play listing. */
 export const MOBILE_APPLICATION_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'MobileApplication',
@@ -54,7 +97,8 @@ export const MOBILE_APPLICATION_SCHEMA = {
   operatingSystem: 'ANDROID',
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'Customer Operations',
-  url: SITE_URL,
+  url: PLAY_STORE.url,
+  installUrl: PLAY_STORE.url,
   publisher: { '@id': `${SITE_URL}/#organization` },
   description:
     'LeadBuddie for Android — manage customers, service visits, renewals and enquiries from your phone.',
@@ -62,7 +106,7 @@ export const MOBILE_APPLICATION_SCHEMA = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'INR',
-    description: 'Free to download. Every new signup receives a 30-day Growth trial; paid plans start at ₹1,499/month.',
+    description: `Free to download. ${GROWTH_FREE_LINE} Paid plans start from ₹${PUBLIC_MONTHLY.starter.toLocaleString('en-IN')}/month.`,
   },
 }
 
@@ -130,8 +174,9 @@ export function softwareApplicationSchema(opts?: {
       '@type': 'AggregateOffer',
       priceCurrency: 'INR',
       lowPrice: '0',
-      highPrice: '4999',
+      highPrice: String(PUBLIC_MONTHLY.scale),
       offerCount: 4,
+      description: `${PUBLIC_PRICE_LINE}. ${GROWTH_FREE_LINE}`,
     },
     publisher: { '@id': `${SITE_URL}/#organization` },
   }

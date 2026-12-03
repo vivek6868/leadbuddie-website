@@ -1,20 +1,18 @@
-// Mirrors leadmate-hutliv config/plans.ts, config/wt-pricing.ts and lib/wt/reminder-allowance-policy.ts.
-export const RO_INTRO_MONTHS = 12
-
-type RoRates = { monthly: number; yearly: number }
+// Feature lists follow the RO product. Prices are the confirmed public monthly rates
+// in lib/public-pricing.ts. No later-year or yearly rate is published.
+import { PUBLIC_MONTHLY, STARTER_NAME } from '@/lib/public-pricing'
 
 type RoPlan = {
   name: string
-  standard: RoRates
-  offer?: RoRates
+  monthly: number
   reminders: { count: number; mode: 'draft' | 'automatic' }
   features: readonly string[]
 }
 
 export const RO_PLANS = {
   starter: {
-    name: 'Starter',
-    standard: { monthly: 999, yearly: 9990 },
+    name: STARTER_NAME,
+    monthly: PUBLIC_MONTHLY.starter,
     reminders: { count: 30, mode: 'draft' },
     features: [
       'Manage customers, purifiers, service history and AMCs.',
@@ -24,8 +22,7 @@ export const RO_PLANS = {
   },
   growth: {
     name: 'Growth',
-    standard: { monthly: 2499, yearly: 24990 },
-    offer: { monthly: 1999, yearly: 19990 },
+    monthly: PUBLIC_MONTHLY.growth,
     reminders: { count: 50, mode: 'automatic' },
     features: [
       'Import customer records from Excel.',
@@ -35,8 +32,7 @@ export const RO_PLANS = {
   },
   scale: {
     name: 'Scale',
-    standard: { monthly: 4999, yearly: 49990 },
-    offer: { monthly: 3999, yearly: 39990 },
+    monthly: PUBLIC_MONTHLY.scale,
     reminders: { count: 2000, mode: 'automatic' },
     features: [
       'Everything in Growth, with more engineer logins.',

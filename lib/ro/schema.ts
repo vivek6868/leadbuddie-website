@@ -1,28 +1,18 @@
 import { SITE_URL } from '@/lib/seo'
 import { RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
-import { formatRoPrice, RO_INTRO_MONTHS, RO_PLAN_LIST } from '@/lib/ro/pricing'
+import { formatRoPrice, RO_PLAN_LIST } from '@/lib/ro/pricing'
 import type { RoFaq } from '@/lib/ro/types'
 
 export function roPriceOffers(url: string) {
-  return RO_PLAN_LIST.flatMap((plan) =>
-    (['monthly', 'yearly'] as const).map((cycle) => {
-      const price = (plan.offer ?? plan.standard)[cycle]
-      const unit = cycle === 'monthly' ? 'month' : 'year'
-      const introductoryPeriod = cycle === 'monthly' ? `first ${RO_INTRO_MONTHS} paid months` : 'first year paid upfront'
-
-      return {
-        '@type': 'Offer',
-        name: `${plan.name} ${cycle} plan`,
-        price: String(price),
-        priceCurrency: 'INR',
-        url,
-        availability: 'https://schema.org/InStock',
-        description: plan.offer
-          ? `${formatRoPrice(price)} per ${unit} for the ${introductoryPeriod} for eligible customers, then ${formatRoPrice(plan.standard[cycle])} per ${unit}.`
-          : `${formatRoPrice(price)} per ${unit}.`,
-      }
-    }),
-  )
+  return RO_PLAN_LIST.map((plan) => ({
+    '@type': 'Offer',
+    name: `${plan.name} monthly plan`,
+    price: String(plan.monthly),
+    priceCurrency: 'INR',
+    url,
+    availability: 'https://schema.org/InStock',
+    description: `${formatRoPrice(plan.monthly)} per month.`,
+  }))
 }
 
 const FEATURES = [
@@ -60,7 +50,7 @@ export function leadbuddieRoSoftwareSchema(opts: {
     url: `${SITE_URL}${opts.path}`,
     inLanguage: opts.inLanguage,
     description: opts.description,
-    image: `${SITE_URL}/images/brand/water-operations-hero-v1.png`,
+    image: `${SITE_URL}/images/og/home.jpg`,
     featureList: FEATURES,
     audience: {
       '@type': 'BusinessAudience',
@@ -86,7 +76,7 @@ export function roArticleSchema(opts: {
     inLanguage: 'en-IN',
     datePublished: opts.date,
     dateModified: opts.date,
-    image: `${SITE_URL}/images/brand/water-operations-hero-v1.png`,
+    image: `${SITE_URL}/images/og/home.jpg`,
     mainEntityOfPage: `${SITE_URL}${opts.path}`,
     author: {
       '@type': 'Organization',

@@ -22,7 +22,7 @@ const INITIAL_TASKS = [
     initials: 'PD',
     tone: 'success' as const,
     title: 'AMC renewal · 5 days left',
-    preview: 'Gold AMC ₹2,499 · payment link drafted',
+    preview: 'Gold AMC ₹2,800 · payment link drafted',
     tag: 'auto',
   },
   {

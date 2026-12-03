@@ -1,0 +1,19 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
+
+function langFor(pathname: string) {
+  if (pathname === '/ro/ta' || pathname.startsWith('/ro/ta/')) return 'ta'
+  if (pathname === '/ro/hi' || pathname.startsWith('/ro/hi/')) return 'hi'
+  return 'en-IN'
+}
+
+/** Keeps <html lang> correct after client-side navigation between locales. */
+export function DocumentLang() {
+  const pathname = usePathname()
+  useEffect(() => {
+    document.documentElement.lang = langFor(pathname)
+  }, [pathname])
+  return null
+}

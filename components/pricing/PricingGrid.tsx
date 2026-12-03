@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { PRICING_PLANS } from '@/lib/constants'
+import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
 import { Check } from 'lucide-react'
 import { PlanGateTable } from './PlanGateTable'
 import { WtPlanCards } from './WtPlanCards'
@@ -16,7 +17,7 @@ const pricingFAQ = [
   {
     question: 'What happens after my free trial?',
     answer:
-      "Every new signup gets the Growth plan free for 30 days and no payment information is required to start. When the trial ends, you can choose a paid plan or continue on the Free plan.",
+      `${GROWTH_FREE_LINE} No payment information is required to start. When that month ends, you can choose a paid plan or continue on the Free plan. ${PUBLIC_PRICE_LINE}.`,
   },
   {
     question: 'Can I change plans later?',
@@ -40,11 +41,7 @@ const pricingFAQ = [
   },
 ]
 
-type BillingPeriod = 'monthly' | 'annual'
-
 export function PricingGrid() {
-  const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>('monthly')
-  const isAnnual = billingPeriod === 'annual'
   const [vertical, setVertical] = useState<PricingVertical>('wt')
   const isWt = vertical === 'wt'
 
@@ -69,40 +66,13 @@ export function PricingGrid() {
           </div>
         </div>
 
-        {/* Billing toggle */}
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex items-center rounded-full border border-border bg-bg-card p-1 text-xs font-semibold shadow-sm">
-            <button
-              type="button"
-              onClick={() => setBillingPeriod('monthly')}
-              className={`px-4 py-2 rounded-full transition-all ${
-                !isAnnual ? 'bg-brand text-white shadow-[0_8px_24px_rgba(37,211,102,0.35)]' : 'text-text-secondary'
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingPeriod('annual')}
-              className={`px-4 py-2 rounded-full transition-all flex items-center gap-1 ${
-                isAnnual ? 'bg-brand text-white shadow-[0_8px_24px_rgba(37,211,102,0.35)]' : 'text-text-secondary'
-              }`}
-            >
-              Annual
-              <span className="text-[10px] font-semibold text-wa uppercase tracking-wide">
-                2 months free
-              </span>
-            </button>
-          </div>
-        </div>
+        <p className="mb-8 text-center text-sm font-semibold text-text-secondary">
+          {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
+        </p>
 
         {isWt ? (
           <>
-            <WtPlanCards isAnnual={isAnnual} />
-            <p className="mx-auto mb-12 max-w-3xl text-center text-xs text-text-muted">
-              Introductory prices apply for the first 12 months from your first paid billing date, then the list price shown on each card.
-              Existing subscribers keep their current terms.
-            </p>
+            <WtPlanCards />
             <PlanGateTable title="What each Water Treatment plan unlocks" columns={WT_GATE_COLUMNS} rows={WT_GATE_ROWS} />
           </>
         ) : (
@@ -110,12 +80,7 @@ export function PricingGrid() {
         {/* Pricing cards */}
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-16 max-w-7xl mx-auto">
             {PRICING_PLANS.map((plan) => {
-              const monthlyPrice = plan.price
-              const annualPrice = monthlyPrice === 0 ? 0 : monthlyPrice * 10 // 2 months free (12 - 2 = 10)
-              const displayPrice = isAnnual ? annualPrice : monthlyPrice
-              const periodLabel = displayPrice === 0 ? 'month' : isAnnual ? 'year' : 'month'
-              const showSavings = isAnnual && monthlyPrice > 0
-  
+              const displayPrice = plan.price
               return (
                 <Card
                   key={plan.id}
@@ -136,20 +101,11 @@ export function PricingGrid() {
                         {displayPrice === 0 ? 'Free' : `₹${displayPrice.toLocaleString('en-IN')}`}
                       </span>
                       {displayPrice > 0 && (
-                        <span className="ml-2 text-text-secondary">/{periodLabel}</span>
+                        <span className="ml-2 text-text-secondary">/month</span>
                       )}
                     </div>
-                    {showSavings && (
-                      <p className="mb-1 text-xs font-semibold text-wa">
-                        Save 2 months with annual billing
-                      </p>
-                    )}
-                    {monthlyPrice > 0 && (
-                      <p className="text-xs text-text-muted">
-                        {isAnnual
-                          ? `₹${monthlyPrice.toLocaleString('en-IN')}/month, billed annually`
-                          : 'Billed monthly'}
-                      </p>
+                    {displayPrice > 0 && (
+                      <p className="text-xs text-text-muted">Billed monthly</p>
                     )}
                     <p className="mt-3 text-sm text-text-secondary">{plan.description}</p>
                   </div>

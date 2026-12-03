@@ -1,13 +1,14 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { CONTACT } from '@/lib/constants'
 import { Package, Zap, CheckCircle2, Mail } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Shipping & Delivery Policy — LeadBuddie',
   description: 'Shipping and delivery policy for LeadBuddie digital SaaS product.',
-  alternates: { canonical: '/shipping-policy' },
-}
+  path: '/shipping-policy',
+})
 
 export default function ShippingPolicyPage() {
   return (

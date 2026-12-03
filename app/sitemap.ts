@@ -1,190 +1,75 @@
 import { MetadataRoute } from 'next'
 import { getAllPosts, getCategories, categoryPath } from '@/lib/blog'
+import { RO_HI_PATH, RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
+import { SITE_URL } from '@/lib/seo'
 
-const SITE_LAST_MODIFIED = new Date('2026-09-22T00:00:00.000Z')
+const CONTENT_UPDATED = new Date('2026-12-03T00:00:00.000Z')
+const PRIOR_CONTENT = new Date('2026-11-29T00:00:00.000Z')
+
+const RO_LANGUAGES = {
+  'en-IN': `${SITE_URL}${RO_PATH}`,
+  'ta-IN': `${SITE_URL}${RO_TA_PATH}`,
+  'hi-IN': `${SITE_URL}${RO_HI_PATH}`,
+  'x-default': `${SITE_URL}${RO_PATH}`,
+}
+
+function entry(
+  path: string,
+  priority: number,
+  changeFrequency: 'weekly' | 'monthly' | 'yearly',
+  lastModified: Date = CONTENT_UPDATED,
+): MetadataRoute.Sitemap[number] {
+  return {
+    url: path === '/' ? SITE_URL : `${SITE_URL}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://leadbuddie.com'
   const blogPosts = getAllPosts()
   const blogEntries: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/blog`, lastModified: SITE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
-    ...getCategories().map((category) => ({
-      url: `${baseUrl}${categoryPath(category)}`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'weekly' as const,
-      priority: 0.75,
-    })),
+    entry('/blog', 0.9, 'weekly'),
+    ...getCategories().map((category) => entry(categoryPath(category), 0.75, 'weekly')),
     ...blogPosts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
+      url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: new Date(post.dateModified ?? post.date),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
   ]
 
+  const roLanguages = { alternates: { languages: RO_LANGUAGES } }
+
   return [
-    {
-      url: baseUrl,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/features`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ai-employee`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/whatsapp-voice-ai`,
-      lastModified: new Date('2026-09-17T00:00:00.000Z'),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ro`,
-      lastModified: new Date('2026-11-22T00:00:00.000Z'),
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/ro/pricing`,
-      lastModified: new Date('2026-11-22T00:00:00.000Z'),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ro/hi`,
-      lastModified: new Date('2026-11-22T00:00:00.000Z'),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ro/ta`,
-      lastModified: new Date('2026-11-22T00:00:00.000Z'),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ro/amc-renewal-tracking`,
-      lastModified: new Date('2026-11-22T00:00:00.000Z'),
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/ro/service-due-reminders`,
-      lastModified: new Date('2026-11-22T00:00:00.000Z'),
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/ro/excel-customers`,
-      lastModified: new Date('2026-11-22T00:00:00.000Z'),
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/travel-agencies`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/retail-businesses`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/amc-revenue-calculator`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/case-study`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/product`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/demo`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/resources`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/how-it-works`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/refund-policy`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/shipping-policy`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/data-deletion-instructions`,
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
+    entry('/', 1, 'monthly'),
+    entry('/features', 0.9, 'monthly', PRIOR_CONTENT),
+    entry('/ai-employee', 0.95, 'monthly', PRIOR_CONTENT),
+    entry('/whatsapp-voice-ai', 0.9, 'monthly', new Date('2026-09-17T00:00:00.000Z')),
+    { ...entry('/ro', 0.95, 'weekly'), ...roLanguages },
+    entry('/ro/pricing', 0.9, 'weekly'),
+    { ...entry('/ro/hi', 0.9, 'weekly'), ...roLanguages },
+    { ...entry('/ro/ta', 0.9, 'weekly'), ...roLanguages },
+    entry('/ro/amc-renewal-tracking', 0.85, 'monthly'),
+    entry('/ro/service-due-reminders', 0.85, 'monthly'),
+    entry('/ro/excel-customers', 0.85, 'monthly'),
+    entry('/travel-agencies', 0.9, 'monthly', PRIOR_CONTENT),
+    entry('/retail-businesses', 0.9, 'monthly', PRIOR_CONTENT),
+    entry('/amc-revenue-calculator', 0.85, 'monthly', PRIOR_CONTENT),
+    entry('/case-study', 0.8, 'monthly', PRIOR_CONTENT),
+    entry('/product', 0.8, 'monthly', PRIOR_CONTENT),
+    entry('/pricing', 0.9, 'monthly'),
+    entry('/demo', 0.85, 'monthly', PRIOR_CONTENT),
+    entry('/resources', 0.7, 'weekly', PRIOR_CONTENT),
+    entry('/about', 0.8, 'monthly', PRIOR_CONTENT),
+    entry('/contact', 0.8, 'monthly', PRIOR_CONTENT),
+    entry('/how-it-works', 0.8, 'monthly', PRIOR_CONTENT),
+    entry('/privacy-policy', 0.5, 'yearly', PRIOR_CONTENT),
+    entry('/terms', 0.5, 'yearly'),
+    entry('/refund-policy', 0.5, 'yearly'),
+    entry('/shipping-policy', 0.5, 'yearly', PRIOR_CONTENT),
+    entry('/data-deletion-instructions', 0.5, 'yearly', PRIOR_CONTENT),
     ...blogEntries,
   ]
 }

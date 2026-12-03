@@ -1,14 +1,15 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { CONTACT, BRAND } from '@/lib/constants'
 import { Mail, Phone, MapPin, Building2 } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact LeadBuddie — AI Sales Software for WhatsApp',
   description: 'Contact LeadBuddie for product, onboarding or pricing questions. Email hello@hutliv.com, send a message, or reach the team on WhatsApp.',
-  alternates: { canonical: '/contact' },
-}
+  path: '/contact',
+})
 
 export default function ContactPage() {
   return (

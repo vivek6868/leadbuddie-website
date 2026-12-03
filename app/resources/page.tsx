@@ -2,23 +2,16 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Calculator, BookOpen, MessageCircle, ShieldCheck } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { breadcrumbSchema, collectionPageSchema, SITE_URL } from '@/lib/seo'
+import { breadcrumbSchema, collectionPageSchema, pageMetadata, SITE_URL } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Resources — Guides & Tools for Service Businesses | LeadBuddie',
   description:
     'Free guides and tools for Indian service businesses: water purifier service management, trustworthy service-due dates, technician job cards, AMC renewal recovery and a revenue calculator.',
+  path: '/resources',
   keywords:
     'water purifier service guides, RO service management guide, AMC renewal guide India, service due date tracking, technician job card template, AMC revenue calculator',
-  alternates: { canonical: '/resources' },
-  openGraph: {
-    title: 'Resources — Guides & Tools for Service Businesses | LeadBuddie',
-    description:
-      'Free guides and tools for Indian service businesses: service management, service-due dates, job cards, AMC renewals and a revenue calculator.',
-    url: `${SITE_URL}/resources`,
-    type: 'website',
-  },
-}
+})
 
 const resources = [
   {

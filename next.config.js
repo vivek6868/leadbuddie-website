@@ -40,7 +40,19 @@ const nextConfig = {
       ['/water-purifier-lead-management', '/ro'],
       ['/amc-renewal-software', '/ro/amc-renewal-tracking'],
     ].map(([source, destination]) => ({ source, destination, statusCode: 301 }))
-    return [...categoryRedirects, ...waterRedirects]
+    const appEntry = [
+      ['/signup', 'https://app.leadbuddie.com'],
+      ['/login', 'https://app.leadbuddie.com'],
+    ].map(([source, destination]) => ({ source, destination, statusCode: 301 }))
+    return [...categoryRedirects, ...waterRedirects, ...appEntry]
+  },
+  async headers() {
+    const cache = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+    return [
+      { source: '/images/:path*', headers: cache },
+      { source: '/favicon.ico', headers: cache },
+      { source: '/apple-touch-icon.png', headers: cache },
+    ]
   },
 }
 

@@ -2,18 +2,17 @@ import { Metadata } from 'next'
 import { getAllPosts } from '@/lib/blog'
 import { BlogIndex } from '@/components/blog/BlogIndex'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { breadcrumbSchema, collectionPageSchema, SITE_URL } from '@/lib/seo'
+import { breadcrumbSchema, collectionPageSchema, pageMetadata } from '@/lib/seo'
 
 const TITLE = 'Guides for Indian Service & Sales Businesses | LeadBuddie'
 const DESCRIPTION =
   'Practical guides for water-treatment operations, service cycles, AMC renewals, lead handling and controlled AI agents for Indian businesses.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/blog' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/blog`, type: 'website' },
-}
+  path: '/blog',
+})
 
 export default function BlogPage() {
   const allPosts = getAllPosts()

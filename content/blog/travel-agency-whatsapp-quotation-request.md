@@ -117,4 +117,4 @@ Before this workflow goes live, the agency owner should confirm:
 
 See how this works for [travel agencies and tour operators](/travel-agencies), or read [how LeadBuddie works](/how-it-works).
 
-[Watch the product demo](/demo) or [start the 30-day Growth trial](https://app.leadbuddie.com).
+[Watch the product demo](/demo) or [start free — 1 month of Growth](https://app.leadbuddie.com).

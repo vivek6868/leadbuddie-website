@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata, SITE_URL } from '@/lib/seo'
 import Image from 'next/image'
 import { CheckCircle2, Quote } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -7,19 +8,19 @@ import { TESTIMONIALS } from '@/lib/constants'
 
 const customer = TESTIMONIALS[0]
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Customer Story: Master Water Purifier | LeadBuddie',
   description: 'Master Water Purifier explains how LeadBuddie made handling more than 100 daily leads, replies and follow-ups easier.',
-  alternates: { canonical: '/case-study' },
-}
+  path: '/case-study',
+})
 
 const ARTICLE_SCHEMA = {
   '@context': 'https://schema.org', '@type': 'Article',
   headline: 'Customer Story: Master Water Purifier',
   description: 'Master Water Purifier explains how LeadBuddie made handling more than 100 daily leads, replies and follow-ups easier.',
-  url: 'https://leadbuddie.com/case-study', datePublished: '2026-02-28', dateModified: '2026-08-01',
-  author: { '@type': 'Organization', name: 'LeadBuddie', url: 'https://leadbuddie.com' },
-  publisher: { '@type': 'Organization', name: 'LeadBuddie', url: 'https://leadbuddie.com', logo: { '@type': 'ImageObject', url: 'https://leadbuddie.com/images/logo.png' } },
+  url: `${SITE_URL}/case-study`, datePublished: '2026-02-28', dateModified: '2026-08-01',
+  author: { '@type': 'Organization', name: 'LeadBuddie', url: SITE_URL },
+  publisher: { '@type': 'Organization', name: 'LeadBuddie', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo.png` } },
 }
 
 const workflow = [

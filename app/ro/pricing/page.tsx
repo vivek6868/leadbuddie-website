@@ -7,22 +7,21 @@ import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { roMetadata } from '@/lib/ro/metadata'
 import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
-import { formatRoPrice, RO_INTRO_MONTHS, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
+import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { formatRoPrice, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
 import { SITE_URL } from '@/lib/seo'
 
-const TITLE = `LeadBuddie RO Pricing | Plans from ${formatRoPrice(RO_PLANS.starter.standard.monthly)} per month`
-const DESCRIPTION =
-  'Compare LeadBuddie RO Starter, Growth and Scale. See monthly and yearly prices, the 12-month introductory offer, and service and AMC reminder limits.'
+const TITLE = `LeadBuddie RO pricing | ${PUBLIC_PRICE_LINE}`
+const DESCRIPTION = `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${formatRoPrice(RO_PLANS.starter.monthly)} a month, Growth is ${formatRoPrice(RO_PLANS.growth.monthly)} a month, and Scale is ${formatRoPrice(RO_PLANS.scale.monthly)} a month. ${GROWTH_FREE_LINE}`
 
 const FAQ = [
   {
     question: 'Is there a free trial?',
-    answer: 'New businesses can start with a 30-day free trial.',
+    answer: GROWTH_FREE_LINE,
   },
   {
-    question: 'When does the introductory offer end for my business?',
-    answer:
-      `Eligible Growth and Scale customers get the offer for ${RO_INTRO_MONTHS} months from their first paid billing date. The standard monthly price applies from month ${RO_INTRO_MONTHS + 1}. If you pay yearly upfront, the standard yearly price applies at your next annual renewal. Billing shows your price and the date the standard rate starts before you pay.`,
+    question: 'What are the monthly prices?',
+    answer: DESCRIPTION,
   },
   {
     question: 'What do the reminder limits cover?',
@@ -107,13 +106,11 @@ export default function LeadbuddieRoPricingPage() {
           />
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-700">
-            The introductory offer is available to eligible Growth and Scale customers for their first {RO_INTRO_MONTHS} paid months.
-            Yearly plans are paid upfront.
+            {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
           </p>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {RO_PLAN_LIST.map((plan) => {
-              const rates = plan.offer ?? plan.standard
               const isGrowth = plan.name === 'Growth'
 
               return (
@@ -126,15 +123,7 @@ export default function LeadbuddieRoPricingPage() {
                     <div>
                       <dt className="font-semibold">Monthly billing</dt>
                       <dd className="mt-1">
-                        <strong className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{formatRoPrice(rates.monthly)}</strong> / month
-                        {plan.offer && <span className="block opacity-85">First {RO_INTRO_MONTHS} months, then {formatRoPrice(plan.standard.monthly)} / month</span>}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold">Yearly billing</dt>
-                      <dd className="mt-1">
-                        <strong className="font-heading text-2xl font-extrabold tracking-[-0.04em]">{formatRoPrice(rates.yearly)}</strong> / year
-                        {plan.offer && <span className="block opacity-85">First year, then {formatRoPrice(plan.standard.yearly)} / year</span>}
+                        <strong className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{formatRoPrice(plan.monthly)}</strong> / month
                       </dd>
                     </div>
                   </dl>

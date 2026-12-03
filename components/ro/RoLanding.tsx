@@ -62,7 +62,7 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
     <>
       <section className="relative isolate overflow-hidden bg-[#061722] px-4 pb-16 pt-28 text-white sm:px-6 md:pb-24 md:pt-36 lg:px-8">
         <Image
-          src="/images/brand/water-operations-hero-v1.png"
+          src="/images/brand/water-operations-hero-v1.jpg"
           alt="An RO service team reviewing customer work in the office"
           fill
           priority
@@ -97,10 +97,17 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
             <h1 className="mt-4 font-heading text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.4rem]">
               {copy.h1}
             </h1>
+            <p className="mt-4 text-sm font-extrabold text-[#9af3c1]">{copy.priceLine}</p>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">{copy.lede}</p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400">{copy.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <SignupLink>{copy.primaryCta}</SignupLink>
+              <Link
+                href={RO_PRICING_PATH}
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/[0.07] px-5 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/[0.13] sm:w-auto"
+              >
+                {copy.plansLink}
+              </Link>
               <Link
                 href={RO_EXCEL_PATH}
                 className="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/[0.07] px-5 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/[0.13] sm:w-auto"
@@ -298,15 +305,11 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
                   {copy.growthKicker}
                 </span>
               </div>
-              <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-                {copy.growthTimeline.map((step) => (
-                  <li key={step.when} className="rounded-2xl border border-white/10 bg-white/[0.05] p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9af3c1]">{step.when}</p>
-                    <p className="mt-2 font-heading text-3xl font-extrabold tracking-[-0.04em]">{step.price}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-300">{step.detail}</p>
-                  </li>
-                ))}
-              </ol>
+              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.12em] text-[#9af3c1]">Monthly</p>
+              <p className="mt-2 font-heading text-4xl font-extrabold tracking-[-0.04em]">
+                {copy.growthPrice}
+                <span className="ml-2 text-lg font-semibold text-slate-300">/ month</span>
+              </p>
               <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.14em] text-[#9af3c1]">{copy.growthIncludes}</p>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {copy.growthPoints.map((item) => (
@@ -324,15 +327,11 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
             <article className="flex flex-col rounded-[28px] border border-slate-200 bg-white p-6 sm:p-8">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#087c5a]">{copy.scaleKicker}</p>
               <h3 className="mt-3 font-heading text-3xl font-extrabold tracking-[-0.04em] text-slate-950">{copy.scaleName}</h3>
-              <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-                {copy.scaleTimeline.map((step) => (
-                  <li key={step.when} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#087c5a]">{step.when}</p>
-                    <p className="mt-2 font-heading text-3xl font-extrabold tracking-[-0.04em] text-slate-950">{step.price}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-700">{step.detail}</p>
-                  </li>
-                ))}
-              </ol>
+              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.12em] text-[#087c5a]">Monthly</p>
+              <p className="mt-2 font-heading text-4xl font-extrabold tracking-[-0.04em] text-slate-950">
+                {copy.scalePrice}
+                <span className="ml-2 text-lg font-semibold text-slate-500">/ month</span>
+              </p>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">{copy.scaleCopy}</p>
               <ul className="mt-5 space-y-2">
                 {copy.scalePoints.map((item) => (

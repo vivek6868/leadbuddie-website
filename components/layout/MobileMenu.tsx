@@ -80,7 +80,7 @@ export function MobileMenu({ darkTrigger = false, onRequestDemo }: MobileMenuPro
                 {!logoError && (
                   <Image
                     src="/images/logo.png"
-                    alt=""
+                    alt="LeadBuddie"
                     width={36}
                     height={36}
                     className="h-8 w-8 rounded-lg object-contain"

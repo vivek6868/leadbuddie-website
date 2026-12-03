@@ -9,7 +9,7 @@ import {
 } from '@/lib/blog'
 import { BlogIndex } from '@/components/blog/BlogIndex'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { breadcrumbSchema, collectionPageSchema, SITE_URL } from '@/lib/seo'
+import { breadcrumbSchema, collectionPageSchema, pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ category: string }> }
 
@@ -60,12 +60,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${copy.title} | LeadBuddie`
   const path = categoryPath(category)
 
-  return {
+  return pageMetadata({
     title,
     description: copy.description,
-    alternates: { canonical: path },
-    openGraph: { title, description: copy.description, url: `${SITE_URL}${path}`, type: 'website' },
-  }
+    path,
+  })
 }
 
 export default async function BlogCategoryPage({ params }: Props) {

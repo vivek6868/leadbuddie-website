@@ -1,13 +1,14 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { BRAND, CONTACT } from '@/lib/constants'
 import { FileText, XCircle, CreditCard, Calendar } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Cancellation & Refund Policy — LeadBuddie',
   description: 'Cancellation and refund policy for LeadBuddie subscription service.',
-  alternates: { canonical: '/refund-policy' },
-}
+  path: '/refund-policy',
+})
 
 export default function RefundPolicyPage() {
   return (
@@ -80,8 +81,8 @@ export default function RefundPolicyPage() {
               <div>
                 <h2 className="text-xl font-bold text-text-primary mb-3">Trial Period</h2>
                 <p className="text-text-secondary leading-relaxed">
-                  No payment method is required to start the free trial. If you do not choose a paid plan when it ends,
-                  your account moves to the Free plan.
+                  Every new signup gets 1 month of Growth free. No payment method is required to start.
+                  If you do not choose a paid plan when that month ends, your account moves to the Free plan.
                 </p>
               </div>
             </div>

@@ -160,9 +160,9 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
           <div className="mt-12 rounded-[28px] bg-[#06271f] p-6 text-white sm:p-8">
             <h2 className="font-heading text-2xl font-extrabold tracking-[-0.04em]">Start with the customer file you have.</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              New businesses can start with a 30-day free trial.{' '}
+              Every new signup gets 1 month of Growth free. Starts from ₹999.{' '}
               <Link href={RO_PRICING_PATH} className="font-bold text-[#9af3c1] underline underline-offset-2">
-                Compare monthly and yearly prices
+                Compare monthly prices
               </Link>
               .
             </p>
