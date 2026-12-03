@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { HOW_IT_WORKS_STEPS } from '@/lib/constants'
 import * as Icons from 'lucide-react'
 import { CTASection } from '@/components/sections/CTASection'
@@ -15,11 +16,11 @@ const STEP_ICONS = {
   CheckCircle: Icons.CheckCircle,
 } as const
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'How LeadBuddie works — AI Sales Employee for WhatsApp',
   description: 'Connect your WhatsApp Business number, teach Buddie your business rules, and give every customer enquiry the right next step.',
-  alternates: { canonical: '/how-it-works' },
-}
+  path: '/how-it-works',
+})
 
 export default function HowItWorksPage() {
   return (

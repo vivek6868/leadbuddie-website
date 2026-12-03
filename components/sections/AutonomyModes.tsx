@@ -275,7 +275,7 @@ export function AutonomyModes() {
                       BUDDIE AI • AUTO MODE
                     </div>
                     <p className="text-text-primary leading-relaxed">
-                      Hi Priya! We&apos;ve drafted your contract. Here is the payment link for your Gold AMC renewal (₹2,499): <strong>pay.leadbuddie.com/pay/priya-392</strong>
+                      Hi Priya! We&apos;ve drafted your contract. Here is the payment link for your Gold AMC renewal (₹2,800): <strong>pay.leadbuddie.com/pay/priya-392</strong>
                     </p>
                   </div>
 

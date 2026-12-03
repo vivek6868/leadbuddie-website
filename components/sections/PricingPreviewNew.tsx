@@ -10,7 +10,7 @@ export function PricingPreviewNew() {
       <SectionHeader
         label="Pricing"
         title="Choose the plan that fits your social sales flow"
-        description="Every plan is built for WhatsApp + Instagram CRM workflows, with a 30-day free Growth trial to get started."
+        description="Every plan is built for WhatsApp + Instagram CRM workflows. Every new signup gets 1 month of Growth free. Starts from ₹999."
         centered
         className="mb-14 md:mb-16"
       />

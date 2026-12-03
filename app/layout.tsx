@@ -10,7 +10,9 @@ import { ScrollRevealClient } from '@/components/ui/ScrollRevealClient'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { MetaPixel } from '@/components/analytics/MetaPixel'
 import { SEO } from '@/lib/constants'
-import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA, SITE_URL } from '@/lib/seo'
+import { headers } from 'next/headers'
+import { DocumentLang } from '@/components/seo/DocumentLang'
+import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA, OG_IMAGE, SITE_URL } from '@/lib/seo'
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -41,24 +43,24 @@ export const metadata: Metadata = {
       { url: '/favicon.ico', sizes: '16x16', type: 'image/x-icon' },
     ],
     apple: [
-      { url: '/images/logo.png', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
   },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://leadbuddie.com',
+    url: SITE_URL,
     title: SEO.title,
     description: SEO.description,
     siteName: 'LeadBuddie',
-    images: [{ url: '/images/brand/water-operations-hero-v1.png', width: 1942, height: 809, alt: 'LeadBuddie — service and renewal software for water-treatment businesses' }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: SEO.title,
     description: SEO.description,
-    images: ['/images/brand/water-operations-hero-v1.png'],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -76,13 +78,21 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+function documentLang(pathname: string) {
+  if (pathname === '/ro/ta' || pathname.startsWith('/ro/ta/')) return 'ta'
+  if (pathname === '/ro/hi' || pathname.startsWith('/ro/hi/')) return 'hi'
+  return 'en-IN'
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const pathname = (await headers()).get('x-pathname') ?? ''
+  const lang = documentLang(pathname)
   return (
-    <html lang="en-IN" className={`${bricolage.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${bricolage.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         {/* Google tag (gtag.js) - Analytics GA4 + Ads */}
         <script
@@ -137,6 +147,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-bg-primary text-text-primary">
+        <DocumentLang />
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[2147483647] rounded-lg bg-white px-4 py-2 font-semibold text-slate-950 shadow-lg focus:not-sr-only">Skip to content</a>
         <JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA]} />
         <MetaPixel />

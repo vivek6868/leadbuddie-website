@@ -1,4 +1,4 @@
-import { formatRoPrice, RO_INTRO_MONTHS, RO_PLANS } from '@/lib/ro/pricing'
+import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -7,25 +7,25 @@ import {
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
-const starterPrice = formatRoPrice(RO_PLANS.starter.standard.monthly)
+const starterPrice = formatRoPrice(RO_PLANS.starter.monthly)
+const growthPrice = formatRoPrice(RO_PLANS.growth.monthly)
+const scalePrice = formatRoPrice(RO_PLANS.scale.monthly)
 const counts = {
   starter: RO_PLANS.starter.reminders.count.toLocaleString('en-IN'),
   growth: RO_PLANS.growth.reminders.count.toLocaleString('en-IN'),
   scale: RO_PLANS.scale.reminders.count.toLocaleString('en-IN'),
 }
-const timeline = ({ offer, standard }: typeof RO_PLANS.growth | typeof RO_PLANS.scale) => [
-  { when: `भुगतान के पहले ${RO_INTRO_MONTHS} महीने`, price: formatRoPrice(offer.monthly), detail: 'प्रति माह' },
-  { when: `${RO_INTRO_MONTHS} महीने के बाद`, price: formatRoPrice(standard.monthly), detail: 'प्रति माह' },
-]
 
 export const roCopyHi: RoCopy = {
   eyebrow: 'भारतीय RO डीलर, इंस्टॉलर और सर्विस सेंटर के लिए',
   productName: 'LeadBuddie RO',
-  h1: 'ग्राहक रिकॉर्ड, सर्विस जॉब और AMC रिन्यूअल — एक जगह।',
+  h1: 'RO सर्विस कारोबार के लिए LeadBuddie',
   lede:
-    'आपके ग्राहक रिकॉर्ड, RO इंस्टॉलेशन की जानकारी, आने वाली सर्विस, इंजीनियर के काम और AMC रिन्यूअल एक जगह। WhatsApp जोड़े बिना, अपनी मौजूदा ग्राहक Excel फ़ाइल से शुरू करें।',
+    'ग्राहक, AMC रिन्यूअल, फ़िल्टर बदलने और सर्विस ड्यू के रिमाइंडर, और टेक्नीशियन के काम एक जगह। तैयार होने पर WhatsApp रिमाइंडर भेजें।',
   intro:
-    'LeadBuddie RO भारत के लिए वॉटर प्यूरीफायर सर्विस सॉफ्टवेयर है। यह उन रेजिडेंशियल RO डीलर, इंस्टॉलर, सर्विस सेंटर और AMC कारोबार के लिए है जो करीब 200 से 5,000 या उससे ज़्यादा ग्राहक संभालते हैं, और आज काम Excel, रजिस्टर, या अलग-अलग सॉफ्टवेयर में रखते हैं।',
+    'तमिलनाडु में RO और वॉटर प्यूरीफायर सर्विस करने वाले मालिकों के लिए LeadBuddie RO। जो ग्राहक सूची आपके पास है, उसी से शुरू करें। WhatsApp ज़रूरी नहीं।',
+  priceLine: '₹999 से शुरू। हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।',
+  plansLink: 'प्लान देखें',
   primaryCta: 'साइन अप करें और Excel अपलोड करें',
   secondaryCta: 'ग्राहक Excel नमूना देखें',
   trust: [
@@ -73,7 +73,7 @@ export const roCopyHi: RoCopy = {
     {
       id: 'dues',
       title: 'सर्विस शेड्यूल और आने वाली ड्यू',
-      copy: 'कौन सी सर्विस आने वाली है, रजिस्टर या पुरानी शीट खोले बिना देखें।',
+      copy: 'फ़िल्टर बदलना और आगे की सर्विस, रजिस्टर या पुरानी शीट खोले बिना देखें।',
     },
     {
       id: 'requests',
@@ -147,11 +147,11 @@ export const roCopyHi: RoCopy = {
   jobCardItems: ['ग्राहक और पता', 'एरिया और फ़ोन', 'प्यूरीफायर मॉडल', 'विज़िट किस लिए है'],
   pricingEyebrow: 'LeadBuddie RO कीमत',
   pricingTitle: 'LeadBuddie RO के प्लान देखें',
-  pricingLede: 'पात्र ग्राहकों को Growth और Scale पर शुरुआती कीमत मिलती है। ऑफ़र पहले भुगतान से शुरू होता है।',
-  priceListLabel: 'सालाना कीमतें और रिमाइंडर की सीमा देखें',
+  pricingLede: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह। Growth ${growthPrice} प्रति माह। Scale ${scalePrice} प्रति माह। हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।`,
+  priceListLabel: 'मासिक कीमतें और रिमाइंडर की सीमा देखें',
   growthName: 'Growth',
   growthKicker: 'RO सर्विस सेंटर के लिए प्लान',
-  growthTimeline: timeline(RO_PLANS.growth),
+  growthPrice,
   growthIncludes: 'Growth पर आप क्या चलाते हैं',
   growthPoints: [
     `हर महीने सर्विस और AMC के कुल ${counts.growth} ऑटोमैटिक रिमाइंडर`,
@@ -167,7 +167,7 @@ export const roCopyHi: RoCopy = {
   ],
   growthCta: 'Growth शुरू करें और Excel अपलोड करें',
   scaleName: 'Scale',
-  scaleTimeline: timeline(RO_PLANS.scale),
+  scalePrice,
   scaleKicker: 'बढ़ती टीम के लिए',
   scaleCopy: 'Scale में Growth की सभी सुविधाएँ, ज़्यादा इंजीनियर लॉगिन और रिमाइंडर की ज़्यादा सीमा मिलती है।',
   scalePoints: [
@@ -176,7 +176,7 @@ export const roCopyHi: RoCopy = {
     'प्राथमिकता वाला सपोर्ट',
   ],
   scaleCta: 'Scale के लिए साइन अप करें',
-  starterNote: `Starter ${starterPrice} प्रति माह है। इसमें हर महीने सर्विस और AMC के कुल ${counts.starter} रिमाइंडर ड्राफ़्ट मिलते हैं।`,
+  starterNote: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह है। इसमें हर महीने सर्विस और AMC के कुल ${counts.starter} रिमाइंडर ड्राफ़्ट मिलते हैं।`,
   pricingNote:
     'WhatsApp बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है। WhatsApp जोड़े बिना भी LeadBuddie RO पूरा चलता है।',
   guidesEyebrow: 'गाइड',
@@ -218,7 +218,7 @@ export const roCopyHi: RoCopy = {
     },
     {
       question: 'क्या मुफ़्त ट्रायल है?',
-      answer: 'नए कारोबार 30 दिन का मुफ़्त ट्रायल पा सकते हैं। पात्र ग्राहकों के लिए शुरुआती ऑफ़र पहले भुगतान से शुरू होता है।',
+      answer: 'हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।',
     },
     {
       question: 'सपोर्ट से कैसे बात करें?',
@@ -238,6 +238,6 @@ export const roCopyHi: RoCopy = {
   supportLabel: 'सपोर्ट ईमेल',
   finalEyebrow: 'जो फ़ाइल आपके पास है, उसी से शुरू करें',
   finalTitle: 'ग्राहक Excel अपलोड करें और सर्विस लिस्ट खोलें।',
-  finalLede: '30 दिन के मुफ़्त ट्रायल के लिए साइन अप करें। रिमाइंडर भेजने के लिए तैयार होने पर WhatsApp जोड़ें।',
+  finalLede: 'हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है। रिमाइंडर भेजने के लिए तैयार होने पर WhatsApp जोड़ें।',
   finalCta: 'साइन अप करें और Excel अपलोड करें',
 }

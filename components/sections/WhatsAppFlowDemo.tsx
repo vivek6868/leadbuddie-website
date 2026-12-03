@@ -168,7 +168,7 @@ function Phone() {
 
               {/* AI text reply right after the attachment */}
               <Bubble side="right" delay="4.2s">
-                <p className="leading-snug">Hi Priya! Your <strong>Annual AMC Gold (₹2,499)</strong> includes priority service + 4 filter changes. Shall I book a quick call tomorrow to confirm?</p>
+                <p className="leading-snug">Hi Priya! Your <strong>Annual AMC Gold (₹2,800)</strong> includes priority service + 4 filter changes. Shall I book a quick call tomorrow to confirm?</p>
                 <BubbleMeta time="11:04 PM" sentByAi />
               </Bubble>
 

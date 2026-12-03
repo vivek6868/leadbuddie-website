@@ -27,12 +27,12 @@ Use your own customer count, AMC value and recorded renewal rate to measure the 
 
 | Dealer size | Active AMCs | Avg AMC value | Annual AMC revenue | Revenue lost @ 30% leak |
 | --- | ---: | ---: | ---: | ---: |
-| Small | 120 | ₹2,499 | ₹2,99,880 | **₹89,964** |
-| Mid-sized | 350 | ₹2,499 | ₹8,74,650 | **₹2,62,395** |
-| Large | 800 | ₹2,499 | ₹19,99,200 | **₹5,99,760** |
-| Multi-branch | 1,500 | ₹2,499 | ₹37,48,500 | **₹11,24,550** |
+| Small | 120 | ₹2,800 | ₹3,36,000 | **₹1,00,800** |
+| Mid-sized | 350 | ₹2,800 | ₹9,80,000 | **₹2,94,000** |
+| Large | 800 | ₹2,800 | ₹22,40,000 | **₹6,72,000** |
+| Multi-branch | 1,500 | ₹2,800 | ₹42,00,000 | **₹12,60,000** |
 
-A mid-sized dealer in this illustration would forgo ₹2,62,395 a year; a multi-branch dealer would forgo ₹11,24,550 a year. Calculate these figures from your own records before setting a target.
+A mid-sized dealer in this illustration would forgo ₹2,94,000 a year; a multi-branch dealer would forgo ₹12,60,000 a year. Calculate these figures from your own records before setting a target.
 
 The brutal part: **AMC revenue is your highest-margin revenue**. No acquisition cost. No new install. No commission to a sales rep. Most renewals cost you a single phone call. Lose them and you have lost almost-pure profit.
 

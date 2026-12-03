@@ -6,9 +6,9 @@ import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
 import { RO_HREFLANG, RO_PATH } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/lib/ro/schema'
 
-const TITLE = 'LeadBuddie RO | RO Service & AMC Software India'
+const TITLE = 'LeadBuddie for RO service businesses'
 const DESCRIPTION =
-  'LeadBuddie RO keeps RO customers, installations, service dues, engineer jobs and AMC renewals in one place. Start from your Excel. WhatsApp is optional.'
+  'LeadBuddie for RO and water-purifier service businesses in Tamil Nadu. Customers, AMC renewals, filter-change and service-due reminders, technician jobs and WhatsApp reminders. Starts from ₹999 a month.'
 
 export const metadata: Metadata = roMetadata({
   title: TITLE,
@@ -28,7 +28,7 @@ export default function LeadbuddieRoPage() {
         data={[
           leadbuddieRoSoftwareSchema({
             path: RO_PATH,
-            name: 'LeadBuddie RO',
+            name: 'LeadBuddie for RO service businesses',
             description: DESCRIPTION,
             inLanguage: 'en-IN',
           }),

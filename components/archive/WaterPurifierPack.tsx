@@ -53,9 +53,9 @@ function RenewalsDashboardMockup() {
 
       {/* Rows */}
       <div className="space-y-1.5">
-        <Row tone="bad" name="Priya Desai" sub="Kent Grand · in 1d · ₹2,499" />
+        <Row tone="bad" name="Priya Desai" sub="Kent Grand · in 1d · ₹2,800" />
         <Row tone="warn" name="Ramesh Kulkarni" sub="Kent Excell+ · in 2d · ₹3,200" />
-        <Row tone="ok" name="Suresh Menon" sub="Kent Supreme · in 5d · ₹2,499" />
+        <Row tone="ok" name="Suresh Menon" sub="Kent Supreme · in 5d · ₹2,800" />
         <Row tone="ok" name="Anita Shah" sub="Kent Maxx · in 6d · ₹1,999" />
       </div>
 
@@ -304,7 +304,7 @@ function CustomerDrawerMockup() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400 leading-tight">Current AMC</p>
-            <p className="text-[10px] font-semibold text-ink leading-tight mt-0.5">Annual Gold · ₹2,499</p>
+            <p className="text-[10px] font-semibold text-ink leading-tight mt-0.5">Annual Gold · ₹2,800</p>
             <p className="text-[9px] text-slate-500 leading-tight mt-0.5">Renewed 2× since 2024</p>
           </div>
         </div>
@@ -499,7 +499,7 @@ function PhoneThread() {
               <ChatDoc delay="3.4s" title="AMC Plans 2026.pdf" meta="2 pages · 1.2 MB" time="11:04 PM" />
 
               <ChatBubble side="right" delay="4.2s">
-                <p className="leading-snug">Hi Priya! Your <strong>Annual AMC Gold (₹2,499)</strong> includes priority service + 4 filter changes. Shall I book a quick call tomorrow to confirm?</p>
+                <p className="leading-snug">Hi Priya! Your <strong>Annual AMC Gold (₹2,800)</strong> includes priority service + 4 filter changes. Shall I book a quick call tomorrow to confirm?</p>
                 <ChatMeta time="11:04 PM" sentByAi />
               </ChatBubble>
 

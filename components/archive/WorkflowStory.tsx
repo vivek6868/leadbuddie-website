@@ -103,7 +103,7 @@ function RenewalVisual() {
       <div className="flex items-center gap-2 rounded-lg border border-rose-400/20 bg-rose-400/5 px-2.5 py-1.5">
         <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
         <span className="flex-1 text-[10px] text-white/80">Priya D. · due in 1d</span>
-        <span className="text-[9px] font-semibold text-white/50">₹2,499</span>
+        <span className="text-[9px] font-semibold text-white/50">₹2,800</span>
       </div>
       <div className="flex items-center gap-2 rounded-lg bg-white/5 px-2.5 py-1.5">
         <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />

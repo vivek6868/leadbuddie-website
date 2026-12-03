@@ -1,15 +1,16 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { BRAND, CONTACT } from '@/lib/constants'
 
 /** Update this when the policy text changes (Google Play and users expect an accurate date). */
 const LAST_UPDATED = 'April 15, 2026'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy — LeadBuddie',
   description: 'Privacy Policy for LeadBuddie. Learn how we collect, use, and protect your data.',
-  alternates: { canonical: '/privacy-policy' },
-}
+  path: '/privacy-policy',
+})
 
 export default function PrivacyPolicyPage() {
   return (

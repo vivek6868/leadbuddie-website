@@ -12,7 +12,7 @@ import { ApprovalDeskDemo } from './ApprovalDeskDemo'
 const TRUST_ITEMS = [
   { glyph: '✓', label: 'Meta Tech Provider', sub: 'Official WhatsApp partner' },
   { glyph: '⚲', label: 'DPDP compliant', sub: 'Secure data isolation' },
-  { glyph: '₹', label: 'Cancel anytime', sub: '30 days free, no card' },
+  { glyph: '₹', label: 'Starts from ₹999', sub: '1 month of Growth free' },
   { glyph: '→', label: 'On your number', sub: 'Existing WhatsApp · quick setup' },
   { glyph: '★', label: '1.5 lakh+ messages handled', sub: 'Across 75+ onboarded businesses' },
 ]
@@ -296,12 +296,11 @@ export function FinalCTA() {
             Stop losing leads to faster competitors.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-text-secondary">
-            Set up in minutes on your existing WhatsApp number. 30 days free. No credit card.
-            Cancel anytime.
+            Set up in minutes on your existing WhatsApp number. Starts from ₹999. Every new signup gets 1 month of Growth free.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Button href="https://app.leadbuddie.com" variant="primary" size="lg" className="w-full sm:w-auto">
-              Start free trial <span className="ml-1">→</span>
+              Start free <span className="ml-1">→</span>
             </Button>
             <Button href="/contact" variant="outline" size="lg" className="w-full sm:w-auto">
               Talk to a human

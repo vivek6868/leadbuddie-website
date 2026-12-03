@@ -1,39 +1,35 @@
 /**
  * Per-vertical plan ladders and plan gates for /pricing.
  *
- * Mirrors the product (leadmate-hutliv): config/plans.ts, config/wt-pricing.ts and
- * components/settings/wt-plan-card-content.ts. Water Treatment (WT, sold on this site as
- * "LeadBuddie RO") has its own ladder — wt_starter / growth_v2 / scale — with its own gates.
- * Every other business uses the generic ladder in PRICING_PLANS (lib/constants.ts).
+ * Water Treatment (WT, sold on this site as "LeadBuddie RO") and every other business
+ * use the same confirmed monthly prices (lib/public-pricing.ts). Feature lists still
+ * differ by the work the business does. Monthly prices only — no yearly total and no
+ * later-year rate.
  * Advertise only what is live: no Autopilot, automatic booking or assignment, stock, or
  * quotations/invoices on the WT cards (the product's WT cards leave them out too).
  */
+
+import { PUBLIC_MONTHLY, STARTER_NAME } from '@/lib/public-pricing'
 
 export type PricingVertical = 'wt' | 'other'
 
 export interface WtPlan {
   id: 'wt_starter' | 'growth_v2' | 'scale'
   name: string
-  listMonthly: number
-  listAnnual: number
-  /** First-12-months price (WT introductory offer). Starter has none. */
-  offerMonthly?: number
-  offerAnnual?: number
+  monthly: number
   description: string
   features: string[]
   highlighted?: boolean
   cta: string
 }
 
-export const WT_INTRO_OFFER_MONTHS = 12
 export const WT_ENGINEER_ADDON_PRICE = 299
 
 export const WT_PLANS: WtPlan[] = [
   {
     id: 'wt_starter',
-    name: 'Starter',
-    listMonthly: 999,
-    listAnnual: 9990,
+    name: STARTER_NAME,
+    monthly: PUBLIC_MONTHLY.starter,
     description: 'For the owner who runs customers and jobs alone — your whole RO service business in your pocket.',
     features: [
       'Customers, purifiers, service history and AMCs',
@@ -43,15 +39,12 @@ export const WT_PLANS: WtPlan[] = [
       'Payment reminders sent manually',
       'Job cards shared by link with an occasional helper',
     ],
-    cta: 'Start with Starter',
+    cta: 'Get started',
   },
   {
     id: 'growth_v2',
     name: 'Growth',
-    listMonthly: 2499,
-    listAnnual: 24990,
-    offerMonthly: 1999,
-    offerAnnual: 19990,
+    monthly: PUBLIC_MONTHLY.growth,
     description: 'For the office that receives work, assigns engineers and manages a team.',
     highlighted: true,
     features: [
@@ -62,15 +55,12 @@ export const WT_PLANS: WtPlan[] = [
       'Buddie follows up with leads that have not replied',
       'Up to 3 WhatsApp campaigns a month',
     ],
-    cta: 'Start free trial',
+    cta: 'Get started',
   },
   {
     id: 'scale',
     name: 'Scale',
-    listMonthly: 4999,
-    listAnnual: 49990,
-    offerMonthly: 3999,
-    offerAnnual: 39990,
+    monthly: PUBLIC_MONTHLY.scale,
     description: 'For bigger teams — more engineers, more numbers, more automatic reminders.',
     features: [
       'Everything in Growth, plus:',
@@ -80,7 +70,7 @@ export const WT_PLANS: WtPlan[] = [
       'Up to 2,000 automatic service and AMC reminders a month',
       'Priority support',
     ],
-    cta: 'Start free trial',
+    cta: 'Get started',
   },
 ]
 
@@ -90,7 +80,7 @@ export interface GateRow {
   values: string[]
 }
 
-export const WT_GATE_COLUMNS = ['Starter', 'Growth', 'Scale']
+export const WT_GATE_COLUMNS = ['Starter (Lite)', 'Growth', 'Scale']
 
 export const WT_GATE_ROWS: GateRow[] = [
   { label: 'Office logins', values: ['1', '5', '10'] },
@@ -108,7 +98,7 @@ export const WT_GATE_ROWS: GateRow[] = [
   { label: 'Priority support', values: ['—', '—', '✓'] },
 ]
 
-export const OTHER_GATE_COLUMNS = ['Free', 'Starter', 'Growth', 'Scale']
+export const OTHER_GATE_COLUMNS = ['Free', 'Starter (Lite)', 'Growth', 'Scale']
 
 export const OTHER_GATE_ROWS: GateRow[] = [
   { label: 'Leads', values: ['10', 'Unlimited', 'Unlimited', 'Unlimited'] },

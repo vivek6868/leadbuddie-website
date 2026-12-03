@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/seo'
 
 export const RO_OG_IMAGE = {
-  url: '/images/brand/water-operations-hero-v1.png',
-  width: 1942,
-  height: 809,
-  alt: 'LeadBuddie RO for Indian RO water purifier dealers and service centres',
+  url: '/images/og/home.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'LeadBuddie for RO service businesses',
 } as const
 
 export const RO_ENGINEER_IMAGE = {
@@ -31,7 +31,14 @@ export function roMetadata(opts: {
     keywords: opts.keywords,
     alternates: {
       canonical: opts.path,
-      languages: opts.languages,
+      languages: opts.languages
+        ? Object.fromEntries(
+            Object.entries(opts.languages).map(([code, href]) => [
+              code,
+              href.startsWith('http') ? href : `${SITE_URL}${href}`,
+            ]),
+          )
+        : undefined,
     },
     openGraph: {
       title: opts.title,

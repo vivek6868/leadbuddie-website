@@ -61,18 +61,20 @@ export type RoCopy = {
   exampleRows: { label: string; detail: string }[]
   jobCardTitle: string
   jobCardItems: string[]
+  priceLine: string
+  plansLink: string
   pricingEyebrow: string
   pricingTitle: string
   pricingLede: string
   priceListLabel: string
   growthName: string
   growthKicker: string
-  growthTimeline: { when: string; price: string; detail: string }[]
+  growthPrice: string
   growthIncludes: string
   growthPoints: string[]
   growthCta: string
   scaleName: string
-  scaleTimeline: RoCopy['growthTimeline']
+  scalePrice: string
   scaleKicker: string
   scaleCopy: string
   scalePoints: string[]

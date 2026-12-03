@@ -2,18 +2,14 @@ import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { Check } from 'lucide-react'
-import { WT_INTRO_OFFER_MONTHS, WT_PLANS } from '@/lib/pricing-verticals'
+import { WT_PLANS } from '@/lib/pricing-verticals'
 
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
-export function WtPlanCards({ isAnnual }: { isAnnual: boolean }) {
+export function WtPlanCards() {
   return (
     <div className="mx-auto mb-10 grid max-w-6xl gap-6 md:grid-cols-3">
       {WT_PLANS.map((plan) => {
-        const hasOffer = plan.offerMonthly !== undefined && plan.offerAnnual !== undefined
-        const price = isAnnual ? (hasOffer ? plan.offerAnnual! : plan.listAnnual) : (hasOffer ? plan.offerMonthly! : plan.listMonthly)
-        const list = isAnnual ? plan.listAnnual : plan.listMonthly
-        const period = isAnnual ? 'year' : 'month'
         return (
           <Card
             key={plan.id}
@@ -27,18 +23,10 @@ export function WtPlanCards({ isAnnual }: { isAnnual: boolean }) {
             )}
             <h3 className="mb-2 text-2xl font-bold text-text-primary">{plan.name}</h3>
             <div className="mb-1 flex items-baseline">
-              <span className="text-4xl font-bold text-text-primary">{inr(price)}</span>
-              <span className="ml-2 text-text-secondary">/{period}</span>
+              <span className="text-4xl font-bold text-text-primary">{inr(plan.monthly)}</span>
+              <span className="ml-2 text-text-secondary">/month</span>
             </div>
-            {hasOffer ? (
-              <p className="text-xs text-text-muted">
-                {isAnnual
-                  ? `First year only, then ${inr(list)}/year`
-                  : `For the first ${WT_INTRO_OFFER_MONTHS} months, then ${inr(list)}/month`}
-              </p>
-            ) : (
-              <p className="text-xs text-text-muted">{isAnnual ? `${inr(plan.listMonthly)}/month, billed annually` : 'Billed monthly'}</p>
-            )}
+            <p className="text-xs text-text-muted">Billed monthly</p>
             <p className="mb-6 mt-3 text-sm text-text-secondary">{plan.description}</p>
             <ul className="mb-8 space-y-3">
               {plan.features.map((f) => (

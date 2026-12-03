@@ -142,7 +142,7 @@ function WaterWorkboard() {
 
 const VERTICALS: { name: string; label: string; href: string; image: string; icon: LucideIcon; promise: string; steps: string[]; primary?: boolean }[] = [
   {
-    name: 'LeadBuddie RO', label: 'Primary vertical', href: '/ro', image: '/images/brand/water-operations-hero-v1.png', icon: Droplets,
+    name: 'LeadBuddie RO', label: 'Primary vertical', href: '/ro', image: '/images/brand/water-operations-hero-v1.jpg', icon: Droplets,
     promise: 'Customers, the units you installed, service visits and AMC renewals — all in one place.', steps: ['Customers & units', 'Service visits', 'AMC renewals'], primary: true,
   },
   {
@@ -159,7 +159,7 @@ export function PremiumHome() {
   return (
     <>
       <section className="relative isolate min-h-[820px] overflow-hidden bg-[#061722] px-4 pb-20 pt-28 text-white sm:px-6 md:pt-36 lg:px-8">
-        <Image src="/images/brand/water-operations-hero-v1.png" alt="A water purifier business owner reviewing service work with a technician" fill priority sizes="100vw" className="object-cover object-[66%_center]" />
+        <Image src="/images/brand/water-operations-hero-v1.jpg" alt="A water purifier business owner reviewing service work with a technician" fill priority sizes="100vw" className="object-cover object-[66%_center]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#061722_0%,rgba(6,23,34,0.97)_34%,rgba(6,23,34,0.56)_61%,rgba(6,23,34,0.12)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#061722_0%,transparent_48%)]" />
         <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:58px_58px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />

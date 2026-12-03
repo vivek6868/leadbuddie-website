@@ -13,7 +13,7 @@ export function PricingPreview() {
           Simple, Transparent Pricing
         </h2>
         <p className="text-lg text-dark-300 max-w-2xl mx-auto">
-          Start with a 30-day free trial. No credit card required.
+          Every new signup gets 1 month of Growth free. No credit card required. Starts from ₹999.
         </p>
       </div>
       
@@ -51,7 +51,7 @@ export function PricingPreview() {
               ))}
             </ul>
             <Button
-              href={plan.cta === 'Start Free Trial' ? 'https://app.leadbuddie.com' : '/pricing'}
+              href="https://app.leadbuddie.com"
               variant={plan.highlighted ? 'primary' : 'outline'}
               className="w-full"
             >

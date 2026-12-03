@@ -8,7 +8,7 @@ const hindi = Noto_Sans_Devanagari({
 
 export default function HindiRoLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div lang="hi-IN" className={`${hindi.className} [&_.font-heading]:[font-family:inherit]`}>
+    <div lang="hi" className={`${hindi.className} [&_.font-heading]:[font-family:inherit]`}>
       {children}
     </div>
   )

@@ -1,14 +1,15 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Building2, MapPin, Target, Users } from 'lucide-react'
 import { CTASection } from '@/components/sections/CTASection'
 import { Section } from '@/components/ui/Section'
 import { BRAND, CONTACT } from '@/lib/constants'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About LeadBuddie — Built for Indian WhatsApp-First Teams',
   description: 'LeadBuddie is a product of Hutliv Technologies LLP, founded in India in 2025 to help WhatsApp-first service and sales teams organise customer conversations.',
-  alternates: { canonical: '/about' },
-}
+  path: '/about',
+})
 
 const VALUES = [
   { icon: Target, title: 'Useful outcomes', copy: 'We focus on helping a customer conversation reach a clear next step, not on adding another dashboard for a busy team.' },

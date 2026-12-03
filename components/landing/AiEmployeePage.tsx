@@ -59,7 +59,7 @@ export function AiEmployeePage() {
               <h1 className="font-heading text-[3rem] font-extrabold leading-[0.94] tracking-[-0.065em] sm:text-6xl">Turn WhatsApp enquiries into <span className="text-[#79eea0]">useful next steps.</span></h1>
               <p className="mt-6 max-w-2xl text-[1.03rem] leading-relaxed text-slate-300 sm:text-lg">LeadBuddie helps Indian service and sales teams teach Buddie what is true for their business, respond within owner-set controls, and give people the context to finish the work.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={APP_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-[#082315] shadow-[0_14px_34px_rgba(37,211,102,0.22)] transition hover:-translate-y-0.5 hover:bg-[#6dec99]">Start your 30-day trial <ArrowRight className="h-4 w-4" /></a>
+                <a href={APP_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-[#082315] shadow-[0_14px_34px_rgba(37,211,102,0.22)] transition hover:-translate-y-0.5 hover:bg-[#6dec99]">Start free <ArrowRight className="h-4 w-4" /></a>
                 <Link href="/demo" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-5 py-3 text-sm font-bold text-white transition hover:bg-white/[0.1]">See the product in action <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </div>

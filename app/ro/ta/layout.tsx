@@ -8,7 +8,7 @@ const tamil = Noto_Sans_Tamil({
 
 export default function TamilRoLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div lang="ta-IN" className={`${tamil.className} [&_.font-heading]:[font-family:inherit]`}>
+    <div lang="ta" className={`${tamil.className} [&_.font-heading]:[font-family:inherit]`}>
       {children}
     </div>
   )

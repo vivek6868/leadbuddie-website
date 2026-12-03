@@ -126,7 +126,7 @@ npm start
 
 Create a `.env.local` file (optional for now):
 ```env
-NEXT_PUBLIC_SITE_URL=https://leadbuddie.com
+NEXT_PUBLIC_SITE_URL=https://www.leadbuddie.com
 ```
 
 ### Update Contact Information

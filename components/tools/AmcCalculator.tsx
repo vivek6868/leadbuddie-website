@@ -52,7 +52,7 @@ export function AmcCalculator() {
   const reduce = useReducedMotion()
   const [currency, setCurrency] = useState<'USD' | 'INR'>('INR')
   const [customers, setCustomers] = useState(500)
-  const [amcPrice, setAmcPrice] = useState(2499)
+  const [amcPrice, setAmcPrice] = useState(2800)
   const [currentRate, setCurrentRate] = useState(45)
   const [targetRate, setTargetRate] = useState(70)
 
@@ -66,7 +66,7 @@ export function AmcCalculator() {
     if (cur === 'USD') {
       setAmcPrice(150)
     } else {
-      setAmcPrice(2499)
+      setAmcPrice(2800)
     }
   }
 

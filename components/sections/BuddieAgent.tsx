@@ -55,7 +55,7 @@ const WORK_ITEMS: WorkItem[] = [
     id: '3',
     intent: 'Renewal due',
     contact: 'Priya Desai (Gold AMC)',
-    details: 'Contract expires in 5 days. Drafted standard renewal invoice (₹2,499) + payment link.',
+    details: 'Contract expires in 5 days. Drafted standard renewal invoice (₹2,800) + payment link.',
     status: 'drafted',
     action: 'Send Gold AMC reminder',
     icon: RefreshCcw,

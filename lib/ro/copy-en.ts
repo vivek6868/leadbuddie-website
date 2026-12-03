@@ -1,4 +1,5 @@
-import { formatRoPrice, RO_INTRO_MONTHS, RO_PLANS } from '@/lib/ro/pricing'
+import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -7,25 +8,25 @@ import {
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
-const starterPrice = formatRoPrice(RO_PLANS.starter.standard.monthly)
+const starterPrice = formatRoPrice(RO_PLANS.starter.monthly)
+const growthPrice = formatRoPrice(RO_PLANS.growth.monthly)
+const scalePrice = formatRoPrice(RO_PLANS.scale.monthly)
 const counts = {
   starter: RO_PLANS.starter.reminders.count.toLocaleString('en-IN'),
   growth: RO_PLANS.growth.reminders.count.toLocaleString('en-IN'),
   scale: RO_PLANS.scale.reminders.count.toLocaleString('en-IN'),
 }
-const timeline = ({ offer, standard }: typeof RO_PLANS.growth | typeof RO_PLANS.scale) => [
-  { when: `First ${RO_INTRO_MONTHS} paid months`, price: formatRoPrice(offer.monthly), detail: 'Per month' },
-  { when: `After ${RO_INTRO_MONTHS} months`, price: formatRoPrice(standard.monthly), detail: 'Per month' },
-]
 
 export const roCopyEn: RoCopy = {
-  eyebrow: 'For Indian RO dealers, installers and service centres',
+  eyebrow: 'For RO and water-purifier service businesses in Tamil Nadu',
   productName: 'LeadBuddie RO',
-  h1: 'Customer records, service jobs and AMC renewals in one place.',
+  h1: 'LeadBuddie for RO service businesses',
   lede:
-    'Your customer records, RO installation details, upcoming services, engineer jobs and AMC renewals in one place. Start with your existing customer Excel file, even without connecting WhatsApp.',
+    'Keep customers, AMC renewals, filter-change and service-due reminders, and technician jobs in one place. Send WhatsApp reminders when you are ready.',
   intro:
-    'LeadBuddie RO is water purifier service software for India. It is built for residential RO dealers, installers, service centres and AMC businesses that look after about 200 to 5,000 or more customers, and today track the work in Excel, a paper register, or software that does not connect.',
+    'LeadBuddie RO is for owners who service RO and water purifiers in Tamil Nadu. Start from the customer list you already keep. WhatsApp is optional.',
+  priceLine: `${PUBLIC_PRICE_LINE}. ${GROWTH_FREE_LINE}`,
+  plansLink: 'See plans',
   primaryCta: 'Sign up and upload your Excel',
   secondaryCta: 'See the customer Excel template',
   trust: [
@@ -73,7 +74,7 @@ export const roCopyEn: RoCopy = {
     {
       id: 'dues',
       title: 'Service schedules and upcoming dues',
-      copy: 'See which services are coming up, instead of hunting through a register or an old sheet.',
+      copy: 'See filter changes and other service visits that are coming up, instead of hunting through a register or an old sheet.',
     },
     {
       id: 'requests',
@@ -147,11 +148,11 @@ export const roCopyEn: RoCopy = {
   jobCardItems: ['Customer and address', 'Area and phone', 'Purifier model', 'What the visit is for'],
   pricingEyebrow: 'LeadBuddie RO pricing',
   pricingTitle: 'Compare LeadBuddie RO plans',
-  pricingLede: 'Growth and Scale have introductory pricing for eligible customers. The offer starts with your first paid bill.',
-  priceListLabel: 'See yearly prices and reminder limits',
+  pricingLede: `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${starterPrice} a month, Growth is ${growthPrice} a month, and Scale is ${scalePrice} a month.`,
+  priceListLabel: 'See monthly prices and reminder limits',
   growthName: 'Growth',
   growthKicker: 'The plan for an RO service centre',
-  growthTimeline: timeline(RO_PLANS.growth),
+  growthPrice,
   growthIncludes: 'What you run on Growth',
   growthPoints: [
     `${counts.growth} automatic service and AMC reminders per month, combined`,
@@ -167,7 +168,7 @@ export const roCopyEn: RoCopy = {
   ],
   growthCta: 'Start Growth and upload Excel',
   scaleName: 'Scale',
-  scaleTimeline: timeline(RO_PLANS.scale),
+  scalePrice,
   scaleKicker: 'More room for a growing team',
   scaleCopy: 'Scale includes everything in Growth, with more engineer logins and a larger reminder allowance.',
   scalePoints: [
@@ -176,7 +177,7 @@ export const roCopyEn: RoCopy = {
     'Priority support',
   ],
   scaleCta: 'Sign up for Scale',
-  starterNote: `Starter is ${starterPrice} per month and includes ${counts.starter} service and AMC reminder drafts per month.`,
+  starterNote: `${RO_PLANS.starter.name} is ${starterPrice} per month and includes ${counts.starter} service and AMC reminder drafts per month.`,
   pricingNote:
     'WhatsApp conversation charges may apply separately via your Meta account. You can use LeadBuddie RO fully without connecting WhatsApp.',
   guidesEyebrow: 'Practical guides',
@@ -218,7 +219,7 @@ export const roCopyEn: RoCopy = {
     },
     {
       question: 'Is there a free trial?',
-      answer: 'New businesses start with a 30-day free trial. The introductory offer starts with your first paid bill if you are eligible.',
+      answer: GROWTH_FREE_LINE,
     },
     {
       question: 'How do I contact support?',
@@ -227,7 +228,7 @@ export const roCopyEn: RoCopy = {
     {
       question: 'Who is LeadBuddie RO for?',
       answer:
-        'Indian residential RO dealers, installers, service centres and AMC businesses that look after about 200 to 5,000 or more customers and currently track the work in Excel, a register, or disconnected software.',
+        'RO and water-purifier service businesses in Tamil Nadu — dealers, installers, service centres and AMC businesses that currently track customers in Excel, a register, or disconnected software.',
     },
     {
       question: 'What does Scale add?',
@@ -238,6 +239,6 @@ export const roCopyEn: RoCopy = {
   supportLabel: 'Email support',
   finalEyebrow: 'Start from the file you have',
   finalTitle: 'Upload your customer Excel and open the service list.',
-  finalLede: 'Sign up for a 30-day free trial. Connect WhatsApp when you are ready to send reminders.',
+  finalLede: `${GROWTH_FREE_LINE} Connect WhatsApp when you are ready to send reminders.`,
   finalCta: 'Sign up and upload your Excel',
 }

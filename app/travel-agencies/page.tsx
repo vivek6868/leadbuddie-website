@@ -2,19 +2,19 @@ import type { Metadata } from 'next'
 import { Plane } from 'lucide-react'
 import { AgentVerticalPage } from '@/components/landing/AgentVerticalPage'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { breadcrumbSchema, faqSchema, serviceSchema, SITE_URL, softwareApplicationSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema, SITE_URL, softwareApplicationSchema } from '@/lib/seo'
 
 const PATH = '/travel-agencies'
 const TITLE = 'AI Agent for Travel Agencies — Enquiry to Quote Request | LeadBuddie'
 const DESCRIPTION = 'Buddie answers travel enquiries for your agency, asks the questions you need — destination, dates, travellers, budget — and hands your team a quote-ready request instead of another half-finished chat.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
+  path: PATH,
   keywords: 'travel agency software India, travel enquiry management, travel quote request software, tour operator enquiry management, WhatsApp automation for travel agents, travel agency lead management',
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, type: 'website', images: ['/images/stories/travel-owner-ready-lead.webp'] },
-}
+  image: '/images/stories/travel-owner-ready-lead.webp',
+})
 
 const FAQ = [
   { question: 'Does Buddie confirm a booking?', answer: 'No. Buddie collects the trip details and raises the request. Your team checks availability, the itinerary, supplier terms and the final price before anything is confirmed.' },

@@ -1,12 +1,13 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { Shield, Mail, Trash2, CheckCircle2 } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Delete Your LeadBuddie Account — LeadBuddie',
   description: 'Learn how to request permanent deletion of your LeadBuddie account and associated data.',
-  alternates: { canonical: '/data-deletion-instructions' },
-}
+  path: '/data-deletion-instructions',
+})
 
 export default function DataDeletionInstructionsPage() {
   return (

@@ -5,6 +5,7 @@ import {
   serviceSchema,
   faqSchema,
   breadcrumbSchema,
+  pageMetadata,
   softwareApplicationSchema,
   SITE_URL,
 } from '@/lib/seo'
@@ -14,19 +15,13 @@ const TITLE = 'AI Employee for WhatsApp Sales Teams | LeadBuddie'
 const DESCRIPTION =
   'LeadBuddie helps Indian WhatsApp-first teams use approved business knowledge to answer enquiries, collect details and create useful next steps with owner-set controls.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
+  path: PATH,
   keywords:
     'ai employee for business, ai sales employee whatsapp, whatsapp ai employee, whatsapp lead management software, whatsapp booking automation, whatsapp crm india',
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE_URL}${PATH}`,
-    type: 'website',
-  },
-}
+})
 
 const FAQ = [
   {

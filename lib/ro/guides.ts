@@ -1,4 +1,5 @@
-import { formatRoPrice, RO_INTRO_MONTHS, RO_PLANS } from '@/lib/ro/pricing'
+import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoGuideContent } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -135,7 +136,7 @@ export const amcGuide: RoGuideContent = {
     {
       question: 'How much is LeadBuddie RO for AMC renewals?',
       answer:
-        `From ${formatRoPrice(RO_PLANS.starter.standard.monthly)} per month for Starter, with monthly and yearly billing available. Growth and Scale have ${RO_INTRO_MONTHS}-month introductory pricing for eligible customers.`,
+        `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${formatRoPrice(RO_PLANS.starter.monthly)} a month, Growth is ${formatRoPrice(RO_PLANS.growth.monthly)} a month, and Scale is ${formatRoPrice(RO_PLANS.scale.monthly)} a month. ${GROWTH_FREE_LINE}`,
     },
   ],
   related: relatedExcept(RO_AMC_PATH),
@@ -342,7 +343,7 @@ export const excelGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: `From ${formatRoPrice(RO_PLANS.starter.standard.monthly)} per month for Starter, with yearly billing available. Write to ${SUPPORT_EMAIL} if the sheet will not upload and tell us which column is causing trouble.`,
+      text: `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${formatRoPrice(RO_PLANS.starter.monthly)} a month, Growth is ${formatRoPrice(RO_PLANS.growth.monthly)} a month, and Scale is ${formatRoPrice(RO_PLANS.scale.monthly)} a month. ${GROWTH_FREE_LINE} Write to ${SUPPORT_EMAIL} if the sheet will not upload and tell us which column is causing trouble.`,
     },
   ],
   faq: [

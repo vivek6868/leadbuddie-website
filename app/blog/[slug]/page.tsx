@@ -13,7 +13,9 @@ import { FinalCTA } from '@/components/sections/FinalCTA'
 import { ReadingProgress } from '@/components/blog/ReadingProgress'
 import { TableOfContents } from '@/components/blog/TableOfContents'
 
-const BASE_URL = 'https://leadbuddie.com'
+import { OG_IMAGE, SITE_URL } from '@/lib/seo'
+
+const BASE_URL = SITE_URL
 
 interface TocItem {
   id: string
@@ -70,7 +72,7 @@ export async function generateMetadata({ params }: Props) {
   const title = post.seoTitle ?? `${post.title} | LeadBuddie Blog`
   const description = post.description
   const canonical = `${BASE_URL}/blog/${slug}`
-  const ogImage = post.image ? `${BASE_URL}${post.image}` : undefined
+  const ogImage = post.image ? `${BASE_URL}${post.image}` : `${BASE_URL}${OG_IMAGE.url}`
 
   return {
     title,
