@@ -8,6 +8,8 @@ import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { DemoModalProvider } from '@/components/providers/DemoModalProvider'
 import { ScrollRevealClient } from '@/components/ui/ScrollRevealClient'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { Analytics } from '@vercel/analytics/next'
+import { CtaTracker } from '@/components/analytics/CtaTracker'
 import { MetaPixel } from '@/components/analytics/MetaPixel'
 import { SEO } from '@/lib/constants'
 import { headers } from 'next/headers'
@@ -110,38 +112,75 @@ export default async function RootLayout({
             `,
           }}
         />
-        {/* Event snippet for Purchase conversion - call gtag_report_conversion on CTA click */}
+        {/* Ads conversion for app links. Beacon when gtag is loaded so the click is not held.
+            If the tag cannot beacon yet, follow the link after a short fallback (150ms, was 800ms).
+            signup_click / login_click are sent by CtaTracker. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              function gtag_report_conversion(url) {
-                var navigated = false;
-                var callback = function () {
-                  if (navigated) return;
-                  navigated = true;
-                  if (typeof(url) != 'undefined') {
-                    window.location = url;
+              (function () {
+                var SEND_TO = 'AW-17930856536/wtseCNjOv_IbENjQjOZC';
+                var NAV_FALLBACK_MS = 150;
+                function appLink(target) {
+                  if (!target || !target.closest) return null;
+                  var a = target.closest('a[href*="app.leadbuddie.com"]');
+                  if (!a || !a.href) return null;
+                  try {
+                    var host = new URL(a.href).hostname.toLowerCase().replace(/^www\\./, '');
+                    if (host !== 'app.leadbuddie.com') return null;
+                  } catch (err) {
+                    return null;
                   }
-                };
-                var fallback = window.setTimeout(callback, 800);
-                gtag('event', 'conversion', {
-                  'send_to': 'AW-17930856536/wtseCNjOv_IbENjQjOZC',
-                  'value': 1.0,
-                  'currency': 'INR',
-                  'transaction_id': '',
-                  'event_callback': function () { window.clearTimeout(fallback); callback(); }
-                });
-                return false;
-              }
-              document.addEventListener('DOMContentLoaded', function() {
-                document.body.addEventListener('click', function(e) {
-                  var a = e.target.closest('a[href*="app.leadbuddie.com"]');
-                  if (a && a.href && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                    e.preventDefault();
-                    gtag_report_conversion(a.href);
+                  return a;
+                }
+                function sendConversion(onDone) {
+                  if (typeof gtag !== 'function') {
+                    if (onDone) onDone();
+                    return;
                   }
-                });
-              });
+                  var params = {
+                    send_to: SEND_TO,
+                    value: 1.0,
+                    currency: 'INR',
+                    transaction_id: '',
+                    transport_type: 'beacon'
+                  };
+                  if (onDone) {
+                    params.event_callback = onDone;
+                    params.event_timeout = NAV_FALLBACK_MS;
+                  }
+                  gtag('event', 'conversion', params);
+                }
+                function onPointer(e) {
+                  var primary = e.type === 'click' && e.button === 0;
+                  var middle = e.type === 'auxclick' && e.button === 1;
+                  if (!primary && !middle) return;
+                  var a = appLink(e.target);
+                  if (!a) return;
+                  var modified = !!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+                  var opensElsewhere = (!!a.target && a.target !== '_self') || a.hasAttribute('download');
+                  var canBeacon = typeof navigator.sendBeacon === 'function' && !!window.google_tag_manager;
+                  var intercept = primary && !modified && !opensElsewhere && !e.defaultPrevented && !canBeacon;
+                  if (!intercept) {
+                    sendConversion(null);
+                    return;
+                  }
+                  e.preventDefault();
+                  var done = false;
+                  var go = function () {
+                    if (done) return;
+                    done = true;
+                    window.location.href = a.href;
+                  };
+                  var timer = window.setTimeout(go, NAV_FALLBACK_MS);
+                  sendConversion(function () {
+                    window.clearTimeout(timer);
+                    go();
+                  });
+                }
+                document.addEventListener('click', onPointer, true);
+                document.addEventListener('auxclick', onPointer, true);
+              })();
             `,
           }}
         />
@@ -151,6 +190,8 @@ export default async function RootLayout({
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[2147483647] rounded-lg bg-white px-4 py-2 font-semibold text-slate-950 shadow-lg focus:not-sr-only">Skip to content</a>
         <JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA]} />
         <MetaPixel />
+        <Analytics />
+        <CtaTracker />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <DemoModalProvider>
             <ScrollRevealClient />
