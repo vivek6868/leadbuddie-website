@@ -13,7 +13,7 @@ import { FinalCTA } from '@/components/sections/FinalCTA'
 import { ReadingProgress } from '@/components/blog/ReadingProgress'
 import { TableOfContents } from '@/components/blog/TableOfContents'
 
-import { OG_IMAGE, SITE_URL } from '@/lib/seo'
+import { OG_IMAGE, SITE_URL, pageMetadata } from '@/lib/seo'
 
 const BASE_URL = SITE_URL
 
@@ -57,6 +57,12 @@ function formatDate(dateStr: string): string {
   })
 }
 
+/** Front matter dates arrive as Date objects. Open Graph needs an ISO string. */
+function metadataDate(value: string | Date): string {
+  const date = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(date.getTime()) ? String(value) : date.toISOString()
+}
+
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
@@ -71,30 +77,24 @@ export async function generateMetadata({ params }: Props) {
 
   const title = post.seoTitle ?? `${post.title} | LeadBuddie Blog`
   const description = post.description
-  const canonical = `${BASE_URL}/blog/${slug}`
-  const ogImage = post.image ? `${BASE_URL}${post.image}` : `${BASE_URL}${OG_IMAGE.url}`
-
-  return {
+  const metadata = pageMetadata({
     title,
     description,
-    alternates: { canonical },
+    path: `/blog/${slug}`,
+    type: 'article',
+    image: post.image ? { url: post.image, alt: post.title } : OG_IMAGE,
+  })
+
+  return {
+    ...metadata,
     robots: post.isPublished ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
+      ...metadata.openGraph,
       type: 'article',
-      title,
-      description,
-      url: canonical,
-      publishedTime: post.date,
-      modifiedTime: post.dateModified ?? post.date,
+      publishedTime: metadataDate(post.date),
+      modifiedTime: metadataDate(post.dateModified ?? post.date),
       authors: [post.author],
       section: post.category,
-      ...(ogImage && { images: [{ url: ogImage }] }),
-    },
-    twitter: {
-      card: ogImage ? 'summary_large_image' : 'summary',
-      title,
-      description,
-      ...(ogImage && { images: [ogImage] }),
     },
   }
 }
