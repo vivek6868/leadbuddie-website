@@ -6,7 +6,9 @@ import remarkGfm from 'remark-gfm'
 import { ArrowLeft, Clock, User } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
-import { getPostBySlug, getAllSlugs, getRelatedPosts, getRelatedPostsByCategory, categoryPath, blogLanguageAlternates, blogTranslation } from '@/lib/blog'
+import { getPostBySlug, getAllSlugs, getRelatedPosts, getRelatedPostsByCategory, categoryPath, blogLanguageAlternates, blogTranslations, type BlogLang } from '@/lib/blog'
+import { hindiFont } from '@/lib/fonts/devanagari'
+import { tamilFont } from '@/lib/fonts/tamil'
 import { BlogCard } from '@/components/blog/BlogCard'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FinalCTA } from '@/components/sections/FinalCTA'
@@ -56,8 +58,9 @@ function extractToc(content: string): TocItem[] {
   return items
 }
 
-function formatDate(dateStr: string, lang: 'en' | 'hi' = 'en'): string {
-  return new Date(dateStr).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+function formatDate(dateStr: string, lang: BlogLang = 'en'): string {
+  const locale = lang === 'hi' ? 'hi-IN' : lang === 'ta' ? 'ta-IN' : 'en-IN'
+  return new Date(dateStr).toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -90,7 +93,7 @@ export async function generateMetadata({ params }: Props) {
     description,
     path: `/blog/${slug}`,
     type: 'article',
-    locale: post.lang === 'hi' ? 'hi_IN' : 'en_IN',
+    locale: post.lang === 'hi' ? 'hi_IN' : post.lang === 'ta' ? 'ta_IN' : 'en_IN',
     ...(languages ? { languages } : {}),
     image: post.image ? { url: post.image, alt: post.title } : OG_IMAGE,
   })
@@ -118,7 +121,8 @@ export default async function BlogPostPage({ params }: Props) {
   const moreInCategory = getRelatedPostsByCategory(slug, post.category, 3)
   const tocItems = extractToc(post.content)
   const hi = post.lang === 'hi'
-  const translation = blogTranslation(slug)
+  const ta = post.lang === 'ta'
+  const translations = blogTranslations(slug)
 
   const breadcrumbItems = [
     { label: 'Blog', href: '/blog' },
@@ -146,7 +150,7 @@ export default async function BlogPostPage({ params }: Props) {
     image: post.image ? `${BASE_URL}${post.image}` : `${BASE_URL}/images/logo.png`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/blog/${slug}` },
     articleSection: post.category,
-    inLanguage: hi ? 'hi-IN' : 'en-IN',
+    inLanguage: hi ? 'hi-IN' : ta ? 'ta-IN' : 'en-IN',
   }
 
   const breadcrumbJsonLd = {
@@ -177,7 +181,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <ReadingProgress />
 
-      <div lang={hi ? 'hi' : undefined} className={hi ? 'blog-hi' : undefined}>
+      <div lang={hi ? 'hi' : ta ? 'ta' : undefined} className={hi ? 'blog-hi' : ta ? `${tamilFont.className} blog-ta` : undefined}>
       {/* ============ ARTICLE HERO ============ */}
       <header className="relative overflow-hidden bg-ink pt-24 pb-12 md:pt-32 md:pb-16">
         <div className="pointer-events-none absolute inset-0 z-0">
@@ -195,7 +199,7 @@ export default async function BlogPostPage({ params }: Props) {
               className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              {hi ? 'ब्लॉग पर वापस' : 'Back to blog'}
+              {hi ? 'ब्लॉग पर वापस' : ta ? 'வலைப்பதிவுக்குத் திரும்பு' : 'Back to blog'}
             </Link>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -207,21 +211,22 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
               <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
                 <Clock className="h-3.5 w-3.5" />
-                {hi ? `${post.readTimeMinutes} मिनट` : `${post.readTimeMinutes} min read`}
+                {hi ? `${post.readTimeMinutes} मिनट` : ta ? `${post.readTimeMinutes} நிமிடம்` : `${post.readTimeMinutes} min read`}
               </span>
-              {translation && (
+              {translations.map((item) => (
                 <Link
-                  href={translation.href}
-                  hrefLang={translation.hrefLang}
-                  lang={translation.lang}
-                  className={`text-xs font-semibold text-brand-hover underline-offset-2 hover:underline ${translation.lang === 'hi' ? 'blog-hi' : ''}`}
+                  key={item.hrefLang}
+                  href={item.href}
+                  hrefLang={item.hrefLang}
+                  lang={item.lang}
+                  className={`text-xs font-semibold text-brand-hover underline-offset-2 hover:underline ${item.lang === 'hi' ? hindiFont.className : ''} ${item.lang === 'ta' ? tamilFont.className : ''}`}
                 >
-                  {translation.label}
+                  {item.label}
                 </Link>
-              )}
+              ))}
             </div>
 
-            <h1 className={`mt-5 font-display text-3xl font-bold tracking-tight text-text-primary md:text-5xl ${hi ? 'leading-[1.4]' : 'leading-[1.1]'}`}>
+            <h1 className={`mt-5 font-display text-3xl font-bold tracking-tight text-text-primary md:text-5xl ${hi || ta ? 'leading-[1.45]' : 'leading-[1.1]'}`}>
               {post.title}
             </h1>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
@@ -242,7 +247,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {post.author}
                 </span>
                 <time className="text-xs text-text-muted" dateTime={post.date}>
-                  {hi ? `प्रकाशित ${formatDate(post.date, 'hi')}` : `Published ${formatDate(post.date)}`}
+                  {hi ? `प्रकाशित ${formatDate(post.date, 'hi')}` : ta ? `வெளியானது ${formatDate(post.date, 'ta')}` : `Published ${formatDate(post.date)}`}
                 </time>
               </div>
             </div>

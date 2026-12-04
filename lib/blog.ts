@@ -6,7 +6,7 @@ const BLOG_DIR = path.join(process.cwd(), 'content/blog')
 
 export type BlogCategory = 'Operations' | 'CRM' | 'WhatsApp' | 'Automation' | 'Case Study'
 
-export type BlogLang = 'en' | 'hi'
+export type BlogLang = 'en' | 'hi' | 'ta'
 
 export interface BlogPostMeta {
   title: string
@@ -20,7 +20,7 @@ export interface BlogPostMeta {
   image: string
   readTimeMinutes: number
   isPublished: boolean
-  /** Page language. English posts omit it. Hindi posts set `hi`. */
+  /** Page language. English posts omit it. Hindi is `hi`, Tamil is `ta`. */
   lang: BlogLang
   /** Optional editorial update date. Omit it when a post has not been substantively updated. */
   dateModified?: string
@@ -43,7 +43,7 @@ function readPostBySlug(slug: string): BlogPost | null {
     ...(data as BlogPostMeta),
     slug: data.slug ?? slug,
     isPublished: data.isPublished !== false,
-    lang: data.lang === 'hi' ? 'hi' : 'en',
+    lang: data.lang === 'hi' || data.lang === 'ta' ? data.lang : 'en',
     content,
   }
 }
@@ -164,44 +164,63 @@ export function categoryFromSlug(slug: string): BlogCategory | null {
 }
 
 const HINDI_SLUG_SUFFIX = '-hindi'
+const TAMIL_SLUG_SUFFIX = '-tamil'
 
-/** Hindi posts use the English slug plus `-hindi`. */
+/** Hindi posts use the English slug plus `-hindi`. Tamil posts use `-tamil`. */
 export function blogLangFromSlug(slug: string): BlogLang {
-  return slug.endsWith(HINDI_SLUG_SUFFIX) ? 'hi' : 'en'
+  if (slug.endsWith(HINDI_SLUG_SUFFIX)) return 'hi'
+  if (slug.endsWith(TAMIL_SLUG_SUFFIX)) return 'ta'
+  return 'en'
 }
 
 export function englishBlogSlug(slug: string): string {
-  return slug.endsWith(HINDI_SLUG_SUFFIX) ? slug.slice(0, -HINDI_SLUG_SUFFIX.length) : slug
+  if (slug.endsWith(HINDI_SLUG_SUFFIX)) return slug.slice(0, -HINDI_SLUG_SUFFIX.length)
+  if (slug.endsWith(TAMIL_SLUG_SUFFIX)) return slug.slice(0, -TAMIL_SLUG_SUFFIX.length)
+  return slug
 }
 
 /**
- * hreflang paths when both the English post and its Hindi version are published.
- * Codes match the RO pages: en-IN, hi-IN, and x-default on the English URL.
+ * hreflang paths for every published language of this post.
+ * Codes match the RO pages. x-default is the English URL.
+ * A pair with only English and Hindi stays en-IN / hi-IN. Tamil is included when that file is published.
  */
 export function blogLanguageAlternates(slug: string): Record<string, string> | undefined {
   const en = englishBlogSlug(slug)
-  const hi = `${en}${HINDI_SLUG_SUFFIX}`
-  const enPost = getPostBySlug(en)
-  const hiPost = getPostBySlug(hi)
-  if (!enPost?.isPublished || !hiPost?.isPublished) return undefined
+  const versions: Array<[string, string]> = [
+    ['en-IN', en],
+    ['hi-IN', `${en}${HINDI_SLUG_SUFFIX}`],
+    ['ta-IN', `${en}${TAMIL_SLUG_SUFFIX}`],
+  ]
+  const published = versions.filter(([, version]) => getPostBySlug(version)?.isPublished)
+  if (!getPostBySlug(en)?.isPublished || published.length < 2) return undefined
   return {
-    'en-IN': `/blog/${en}`,
-    'hi-IN': `/blog/${hi}`,
+    ...Object.fromEntries(published.map(([code, version]) => [code, `/blog/${version}`])),
     'x-default': `/blog/${en}`,
   }
 }
 
-/** The other published language of this post, for the on-page switch. */
-export function blogTranslation(slug: string): {
+const TRANSLATION_LINKS: Record<BlogLang, { hrefLang: 'en-IN' | 'hi-IN' | 'ta-IN'; label: string }> = {
+  en: { hrefLang: 'en-IN', label: 'English' },
+  hi: { hrefLang: 'hi-IN', label: 'हिन्दी' },
+  ta: { hrefLang: 'ta-IN', label: 'தமிழ்' },
+}
+
+/** Other published languages of this post, for the on-page switch. */
+export function blogTranslations(slug: string): Array<{
   href: string
-  hrefLang: 'en-IN' | 'hi-IN'
+  hrefLang: 'en-IN' | 'hi-IN' | 'ta-IN'
   label: string
   lang: BlogLang
-} | null {
+}> {
   const alternates = blogLanguageAlternates(slug)
-  if (!alternates) return null
-  if (blogLangFromSlug(slug) === 'hi') {
-    return { href: alternates['en-IN'], hrefLang: 'en-IN', label: 'English में पढ़ें', lang: 'en' }
-  }
-  return { href: alternates['hi-IN'], hrefLang: 'hi-IN', label: 'हिन्दी में पढ़ें', lang: 'hi' }
+  if (!alternates) return []
+  const current = blogLangFromSlug(slug)
+  return (Object.keys(TRANSLATION_LINKS) as BlogLang[])
+    .filter((lang) => lang !== current && alternates[TRANSLATION_LINKS[lang].hrefLang])
+    .map((lang) => ({
+      href: alternates[TRANSLATION_LINKS[lang].hrefLang],
+      hrefLang: TRANSLATION_LINKS[lang].hrefLang,
+      label: TRANSLATION_LINKS[lang].label,
+      lang,
+    }))
 }

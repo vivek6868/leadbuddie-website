@@ -7,6 +7,7 @@ function langFor(pathname: string) {
   if (pathname === '/ro/ta' || pathname.startsWith('/ro/ta/')) return 'ta'
   if (pathname === '/ro/hi' || pathname.startsWith('/ro/hi/')) return 'hi'
   if (/^\/blog\/[^/]+-hindi$/.test(pathname)) return 'hi'
+  if (/^\/blog\/[^/]+-tamil$/.test(pathname)) return 'ta'
   return 'en-IN'
 }
 
