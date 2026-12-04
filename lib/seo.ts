@@ -33,23 +33,37 @@ export function pageMetadata(opts: {
   path: string
   keywords?: string
   type?: 'website' | 'article'
+  locale?: 'en_IN' | 'hi_IN' | 'ta_IN'
+  /** hreflang code to path or absolute URL, same shape as the RO pages. */
+  languages?: Record<string, string>
   image?: { url: string; width?: number; height?: number; alt?: string } | string
 }): Metadata {
   const path = opts.path === '/' ? '/' : opts.path.startsWith('/') ? opts.path : `/${opts.path}`
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
   const image = opts.image ?? OG_IMAGE
+  const languages = opts.languages
+    ? Object.fromEntries(
+        Object.entries(opts.languages).map(([code, href]) => [
+          code,
+          href.startsWith('http') ? href : `${SITE_URL}${href}`,
+        ]),
+      )
+    : undefined
   return {
     title: opts.title,
     description: opts.description,
     keywords: opts.keywords,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(languages ? { languages } : {}),
+    },
     openGraph: {
       title: opts.title,
       description: opts.description,
       url,
       type: opts.type ?? 'website',
       siteName: 'LeadBuddie',
-      locale: 'en_IN',
+      locale: opts.locale ?? 'en_IN',
       images: [image],
     },
     twitter: {

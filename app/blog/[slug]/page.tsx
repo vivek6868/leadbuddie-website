@@ -6,7 +6,7 @@ import remarkGfm from 'remark-gfm'
 import { ArrowLeft, Clock, User } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
-import { getPostBySlug, getAllSlugs, getRelatedPosts, getRelatedPostsByCategory, categoryPath } from '@/lib/blog'
+import { getPostBySlug, getAllSlugs, getRelatedPosts, getRelatedPostsByCategory, categoryPath, blogLanguageAlternates, blogTranslation } from '@/lib/blog'
 import { BlogCard } from '@/components/blog/BlogCard'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FinalCTA } from '@/components/sections/FinalCTA'
@@ -30,6 +30,18 @@ function getPlainText(node: any): string {
   return ''
 }
 
+/** Keeps letters and combining marks so Hindi headings keep their matras. */
+function headingId(text: string): string {
+  const id = text
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\s-]/gu, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+  return id || 'section'
+}
+
 function extractToc(content: string): TocItem[] {
   const headingRegex = /^(##|###) (.*)$/gm
   const items: TocItem[] = []
@@ -39,18 +51,13 @@ function extractToc(content: string): TocItem[] {
   while ((match = headingRegex.exec(cleanContent)) !== null) {
     const level = match[1].length
     const text = match[2].trim()
-    const id = text
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-    items.push({ id, text, level })
+    items.push({ id: headingId(text), text, level })
   }
   return items
 }
 
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-IN', {
+function formatDate(dateStr: string, lang: 'en' | 'hi' = 'en'): string {
+  return new Date(dateStr).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -77,11 +84,14 @@ export async function generateMetadata({ params }: Props) {
 
   const title = post.seoTitle ?? `${post.title} | LeadBuddie Blog`
   const description = post.description
+  const languages = blogLanguageAlternates(slug)
   const metadata = pageMetadata({
     title,
     description,
     path: `/blog/${slug}`,
     type: 'article',
+    locale: post.lang === 'hi' ? 'hi_IN' : 'en_IN',
+    ...(languages ? { languages } : {}),
     image: post.image ? { url: post.image, alt: post.title } : OG_IMAGE,
   })
 
@@ -107,6 +117,8 @@ export default async function BlogPostPage({ params }: Props) {
   const related = getRelatedPosts(slug, 4)
   const moreInCategory = getRelatedPostsByCategory(slug, post.category, 3)
   const tocItems = extractToc(post.content)
+  const hi = post.lang === 'hi'
+  const translation = blogTranslation(slug)
 
   const breadcrumbItems = [
     { label: 'Blog', href: '/blog' },
@@ -134,6 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
     image: post.image ? `${BASE_URL}${post.image}` : `${BASE_URL}/images/logo.png`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/blog/${slug}` },
     articleSection: post.category,
+    inLanguage: hi ? 'hi-IN' : 'en-IN',
   }
 
   const breadcrumbJsonLd = {
@@ -164,6 +177,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <ReadingProgress />
 
+      <div lang={hi ? 'hi' : undefined} className={hi ? 'blog-hi' : undefined}>
       {/* ============ ARTICLE HERO ============ */}
       <header className="relative overflow-hidden bg-ink pt-24 pb-12 md:pt-32 md:pb-16">
         <div className="pointer-events-none absolute inset-0 z-0">
@@ -181,7 +195,7 @@ export default async function BlogPostPage({ params }: Props) {
               className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to blog
+              {hi ? 'ब्लॉग पर वापस' : 'Back to blog'}
             </Link>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -193,11 +207,21 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
               <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
                 <Clock className="h-3.5 w-3.5" />
-                {post.readTimeMinutes} min read
+                {hi ? `${post.readTimeMinutes} मिनट` : `${post.readTimeMinutes} min read`}
               </span>
+              {translation && (
+                <Link
+                  href={translation.href}
+                  hrefLang={translation.hrefLang}
+                  lang={translation.lang}
+                  className={`text-xs font-semibold text-brand-hover underline-offset-2 hover:underline ${translation.lang === 'hi' ? 'blog-hi' : ''}`}
+                >
+                  {translation.label}
+                </Link>
+              )}
             </div>
 
-            <h1 className="mt-5 font-display text-3xl font-bold leading-[1.1] tracking-tight text-text-primary md:text-5xl">
+            <h1 className={`mt-5 font-display text-3xl font-bold tracking-tight text-text-primary md:text-5xl ${hi ? 'leading-[1.4]' : 'leading-[1.1]'}`}>
               {post.title}
             </h1>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
@@ -218,7 +242,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {post.author}
                 </span>
                 <time className="text-xs text-text-muted" dateTime={post.date}>
-                  Published {formatDate(post.date)}
+                  {hi ? `प्रकाशित ${formatDate(post.date, 'hi')}` : `Published ${formatDate(post.date)}`}
                 </time>
               </div>
             </div>
@@ -258,11 +282,7 @@ export default async function BlogPostPage({ params }: Props) {
                 components={{
                   h2: ({ node, children, ...props }) => {
                     const text = getPlainText(children)
-                    const id = text
-                      .toLowerCase()
-                      .replace(/[^\w\s-]/g, '')
-                      .replace(/\s+/g, '-')
-                      .replace(/-+/g, '-')
+                    const id = headingId(text)
                     return (
                       <h2
                         id={id}
@@ -275,11 +295,7 @@ export default async function BlogPostPage({ params }: Props) {
                   },
                   h3: ({ node, children, ...props }) => {
                     const text = getPlainText(children)
-                    const id = text
-                      .toLowerCase()
-                      .replace(/[^\w\s-]/g, '')
-                      .replace(/\s+/g, '-')
-                      .replace(/-+/g, '-')
+                    const id = headingId(text)
                     return (
                       <h3
                         id={id}
@@ -424,6 +440,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </aside>
         </div>
+      </div>
       </div>
 
       {/* ============ MORE IN CATEGORY ============ */}

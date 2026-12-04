@@ -83,6 +83,7 @@ export const metadata: Metadata = {
 function documentLang(pathname: string) {
   if (pathname === '/ro/ta' || pathname.startsWith('/ro/ta/')) return 'ta'
   if (pathname === '/ro/hi' || pathname.startsWith('/ro/hi/')) return 'hi'
+  if (/^\/blog\/[^/]+-hindi$/.test(pathname)) return 'hi'
   return 'en-IN'
 }
 

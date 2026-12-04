@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { getAllPosts, getCategories, categoryPath } from '@/lib/blog'
+import { blogLanguageAlternates, getAllPosts, getCategories, categoryPath } from '@/lib/blog'
 import { RO_HI_PATH, RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
 import { SITE_URL } from '@/lib/seo'
 
@@ -32,12 +32,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogEntries: MetadataRoute.Sitemap = [
     entry('/blog', 0.9, 'weekly'),
     ...getCategories().map((category) => entry(categoryPath(category), 0.75, 'weekly')),
-    ...blogPosts.map((post) => ({
-      url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: new Date(post.dateModified ?? post.date),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
+    ...blogPosts.map((post) => {
+      const languages = blogLanguageAlternates(post.slug)
+      return {
+        url: `${SITE_URL}/blog/${post.slug}`,
+        lastModified: new Date(post.dateModified ?? post.date),
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+        ...(languages
+          ? {
+              alternates: {
+                languages: Object.fromEntries(
+                  Object.entries(languages).map(([code, href]) => [code, `${SITE_URL}${href}`]),
+                ),
+              },
+            }
+          : {}),
+      }
+    }),
   ]
 
   const roLanguages = { alternates: { languages: RO_LANGUAGES } }
