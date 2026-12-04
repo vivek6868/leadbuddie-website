@@ -18,6 +18,7 @@ function formatDate(dateStr: string): string {
 
 export function BlogCard({ post, compact = false, featured = false }: BlogCardProps) {
   const href = `/blog/${post.slug}`
+  const hi = post.lang === 'hi'
 
   /* ---------- Featured variant ---------- */
   if (featured) {
@@ -50,10 +51,10 @@ export function BlogCard({ post, compact = false, featured = false }: BlogCardPr
           <span className="mb-4 inline-flex w-fit rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-hover">
             {post.category}
           </span>
-          <h2 className="font-display text-2xl font-bold leading-tight text-text-primary md:text-3xl">
+          <h2 lang={hi ? 'hi' : undefined} className={`font-display text-2xl font-bold text-text-primary md:text-3xl ${hi ? 'blog-hi leading-snug' : 'leading-tight'}`}>
             {post.title}
           </h2>
-          <p className="mt-4 line-clamp-3 text-base leading-relaxed text-text-secondary md:text-[17px]">
+          <p lang={hi ? 'hi' : undefined} className={`mt-4 line-clamp-3 text-base leading-relaxed text-text-secondary md:text-[17px] ${hi ? 'blog-hi' : ''}`}>
             {post.description}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-muted">
@@ -99,7 +100,7 @@ export function BlogCard({ post, compact = false, featured = false }: BlogCardPr
           <span className="mb-2 inline-flex rounded-full border border-brand/25 bg-brand/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-hover">
             {post.category}
           </span>
-          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-text-primary transition-colors group-hover:text-brand-hover">
+          <h3 lang={hi ? 'hi' : undefined} className={`line-clamp-2 text-sm font-semibold leading-snug text-text-primary transition-colors group-hover:text-brand-hover ${hi ? 'blog-hi' : ''}`}>
             {post.title}
           </h3>
           <div className="mt-2 text-[11px] text-text-muted">
@@ -136,10 +137,10 @@ export function BlogCard({ post, compact = false, featured = false }: BlogCardPr
         <span className="mb-3 inline-flex w-fit rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-hover">
           {post.category}
         </span>
-        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-text-primary transition-colors group-hover:text-brand-hover">
+        <h3 lang={hi ? 'hi' : undefined} className={`line-clamp-2 text-lg font-semibold leading-snug text-text-primary transition-colors group-hover:text-brand-hover ${hi ? 'blog-hi' : ''}`}>
           {post.title}
         </h3>
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-text-secondary">
+        <p lang={hi ? 'hi' : undefined} className={`mt-2 line-clamp-3 text-sm leading-relaxed text-text-secondary ${hi ? 'blog-hi' : ''}`}>
           {post.description}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-[11px] text-text-muted">

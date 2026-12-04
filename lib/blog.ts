@@ -6,6 +6,8 @@ const BLOG_DIR = path.join(process.cwd(), 'content/blog')
 
 export type BlogCategory = 'Operations' | 'CRM' | 'WhatsApp' | 'Automation' | 'Case Study'
 
+export type BlogLang = 'en' | 'hi'
+
 export interface BlogPostMeta {
   title: string
   /** Optional search-result title when the editorial headline is intentionally longer. */
@@ -18,6 +20,8 @@ export interface BlogPostMeta {
   image: string
   readTimeMinutes: number
   isPublished: boolean
+  /** Page language. English posts omit it. Hindi posts set `hi`. */
+  lang: BlogLang
   /** Optional editorial update date. Omit it when a post has not been substantively updated. */
   dateModified?: string
 }
@@ -39,6 +43,7 @@ function readPostBySlug(slug: string): BlogPost | null {
     ...(data as BlogPostMeta),
     slug: data.slug ?? slug,
     isPublished: data.isPublished !== false,
+    lang: data.lang === 'hi' ? 'hi' : 'en',
     content,
   }
 }
@@ -65,6 +70,7 @@ export function getAllPosts(): BlogPostMeta[] {
         image: post.image,
         readTimeMinutes: post.readTimeMinutes,
         isPublished: post.isPublished,
+        lang: post.lang,
         ...(post.dateModified && { dateModified: post.dateModified }),
       })
     }
@@ -155,4 +161,47 @@ export function categoryPath(category: BlogCategory): string {
 export function categoryFromSlug(slug: string): BlogCategory | null {
   const wanted = slug.toLowerCase()
   return CATEGORY_ORDER.find((c) => categorySlug(c) === wanted) ?? null
+}
+
+const HINDI_SLUG_SUFFIX = '-hindi'
+
+/** Hindi posts use the English slug plus `-hindi`. */
+export function blogLangFromSlug(slug: string): BlogLang {
+  return slug.endsWith(HINDI_SLUG_SUFFIX) ? 'hi' : 'en'
+}
+
+export function englishBlogSlug(slug: string): string {
+  return slug.endsWith(HINDI_SLUG_SUFFIX) ? slug.slice(0, -HINDI_SLUG_SUFFIX.length) : slug
+}
+
+/**
+ * hreflang paths when both the English post and its Hindi version are published.
+ * Codes match the RO pages: en-IN, hi-IN, and x-default on the English URL.
+ */
+export function blogLanguageAlternates(slug: string): Record<string, string> | undefined {
+  const en = englishBlogSlug(slug)
+  const hi = `${en}${HINDI_SLUG_SUFFIX}`
+  const enPost = getPostBySlug(en)
+  const hiPost = getPostBySlug(hi)
+  if (!enPost?.isPublished || !hiPost?.isPublished) return undefined
+  return {
+    'en-IN': `/blog/${en}`,
+    'hi-IN': `/blog/${hi}`,
+    'x-default': `/blog/${en}`,
+  }
+}
+
+/** The other published language of this post, for the on-page switch. */
+export function blogTranslation(slug: string): {
+  href: string
+  hrefLang: 'en-IN' | 'hi-IN'
+  label: string
+  lang: BlogLang
+} | null {
+  const alternates = blogLanguageAlternates(slug)
+  if (!alternates) return null
+  if (blogLangFromSlug(slug) === 'hi') {
+    return { href: alternates['en-IN'], hrefLang: 'en-IN', label: 'English में पढ़ें', lang: 'en' }
+  }
+  return { href: alternates['hi-IN'], hrefLang: 'hi-IN', label: 'हिन्दी में पढ़ें', lang: 'hi' }
 }

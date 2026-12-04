@@ -129,6 +129,27 @@ body {
   background: var(--color-text-muted);
 }
 
+/* Hindi blog copy. --font-hindi comes from the blog layout (Noto Sans Devanagari).
+   Unlayered so it wins over the base body font and heading utilities.
+   Wrap on spaces. Do not break inside a Devanagari word. */
+.blog-hi,
+.blog-hi :where(h1, h2, h3, h4, p, li, td, th, span, a, blockquote, strong, time) {
+  font-family: var(--font-hindi), var(--font-body), sans-serif;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: auto;
+}
+
+.blog-hi :where(h1) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.blog-hi :where(h2, h3, h4) {
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
 /* Ensure contact form input and textarea text is visible (light backgrounds) */
 input[type="text"],
 input[type="email"],
