@@ -203,6 +203,12 @@ export const roCopyEn: RoCopy = {
       title: 'RO customers from Excel',
       copy: 'Download a sample customer sheet and upload the file you already maintain.',
     },
+    {
+      href: '/amc-revenue-calculator',
+      label: 'Calculator',
+      title: 'AMC revenue calculator',
+      copy: 'Enter your customers, average AMC value and renewals missed each month. The result is an estimate from your numbers.',
+    },
   ],
   faqTitle: 'Questions RO dealers ask first',
   faqLede: `Support is a real person at ${SUPPORT_EMAIL}.`,

@@ -202,17 +202,19 @@ export default async function RootLayout({
               {children}
             </main>
             <Footer />
-            {/* Persistent "Chat on WhatsApp" bubble — hides itself on the /contact page where
-                the same CTA already lives. Renders once, follows the user across navigation. */}
+            {/* Persistent "Chat on WhatsApp" bubble. Hides on pages that already end on a
+                WhatsApp action. Renders once, follows the user across navigation. */}
             <WhatsAppFloatingButton />
           </DemoModalProvider>
         </ThemeProvider>
-        <script
-          src="https://app.leadbuddie.com/widget.js"
-          data-lb-key="HutlivTech123nologies"
-          data-lb-theme="light"
-          async
-        ></script>
+        {pathname !== '/amc-revenue-calculator' ? (
+          <script
+            src="https://app.leadbuddie.com/widget.js"
+            data-lb-key="HutlivTech123nologies"
+            data-lb-theme="light"
+            async
+          />
+        ) : null}
       </body>
     </html>
   )
