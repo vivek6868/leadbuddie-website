@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/analytics/cta.test.mts"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/analytics/cta.test.mts lib/seo-pages/copy-guards.test.mts"
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",

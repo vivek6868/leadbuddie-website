@@ -2,8 +2,13 @@ import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
+  RO_AMC_SOFTWARE_TA_PATH,
   RO_DUE_PATH,
   RO_EXCEL_PATH,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_TA_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
@@ -181,7 +186,8 @@ export const roCopyTa: RoCopy = {
     'WhatsApp உரையாடல் கட்டணம் உங்கள் Meta கணக்கில் தனியாக வரலாம். WhatsApp-ஐ இணைக்காமலே LeadBuddie RO-வை முழுமையாகப் பயன்படுத்தலாம்.',
   guidesEyebrow: 'வழிகாட்டிகள்',
   guidesTitle: 'நீங்கள் சிக்கும் இடத்தைப் படியுங்கள்.',
-  guidesLede: 'RO அலுவலகங்கள் முதலில் கேட்கும் மூன்று வேலைகளுக்கான குறுகிய வழிகாட்டிகள். ஆங்கிலத்தில். வாடிக்கையாளர் கதைகளோ புனைந்த எண்களோ இல்லை.',
+  guidesLede:
+    'AMC, சர்வீஸ் due, Excel — இவை ஆங்கில வழிகாட்டி. RO AMC சாப்ட்வேரும் வாட்டர் பியூரிஃபயர் சர்வீஸ் சாப்ட்வேரும் தமிழிலும் இருக்கு. ஒப்பீடு ஆங்கிலத்துல. கஸ்டமர் கதையோ புனைந்த எண்ணோ இல்ல.',
   guidesCta: 'வழிகாட்டியைப் படியுங்கள்',
   guides: [
     {
@@ -201,6 +207,36 @@ export const roCopyTa: RoCopy = {
       label: 'Excel',
       title: 'Excel-லிருந்து RO வாடிக்கையாளர்கள்',
       copy: 'மாதிரி வாடிக்கையாளர் தாளைப் பதிவிறக்குங்கள். நீங்கள் ஏற்கனவே வைத்திருக்கும் கோப்பைப் பதிவேற்றுங்கள்.',
+    },
+    {
+      href: RO_AMC_SOFTWARE_TA_PATH,
+      label: 'AMC சாப்ட்வேர்',
+      title: 'RO AMC சாப்ட்வேர்',
+      copy: 'யாரு ஒப்பந்தம் முடியுது, எந்த பியூரிஃபயர், எவ்வளவு தொகை. தமிழில்.',
+    },
+    {
+      href: RO_WATER_SOFTWARE_TA_PATH,
+      label: 'சர்வீஸ் சாப்ட்வேர்',
+      title: 'வாட்டர் பியூரிஃபயர் சர்வீஸ் சாப்ட்வேர்',
+      copy: 'போன் வரும்போது யூனிட், due, இன்ஜினியர், AMC ஒரே பதிவுல. தமிழில்.',
+    },
+    {
+      href: RO_VS_SERVEWELL_PATH,
+      label: 'ஒப்பீடு',
+      title: 'LeadBuddie vs ServeWell',
+      copy: 'பகிரங்க விலை, பீச்சர். பக்கம் ஆங்கிலத்துல.',
+    },
+    {
+      href: RO_VS_AMCFLOW_PATH,
+      label: 'ஒப்பீடு',
+      title: 'LeadBuddie vs AMCFlow',
+      copy: 'AMCFlow-ன் பகிரங்க பிளானும் LeadBuddie RO-வும். ஆங்கிலத்துல.',
+    },
+    {
+      href: RO_VS_VYAPAR_PATH,
+      label: 'ஒப்பீடு',
+      title: 'LeadBuddie vs Vyapar',
+      copy: 'GST பில் ஒரு பக்கம், சர்வீஸ் லிஸ்ட் இன்னொரு பக்கம். ஆங்கிலத்துல.',
     },
   ],
   faqTitle: 'RO டீலர்கள் முதலில் கேட்கும் கேள்விகள்',

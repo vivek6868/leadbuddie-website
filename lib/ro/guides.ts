@@ -3,6 +3,7 @@ import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoGuideContent } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
+  RO_AMC_SOFTWARE_PATH,
   RO_DUE_PATH,
   RO_EXCEL_PATH,
   RO_HI_PATH,
@@ -10,6 +11,10 @@ import {
   RO_PRICING_PATH,
   RO_TA_PATH,
   RO_UPDATED,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
@@ -21,6 +26,11 @@ const relatedBase = [
   { href: RO_AMC_PATH, label: 'RO AMC renewal tracking' },
   { href: RO_DUE_PATH, label: 'RO service due reminders' },
   { href: RO_EXCEL_PATH, label: 'RO customers from Excel' },
+  { href: RO_AMC_SOFTWARE_PATH, label: 'RO AMC software' },
+  { href: RO_WATER_SOFTWARE_PATH, label: 'Water purifier service software' },
+  { href: RO_VS_SERVEWELL_PATH, label: 'LeadBuddie vs ServeWell' },
+  { href: RO_VS_AMCFLOW_PATH, label: 'LeadBuddie vs AMCFlow' },
+  { href: RO_VS_VYAPAR_PATH, label: 'LeadBuddie vs Vyapar' },
 ]
 
 function relatedExcept(path: string) {

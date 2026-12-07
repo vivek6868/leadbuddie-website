@@ -26,6 +26,18 @@ const columns = [
     ],
   },
   {
+    title: 'RO software',
+    links: [
+      { name: 'RO AMC software', href: '/ro/amc-software' },
+      { name: 'RO AMC software in Tamil', href: '/ro/ta/amc-software' },
+      { name: 'Water purifier service software', href: '/ro/water-purifier-service-software' },
+      { name: 'Water purifier service software in Tamil', href: '/ro/ta/water-purifier-service-software' },
+      { name: 'LeadBuddie vs ServeWell', href: '/ro/leadbuddie-vs-servewell' },
+      { name: 'LeadBuddie vs AMCFlow', href: '/ro/leadbuddie-vs-amcflow' },
+      { name: 'LeadBuddie vs Vyapar', href: '/ro/leadbuddie-vs-vyapar' },
+    ],
+  },
+  {
     title: 'Learn',
     links: [
       { name: 'Resources', href: '/resources' },
@@ -42,7 +54,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#07111f] text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_1.85fr]">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_2.2fr]">
           <div className="max-w-md">
             <p className="font-heading text-2xl font-extrabold tracking-[-0.04em]">LeadBuddie</p>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">LeadBuddie keeps track of your customers, service visits, renewals and enquiries — and tells your team what needs doing today. Built in India for water treatment, travel and retail businesses.</p>
@@ -53,7 +65,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid gap-9 sm:grid-cols-3">
+          <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-4">
             {columns.map((column) => (
               <div key={column.title}>
                 <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-[#8bf0aa]">{column.title}</h2>

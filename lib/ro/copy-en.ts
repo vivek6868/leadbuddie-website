@@ -3,8 +3,13 @@ import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
+  RO_AMC_SOFTWARE_PATH,
   RO_DUE_PATH,
   RO_EXCEL_PATH,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
@@ -182,7 +187,8 @@ export const roCopyEn: RoCopy = {
     'WhatsApp conversation charges may apply separately via your Meta account. You can use LeadBuddie RO fully without connecting WhatsApp.',
   guidesEyebrow: 'Practical guides',
   guidesTitle: 'Read the part you are stuck on.',
-  guidesLede: 'Short guides for the three jobs RO offices ask about first. No case studies and no invented numbers.',
+  guidesLede:
+    'Guides for AMC, service due and the customer file, plus RO AMC software, water purifier service software, and fair comparisons. No case studies and no invented numbers.',
   guidesCta: 'Read the guide',
   guides: [
     {
@@ -202,6 +208,36 @@ export const roCopyEn: RoCopy = {
       label: 'Excel',
       title: 'RO customers from Excel',
       copy: 'Download a sample customer sheet and upload the file you already maintain.',
+    },
+    {
+      href: RO_AMC_SOFTWARE_PATH,
+      label: 'RO AMC software',
+      title: 'RO AMC software',
+      copy: 'Whose contract ends, on which purifier, for what amount.',
+    },
+    {
+      href: RO_WATER_SOFTWARE_PATH,
+      label: 'Service software',
+      title: 'Water purifier service software',
+      copy: 'The unit, the due visit, the engineer and the AMC on one record.',
+    },
+    {
+      href: RO_VS_SERVEWELL_PATH,
+      label: 'Compare',
+      title: 'LeadBuddie vs ServeWell',
+      copy: 'Public features and yearly prices, with gaps left as not listed publicly.',
+    },
+    {
+      href: RO_VS_AMCFLOW_PATH,
+      label: 'Compare',
+      title: 'LeadBuddie vs AMCFlow',
+      copy: 'Founding prices, the ₹0 plan, and the service list side by side.',
+    },
+    {
+      href: RO_VS_VYAPAR_PATH,
+      label: 'Compare',
+      title: 'LeadBuddie vs Vyapar',
+      copy: 'GST billing on one side, the RO service list on the other.',
     },
   ],
   faqTitle: 'Questions RO dealers ask first',

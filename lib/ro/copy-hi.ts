@@ -2,8 +2,13 @@ import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
+  RO_AMC_SOFTWARE_PATH,
   RO_DUE_PATH,
   RO_EXCEL_PATH,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
@@ -181,7 +186,8 @@ export const roCopyHi: RoCopy = {
     'WhatsApp बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है। WhatsApp जोड़े बिना भी LeadBuddie RO पूरा चलता है।',
   guidesEyebrow: 'गाइड',
   guidesTitle: 'जहाँ अटकते हैं, वही पढ़ें।',
-  guidesLede: 'RO ऑफिस पहले तीन कामों के बारे में पूछते हैं। गाइड अंग्रेज़ी में हैं। न केस स्टडी, न बनाई हुई संख्या।',
+  guidesLede:
+    'AMC, सर्विस ड्यू और Excel की गाइड अंग्रेज़ी में हैं। RO AMC सॉफ़्टवेयर, वॉटर प्यूरीफ़ायर सर्विस सॉफ़्टवेयर और तुलना वाले पेज भी अंग्रेज़ी में हैं। न केस स्टडी, न बनाई हुई संख्या।',
   guidesCta: 'गाइड पढ़ें',
   guides: [
     {
@@ -201,6 +207,36 @@ export const roCopyHi: RoCopy = {
       label: 'Excel',
       title: 'Excel से RO ग्राहक',
       copy: 'नमूना ग्राहक शीट डाउनलोड करें और जो फ़ाइल आप रखते हैं, वही अपलोड करें।',
+    },
+    {
+      href: RO_AMC_SOFTWARE_PATH,
+      label: 'AMC सॉफ़्टवेयर',
+      title: 'RO AMC software',
+      copy: 'किसका कॉन्ट्रैक्ट खत्म हो रहा है, किस प्यूरीफ़ायर पर, कितनी रकम। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_WATER_SOFTWARE_PATH,
+      label: 'सर्विस सॉफ़्टवेयर',
+      title: 'Water purifier service software',
+      copy: 'कॉल आने पर यूनिट, ड्यू, इंजीनियर और AMC एक रिकॉर्ड पर। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_VS_SERVEWELL_PATH,
+      label: 'तुलना',
+      title: 'LeadBuddie vs ServeWell',
+      copy: 'सार्वजनिक फ़ीचर और कीमत। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_VS_AMCFLOW_PATH,
+      label: 'तुलना',
+      title: 'LeadBuddie vs AMCFlow',
+      copy: 'AMCFlow के सार्वजनिक प्लान और LeadBuddie RO। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_VS_VYAPAR_PATH,
+      label: 'तुलना',
+      title: 'LeadBuddie vs Vyapar',
+      copy: 'GST बिल एक तरफ़, सर्विस लिस्ट दूसरी तरफ़। पेज अंग्रेज़ी में है।',
     },
   ],
   faqTitle: 'RO डीलर पहले ये पूछते हैं',
