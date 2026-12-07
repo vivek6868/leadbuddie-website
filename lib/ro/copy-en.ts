@@ -156,7 +156,7 @@ export const roCopyEn: RoCopy = {
   growthIncludes: 'What you run on Growth',
   growthPoints: [
     `${counts.growth} automatic service and AMC reminders per month, combined`,
-    'Customer database and Excel import',
+    'Customer database (Excel import on every plan)',
     'RO purifier and installation records',
     'Service schedules and upcoming dues',
     'Customer service requests',
