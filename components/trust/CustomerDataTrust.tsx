@@ -28,7 +28,7 @@ export function CustomerDataTrust({
       data-customer-data-trust=""
       aria-label="Customer data promise"
       className={cn(
-        'lb-trust w-full max-w-full scroll-mt-28 rounded-2xl border px-4 py-3.5 text-left [overflow-wrap:anywhere]',
+        'lb-trust w-full max-w-full scroll-mt-28 rounded-2xl border px-4 py-3.5 text-left break-words',
         dark
           ? 'border-white/15 bg-white/[0.06]'
           : 'border-slate-200 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)]',

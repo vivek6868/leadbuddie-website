@@ -2,6 +2,7 @@
  * Customer-data promise for the marketing site.
  * English is the source wording. Hindi and Tamil are natural, not word-for-word.
  * Wherever the languages are shown together, the order is English, then Hindi, then Tamil.
+ * There is no self-serve delete, so this promise does not mention deletion.
  */
 export const CUSTOMER_DATA_TRUST = {
   label: {
@@ -11,19 +12,19 @@ export const CUSTOMER_DATA_TRUST = {
   },
   points: [
     {
-      en: 'Your customers stay yours.',
-      hi: 'आपके ग्राहक आपके ही रहते हैं।',
-      ta: 'உங்கள் வாடிக்கையாளர்கள் உங்களுடையவர்களே.',
+      en: "Your customer list belongs to you. LeadBuddie doesn't sell it or market to your customers.",
+      hi: 'आपकी ग्राहक लिस्ट आपकी है। LeadBuddie उसे बेचता नहीं, और आपके ग्राहकों पर अपनी मार्केटिंग नहीं करता।',
+      ta: 'உங்க கஸ்டமர் லிஸ்ட் உங்களுடையது. LeadBuddie அதை விற்காது. உங்க கஸ்டமர்களுக்கு தானே விளம்பரம் அனுப்பாது.',
     },
     {
-      en: 'We never contact your customers.',
-      hi: 'हम आपके ग्राहकों से कभी संपर्क नहीं करते।',
-      ta: 'உங்கள் வாடிக்கையாளர்களை நாங்கள் ஒருபோதும் தொடர்பு கொள்வதில்லை.',
+      en: 'LeadBuddie never messages your customers on its own account. Anything they receive comes from your own number, for features you switch on.',
+      hi: 'LeadBuddie अपने अकाउंट से आपके ग्राहकों को मैसेज नहीं भेजता। उन्हें जो भी मिलता है, आपके नंबर से जाता है, और सिर्फ उन सुविधाओं के लिए जिन्हें आप चालू करते हैं।',
+      ta: 'LeadBuddie தன்னோட அக்கவுண்ட்ல இருந்து உங்க கஸ்டமர்களுக்கு மெசேஜ் அனுப்பாது. அவங்களுக்கு வர்றதெல்லாம் உங்க நம்பரிலிருந்துதான், நீங்க ஆன் பண்ண ஃபீச்சருக்கு மட்டும்.',
     },
     {
-      en: 'You can export or delete your data anytime.',
-      hi: 'आप अपना डेटा कभी भी निकाल सकते हैं, या मिटा भी सकते हैं।',
-      ta: 'தரவை எப்போது வேண்டுமானாலும் வெளியே எடுக்கலாம், அல்லது நீக்கலாம்.',
+      en: 'Download your customer list any time.',
+      hi: 'अपनी ग्राहक लिस्ट कभी भी डाउनलोड कर लें।',
+      ta: 'கஸ்டமர் லிஸ்ட்ட எப்போ வேணுமானாலும் டவுன்லோட் பண்ணிக்கலாம்.',
     },
   ],
   policy: {
