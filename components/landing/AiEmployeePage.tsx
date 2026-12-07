@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check, ClipboardCheck, MessageSquare, ShieldCheck, UsersRound } from 'lucide-react'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 
 const APP_URL = 'https://app.leadbuddie.com'
 
@@ -62,6 +63,7 @@ export function AiEmployeePage() {
                 <a href={APP_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-[#082315] shadow-[0_14px_34px_rgba(37,211,102,0.22)] transition hover:-translate-y-0.5 hover:bg-[#6dec99]">Start free <ArrowRight className="h-4 w-4" /></a>
                 <Link href="/demo" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-5 py-3 text-sm font-bold text-white transition hover:bg-white/[0.1]">See the product in action <ArrowRight className="h-4 w-4" /></Link>
               </div>
+              <CustomerDataTrust tone="dark" className="mt-6" />
             </div>
             <div className="rounded-[28px] border border-white/15 bg-white/[0.06] p-5 shadow-2xl backdrop-blur-sm sm:p-6">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#91f5af]">A clear handover</p>

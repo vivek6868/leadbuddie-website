@@ -475,6 +475,21 @@ html.js-reveal [data-reveal]:not([data-reveal="visible"]) {
   }
 }
 
+/* Three promises sit side by side only when this block itself is wide enough for Tamil and Hindi to wrap cleanly. */
+.lb-trust {
+  container-type: inline-size;
+}
+.lb-trust-points {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+@container (min-width: 48rem) {
+  .lb-trust-points.is-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Hero value card headline: gradient text with shimmer */
 .text-gradient-shimmer {
   background: linear-gradient(

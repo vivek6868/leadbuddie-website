@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { Button } from '@/components/ui/Button'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { PricingGrid } from '@/components/pricing/PricingGrid'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { breadcrumbSchema, pageMetadata, SITE_URL } from '@/lib/seo'
@@ -66,7 +67,7 @@ export default function PricingPage() {
       <section className="px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[34px] bg-[#07111f] px-6 py-14 text-center text-white sm:px-12 sm:py-20">
           <div className="absolute -right-20 -top-16 h-72 w-72 rounded-full bg-[#25d366]/20 blur-[90px]" />
-          <div className="relative mx-auto max-w-2xl"><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8bf0aa]">1 month of Growth free</p><h2 className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">Build and test your real customer journey first.</h2><p className="mx-auto mt-5 max-w-xl text-slate-300">Connect WhatsApp, train Buddie, add what you sell and test the quote, booking or handover path before choosing a paid plan. {PUBLIC_PRICE_LINE}.</p><Button href="https://app.leadbuddie.com" size="lg" className="mt-8">Start free</Button></div>
+          <div className="relative mx-auto max-w-2xl"><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8bf0aa]">1 month of Growth free</p><h2 className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">Build and test your real customer journey first.</h2><p className="mx-auto mt-5 max-w-xl text-slate-300">Connect WhatsApp, train Buddie, add what you sell and test the quote, booking or handover path before choosing a paid plan. {PUBLIC_PRICE_LINE}.</p><Button href="https://app.leadbuddie.com" size="lg" className="mt-8">Start free</Button></div><CustomerDataTrust tone="dark" className="mx-auto mt-8 max-w-5xl" />
         </div>
       </section>
     </>

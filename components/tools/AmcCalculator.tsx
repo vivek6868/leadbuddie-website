@@ -10,6 +10,7 @@ import {
 } from 'framer-motion'
 import { TrendingDown, TrendingUp, RefreshCcw, Check } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { EASE_OUT } from '@/components/ui/motion'
 
 interface SliderProps {
@@ -279,6 +280,7 @@ export function AmcCalculator() {
                 Watch Product Demo
               </Button>
             </div>
+            <CustomerDataTrust layout="stack" className="mt-4" />
             <p className="mt-3 text-center text-[10px] text-text-muted">
               Planning estimate only; it does not predict results or guarantee recovered revenue.
             </p>

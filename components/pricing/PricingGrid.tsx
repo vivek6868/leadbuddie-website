@@ -11,6 +11,7 @@ import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
 import { Check } from 'lucide-react'
 import { PlanGateTable } from './PlanGateTable'
 import { WtPlanCards } from './WtPlanCards'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { OTHER_GATE_COLUMNS, OTHER_GATE_ROWS, WT_GATE_COLUMNS, WT_GATE_ROWS, type PricingVertical } from '@/lib/pricing-verticals'
 
 const pricingFAQ = [
@@ -73,6 +74,7 @@ export function PricingGrid() {
         {isWt ? (
           <>
             <WtPlanCards />
+            <CustomerDataTrust className="mx-auto mb-10 max-w-6xl" />
             <PlanGateTable title="What each Water Treatment plan unlocks" columns={WT_GATE_COLUMNS} rows={WT_GATE_ROWS} />
           </>
         ) : (
@@ -130,6 +132,7 @@ export function PricingGrid() {
               )
             })}
           </div>
+            <CustomerDataTrust className="mx-auto mb-10 max-w-7xl" />
             <PlanGateTable title="What each plan unlocks" columns={OTHER_GATE_COLUMNS} rows={OTHER_GATE_ROWS} />
           </>
         )}

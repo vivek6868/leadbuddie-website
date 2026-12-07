@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Download } from 'lucide-react'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { AmcListMock, CustomerListMock, EngineerPhoneMock, ExcelUploadMock, ServiceDueMock } from '@/components/ro/RoMocks'
 import { APP_URL, RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_PATH, RO_PATH, RO_PRICING_PATH, RO_TEMPLATE_CSV, RO_TEMPLATE_XLSX, RO_UPDATED } from '@/lib/ro/paths'
 import type { RoGuideContent } from '@/lib/ro/types'
@@ -36,6 +37,7 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
             Sign up and upload your Excel
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
+          <CustomerDataTrust tone="dark" className="mt-6" />
         </div>
       </section>
 
@@ -173,6 +175,7 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
               Sign up and upload your Excel
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
+            <CustomerDataTrust tone="dark" className="mt-6" />
           </div>
 
           <nav className="mt-10" aria-label="Related">
