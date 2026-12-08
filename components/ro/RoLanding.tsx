@@ -56,7 +56,15 @@ function SignupLink({
   )
 }
 
-export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: string }) {
+export function RoLanding({
+  copy,
+  localePath,
+  cityLinks,
+}: {
+  copy: RoCopy
+  localePath: string
+  cityLinks?: { eyebrow: string; title: string; lede: string; links: { href: string; label: string }[] }
+}) {
   const visuals = localePath === RO_HI_PATH ? visualsHi : localePath === RO_TA_PATH ? visualsTa : visualsEn
   return (
     <>
@@ -383,6 +391,30 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
           </div>
         </div>
       </section>
+
+      {cityLinks && cityLinks.links.length > 0 ? (
+        <section id="cities" className="scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="mx-auto max-w-7xl">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">{cityLinks.eyebrow}</p>
+            <h2 className="mt-4 max-w-3xl font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-4xl">
+              {cityLinks.title}
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">{cityLinks.lede}</p>
+            <ul className="mt-8 flex flex-wrap gap-3">
+              {cityLinks.links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 transition hover:border-[#087c5a] hover:text-[#087c5a]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section id="faq" className="scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl">

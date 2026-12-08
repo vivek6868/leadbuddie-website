@@ -1,3 +1,18 @@
+/** Fictional row inside a sample illustration. Not a customer and not a live account. */
+export type RoMockPerson = {
+  name: string
+  area: string
+  model: string
+  due: string
+  amcEnd: string
+  amount: string
+  renewal: boolean
+  /** When set, the job-card mock uses this line instead of the Coimbatore sample address. */
+  address?: string
+  /** Service-due mock shows an open request instead of an upcoming visit. */
+  openRequest?: boolean
+}
+
 export type RoVisualCopy = {
   sample: string
   customers: { caption: string; alt: string; title: string; due: string }
