@@ -17,6 +17,12 @@ export const RO_CITIES = [
     nameTa: 'கோயம்பத்தூர்',
     nearby: ['tiruppur', 'erode', 'salem'],
   },
+  {
+    slug: 'chennai',
+    nameEn: 'Chennai',
+    nameTa: 'சென்னை',
+    nearby: ['coimbatore', 'madurai', 'trichy', 'tiruppur'],
+  },
 ] as const satisfies readonly RoCity[]
 
 export type RoCityEntry = (typeof RO_CITIES)[number]

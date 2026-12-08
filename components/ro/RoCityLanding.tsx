@@ -222,6 +222,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
             {copy.capabilityTitle}
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">{copy.capabilityLede}</p>
+          <p className="mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-slate-800">{chrome.productNote}</p>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {copy.capabilities.map((item) => {
               const Icon = ICONS[item.id]

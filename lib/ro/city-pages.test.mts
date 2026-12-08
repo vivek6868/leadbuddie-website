@@ -23,6 +23,12 @@ const FORBIDDEN = [
   /\bGST\b/,
   /\binventory\b/i,
   /upload your/i,
+  /\bautomatic(?:ally)?\b/i,
+  /\bautomates?\b/i,
+  /on their own/i,
+  /தானாக/,
+  /3-month/i,
+  /3 months/i,
 ]
 
 const SOURCE_FILES = [
@@ -63,8 +69,9 @@ test('city signup links are attributed and never point at /signup', () => {
     const href = citySignupUrl(city.slug)
     assert.equal(
       href,
-      `https://app.leadbuddie.com?utm_source=website&utm_medium=city_page&utm_campaign=${city.slug}`,
+      `https://app.leadbuddie.com/?src=city_${city.slug}&utm_source=website&utm_medium=city_page&utm_campaign=${city.slug}`,
     )
+    assert.match(href, new RegExp(`[?&]src=city_${city.slug}(?:&|$)`))
     assert.equal(href.includes('/signup'), false)
     assert.deepEqual(cityHreflang(city.slug), {
       'en-IN': `/ro/${city.slug}`,
@@ -88,6 +95,14 @@ test('city pages use the public prices and the required calls to action', () => 
   assert.match(CITY_CHROME.ta.priceLine, /₹3,999\/month/)
   assert.match(CITY_CHROME.ta.priceLine, /Growth திட்டம் 1 மாதம் இலவசம்/)
   assert.match(CITY_CHROME.en.excelNote, /every plan/i)
+  assert.match(CITY_CHROME.en.productNote, /Service Due/)
+  assert.match(CITY_CHROME.en.productNote, /AMC Renewals/)
+  assert.match(CITY_CHROME.en.productNote, /Cover from/)
+  assert.match(CITY_CHROME.en.productNote, /Cover to/)
+  assert.match(CITY_CHROME.en.productNote, /4, 6, 8 or 12 months, or Custom/)
+  assert.match(CITY_CHROME.en.whatsappBody, /opens pre-filled/)
+  assert.match(CITY_CHROME.en.whatsappBody, /owner taps send/)
+  assert.match(CITY_CHROME.ta.whatsappBody, /தட்டுவார்/)
   assert.match(CITY_CHROME.ta.excelNote, /ஒவ்வொரு திட்டத்திலும்/)
   assert.doesNotMatch(CITY_CHROME.en.excelNote, /upload your/i)
 })

@@ -86,8 +86,8 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       },
       {
         id: 'dues',
-        title: 'Filter changes and service dues',
-        copy: 'See upcoming filter changes and other service visits for Coimbatore customers, instead of flipping a register or an old sheet at the counter.',
+        title: 'Filter changes on the Service Due list',
+        copy: 'The Service Due list shows upcoming filter changes for Coimbatore customers. Set the interval to 4, 6, 8 or 12 months, or Custom, instead of flipping a register at the counter.',
       },
       {
         id: 'requests',
@@ -106,8 +106,8 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       },
       {
         id: 'amc',
-        title: 'AMC dates for the customers you already cover',
-        copy: 'Start, end and amount stay on the customer. A renewal in Peelamedu is a row on the list, not a date stored in a side file.',
+        title: 'AMC Renewals for the customers you already cover',
+        copy: 'Cover from and Cover to sit on the customer in the AMC Renewals list. A Peelamedu renewal is a row there, not a date stored in a side file.',
       },
     ],
     dayEyebrow: 'A Coimbatore working day',
@@ -137,7 +137,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       'On Growth, the LeadBuddie Engineer app shows the visit you assign. The engineer opens the job card on the phone and marks the job complete when the work in that house or flat is done. Your Coimbatore office still decides who goes.',
     manualTitle: 'Run the Coimbatore list by hand. Add WhatsApp when you want it.',
     manualLede:
-      'Plenty of counters here still remind a customer with a phone call. You can keep doing that. LeadBuddie RO runs customers, dues, booking, job cards, payments and AMC renewals without WhatsApp. Connect WhatsApp only when you want reminders and follow-ups to go out from the product.',
+      'Plenty of counters here still remind a customer with a phone call. You can keep doing that. LeadBuddie RO runs customers, the Service Due list, booking, job cards, payments and the AMC Renewals list without WhatsApp. Connect WhatsApp when you want the reminder to open pre-filled, so you can tap send.',
     pricingTitle: 'The same monthly prices for a Coimbatore shop.',
     pricingLede:
       'A single-counter shop and a shop with field engineers use the same monthly prices. Reminder limits sit on the pricing page.',
@@ -152,7 +152,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         question: 'Do I need WhatsApp to run jobs in Coimbatore?',
         answer:
-          'No. The counter can book the visit, assign the engineer, hand over the job card, record the payment and track the AMC without WhatsApp. Connect it when you want those reminders to go out on their own. WhatsApp conversation charges may apply separately via your Meta account.',
+          'No. The counter can book the visit, assign the engineer, hand over the job card, record the payment and track the AMC without WhatsApp. With WhatsApp, the reminder opens pre-filled and you tap send. WhatsApp conversation charges may apply separately via your Meta account.',
       },
       {
         question: 'What does LeadBuddie RO cost for a Coimbatore shop?',
@@ -174,6 +174,173 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       'The same LeadBuddie RO, written for the day shops in those cities actually run. Tiruppur, Erode and Salem are the trips next door to Coimbatore.',
     finalTitle: 'Add the first Coimbatore job today.',
     finalLede:
-      'Sign up, add the customer and the visit, and keep the next filter change on the record. Connect WhatsApp when you want reminders to go out on their own.',
+      'Sign up, add the customer and the visit, and keep the next filter change on the Service Due list. When you connect WhatsApp, the reminder opens pre-filled and you tap send.',
+  },
+  chennai: {
+    title: 'Water purifier AMC app for Chennai RO shops | LeadBuddie',
+    description:
+      'Water purifier AMC app for Chennai RO shops. Customers, filter-change reminders, technician routes and AMC renewals in one place. Starts from ₹999. Every new signup gets 1 month of Growth free.',
+    keywords:
+      'water purifier AMC app Chennai, RO service software Chennai, RO service CRM Chennai, RO AMC software Chennai, water purifier service software Chennai, LeadBuddie RO Chennai',
+    eyebrow: 'For RO and water-purifier shops in Chennai',
+    h1: 'A water purifier AMC app for Chennai shops',
+    lede:
+      'In Chennai the street is not the job. A Velachery tower, an Anna Nagar flat and a Tambaram house can all call before noon, and the engineer still has to know the block, the flat and which purifier is inside.',
+    intro:
+      'This page is for shops that install and service RO and water purifiers across Chennai, from Ambattur and Perambur to OMR, Adyar and Chromepet. Sign up and add the first job. WhatsApp can wait.',
+    trust: [
+      'Tower, flat and purifier on the job card',
+      'OMR, Anna Nagar and Tambaram visible before anyone leaves',
+      'AMC end date on the customer, not in a separate sheet',
+    ],
+    localEyebrow: 'How Chennai shops actually work',
+    localTitle: 'A Chennai service day is a route, not a lane.',
+    localParagraphs: [
+      'Chennai shops rarely work one neighbourhood. A south-side counter may take Velachery, Sholinganallur and the OMR flats in a morning, then still have Adyar or T. Nagar on the list. A north-side shop is doing Ambattur, Perambur and Anna Nagar. Those are different trips.',
+      'The address that matters is often inside a gate: the tower, the block, the flat. A rider who only has the street name calls the office again, and the rest of the route slips. Older houses in Mylapore or West Mambalam are a different kind of stop from a new block in Porur, and the record should show which one it is.',
+      'LeadBuddie RO is the list for that route. The customer, the installed purifier, the filter change you promised and the AMC end date stay together, so the counter can build today’s run before the engineer is in traffic.',
+    ],
+    localPoints: [
+      {
+        title: 'The gate, not only the street',
+        copy: 'Velachery and Sholinganallur calls need the tower and the flat on the job. The street alone does not get the engineer to the right door.',
+      },
+      {
+        title: 'South route and north route',
+        copy: 'OMR and Ambattur do not belong on the same ride. The area is on the customer, so the office can split the day instead of discovering it at the signal.',
+      },
+      {
+        title: 'Renewals while the rider is out',
+        copy: 'An AMC ending in Adyar or Tambaram should be a row the counter can see, even when nobody is free to flip a paper file.',
+      },
+    ],
+    audienceEyebrow: 'Who in Chennai it is for',
+    audienceTitle: 'Shops whose notebook cannot keep up with the city’s size.',
+    audienceLede:
+      'You already cover the buildings. The miss is the next visit: which tower, which purifier, which filter change, and which AMC ends while the rider is still on the OMR.',
+    audiences: [
+      {
+        title: 'Apartment-belt dealers',
+        copy: 'Flats you fitted along OMR, Velachery, Porur or Anna Nagar. The association and the flat number live with the installation, not in a chat you cannot search.',
+      },
+      {
+        title: 'Shops with two belts',
+        copy: 'A counter that takes both Tambaram and the city side, or both Ambattur and Perambur. Each job shows its area before it is assigned.',
+      },
+      {
+        title: 'Service centres',
+        copy: 'The phone at the counter and the rider on the road are not looking at the same notebook. The open request sits on the Chennai customer until someone assigns it.',
+      },
+      {
+        title: 'AMC desks',
+        copy: 'Start, end and amount stay on the customer. A Chromepet renewal does not depend on who remembers the contract month.',
+      },
+    ],
+    capabilityEyebrow: 'What you can run',
+    capabilityTitle: 'The Chennai route, written on the customer.',
+    capabilityLede:
+      'LeadBuddie RO already keeps these parts of an RO service business. This page does not add a feature that is still being built.',
+    capabilities: [
+      {
+        id: 'customers',
+        title: 'Customers across a large city',
+        copy: 'Velachery towers and Mylapore houses can sit in one database. Excel import is on every plan when a sheet already exists. The first Chennai job can also be added on its own.',
+      },
+      {
+        id: 'installations',
+        title: 'Which purifier is in that flat',
+        copy: 'Model, installation date and the full address stay on the customer. The next call from the same Anna Nagar block does not start with “which unit did we fit?”',
+      },
+      {
+        id: 'dues',
+        title: 'Today’s route on the Service Due list',
+        copy: 'The Service Due list shows the next visit for each Chennai customer. Pick 4, 6, 8 or 12 months, or Custom, so a Tambaram run and an Adyar run are visible before the bike leaves.',
+      },
+      {
+        id: 'requests',
+        title: 'A request that survives the missed call',
+        copy: 'When a Porur flat asks for service and the rider is already out, the request stays on that customer for the counter to assign. It is not a scrap next to the phone.',
+      },
+      {
+        id: 'engineers',
+        title: 'A job card the rider can use at the gate',
+        copy: 'Assign the engineer a digital job card with the customer, the area and the purifier. An OMR stop and an Ambattur stop cannot be swapped by accident in a forwarded message.',
+      },
+      {
+        id: 'history',
+        title: 'What happened on the last Chennai visit',
+        copy: 'Close the job, keep the work that was done, and record the payment for that visit. The next person at the counter can see it without calling the rider.',
+      },
+      {
+        id: 'amc',
+        title: 'AMC Renewals for the buildings you cover',
+        copy: 'Cover from and Cover to stay on the customer in the AMC Renewals list. A renewal in T. Nagar or Chromepet is a row there, not a file that only one person opens.',
+      },
+    ],
+    dayEyebrow: 'A Chennai working day',
+    dayTitle: 'Build the route, then close the visits.',
+    dayLede:
+      'One customer record holds the purifier, the due date, the engineer’s job and the AMC. The counter does not type it again at every signal.',
+    day: [
+      {
+        title: 'Take the call with the flat number',
+        copy: 'Name, tower or street, and what they asked for go on the customer. A new complaint from the same block does not open a fresh book.',
+      },
+      {
+        title: 'Sort the dues into routes',
+        copy: 'Filter changes and open requests show together, so OMR jobs are not mixed into an Ambattur ride.',
+      },
+      {
+        title: 'Send the job card before the gate',
+        copy: 'Address, purifier and the reason for the visit travel with the engineer. The rider should not have to phone the shop from the lobby.',
+      },
+      {
+        title: 'Close the visit, then look at the AMC',
+        copy: 'Completion, history and payment stay on that job. The contract end date is still there when the counter plans next week’s renewals.',
+      },
+    ],
+    engineerTitle: 'The engineer’s phone, from the gate to the flat.',
+    engineerLede:
+      'Growth includes the LeadBuddie Engineer app. The Chennai visit you assign appears on the phone, with the job card, and the engineer marks it complete when that flat is done. The office still chooses who rides where.',
+    manualTitle: 'Run Chennai jobs by hand. Connect WhatsApp only if you want it.',
+    manualLede:
+      'A lot of Chennai counters still call the customer themselves. That can continue. Customers, the Service Due list, booking, job cards, payments and the AMC Renewals list all work with no WhatsApp connection. Connect it when you want the reminder to open pre-filled, and you tap send.',
+    pricingTitle: 'Chennai shops use the same monthly prices.',
+    pricingLede:
+      'A one-person counter in Tambaram and a shop with riders on OMR pay the same monthly prices. Reminder limits are on the pricing page.',
+    faqTitle: 'Questions Chennai RO shops ask',
+    faqLede: 'Support is a real person.',
+    faq: [
+      {
+        question: 'Can a Chennai job card carry the tower and the flat?',
+        answer:
+          'Yes. The customer record holds the address you enter, including the block and flat, plus the purifier and the reason for the visit. The street name does not have to be the whole address.',
+      },
+      {
+        question: 'We get calls from OMR and from Ambattur. Is that one list?',
+        answer:
+          'Yes, if it is the same shop. Both areas sit on their customers so the counter can see they are different routes before anyone is assigned.',
+      },
+      {
+        question: 'What does the AMC app cost for a Chennai shop?',
+        answer: `Chennai uses the same monthly prices. ${price}`,
+      },
+      {
+        question: 'Do riders in Chennai need WhatsApp to receive a job?',
+        answer:
+          'No. On Growth the LeadBuddie Engineer app shows assigned jobs, the digital job card and job completion on the phone. A WhatsApp reminder opens pre-filled and the owner taps send. Meta may charge conversations on your own account.',
+      },
+      {
+        question: 'Must we load every Chennai customer before the first job?',
+        answer:
+          'No. Sign up and add the first job. Excel import is included on every plan if a sheet is already in the office. The product does not ask you to load the full list first.',
+      },
+    ],
+    nearbyTitle: 'RO service software in other Tamil Nadu cities',
+    nearbyLede:
+      'The same LeadBuddie RO, with a page for the way shops in that city run the day. Chennai’s routes are on this page.',
+    finalTitle: 'Add the first Chennai job today.',
+    finalLede:
+      'Sign up, put the flat and the purifier on the record, and send the engineer with a job card. A WhatsApp reminder opens pre-filled, and you tap send.',
   },
 }
