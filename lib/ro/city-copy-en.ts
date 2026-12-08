@@ -1,3 +1,4 @@
+import { restCityCopyEn } from './city-copy-rest-en'
 import { CITY_CHROME } from './city-chrome'
 import type { RoCitySlug } from './cities'
 import type { RoCityCopy } from './city-types'
@@ -343,4 +344,5 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
     finalLede:
       'Sign up, put the flat and the purifier on the record, and send the engineer with a job card. A WhatsApp reminder opens pre-filled, and you tap send.',
   },
+  ...restCityCopyEn,
 }

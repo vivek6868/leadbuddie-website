@@ -1,3 +1,4 @@
+import { restCityCopyTa } from './city-copy-rest-ta'
 import { CITY_CHROME } from './city-chrome'
 import type { RoCitySlug } from './cities'
 import type { RoCityCopy } from './city-types'
@@ -343,4 +344,5 @@ export const cityCopyTa: Record<RoCitySlug, RoCityCopy> = {
     finalLede:
       'பதிவு செய்து பிளாட்டையும் பியூரிஃபையரையும் பதிவில் போடுங்கள். இன்ஜினியருக்கு ஜாப் கார்டுடன் அனுப்புங்கள். WhatsApp நினைவூட்டல் நிரப்பியபடி திறக்கும். அனுப்பும் பொத்தானை நீங்கள் தட்டுவீர்கள்.',
   },
+  ...restCityCopyTa,
 }
