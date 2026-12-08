@@ -56,7 +56,22 @@ function SignupLink({
   )
 }
 
-export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: string }) {
+export function RoLanding({
+  copy,
+  localePath,
+  cityDirectory,
+}: {
+  copy: RoCopy
+  localePath: string
+  cityDirectory?: {
+    eyebrow: string
+    title: string
+    lede: string
+    tnTitle: string
+    tnCopy: string
+    groups: { region: string; links: { href: string; label: string }[] }[]
+  }
+}) {
   const visuals = localePath === RO_HI_PATH ? visualsHi : localePath === RO_TA_PATH ? visualsTa : visualsEn
   return (
     <>
@@ -383,6 +398,34 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
           </div>
         </div>
       </section>
+
+      {cityDirectory ? (
+        <section id="cities" className="scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="mx-auto max-w-7xl">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">{cityDirectory.eyebrow}</p>
+            <h2 className="mt-4 max-w-3xl font-heading text-3xl font-extrabold tracking-[-0.045em] text-slate-950 sm:text-4xl">{cityDirectory.title}</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">{cityDirectory.lede}</p>
+            <h3 className="mt-8 text-xl font-extrabold text-slate-950">{cityDirectory.tnTitle}</h3>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">{cityDirectory.tnCopy}</p>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {cityDirectory.groups.map((group) => (
+                <div key={group.region}>
+                  <h3 className="text-sm font-extrabold uppercase tracking-[0.12em] text-[#087c5a]">{group.region}</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className="inline-flex rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-extrabold text-slate-900 hover:border-[#087c5a] hover:text-[#087c5a]">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section id="faq" className="scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl">

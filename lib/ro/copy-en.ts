@@ -18,13 +18,13 @@ const counts = {
 }
 
 export const roCopyEn: RoCopy = {
-  eyebrow: 'For RO and water-purifier service businesses in Tamil Nadu',
+  eyebrow: 'For RO and water-purifier service businesses across India',
   productName: 'LeadBuddie RO',
-  h1: 'LeadBuddie for RO service businesses',
+  h1: 'RO service software for businesses across India',
   lede:
     'Keep customers, AMC renewals, filter-change and service-due reminders, and technician jobs in one place. Send WhatsApp reminders when you are ready.',
   intro:
-    'LeadBuddie RO is for owners who service RO and water purifiers in Tamil Nadu. Start from the customer list you already keep. WhatsApp is optional.',
+    'LeadBuddie RO is for owners who service RO and water purifiers anywhere in India. Tamil Nadu shops have their own city pages, linked below. Start from the customer list you already keep. WhatsApp is optional.',
   priceLine: `${PUBLIC_PRICE_LINE}. ${GROWTH_FREE_LINE}`,
   plansLink: 'See plans',
   primaryCta: 'Sign up and upload your Excel',
@@ -228,7 +228,7 @@ export const roCopyEn: RoCopy = {
     {
       question: 'Who is LeadBuddie RO for?',
       answer:
-        'RO and water-purifier service businesses in Tamil Nadu — dealers, installers, service centres and AMC businesses that currently track customers in Excel, a register, or disconnected software.',
+        'RO and water-purifier service businesses across India — dealers, installers, service centres and AMC businesses that currently track customers in Excel, a register, or disconnected software. Tamil Nadu is one region, not the limit.',
     },
     {
       question: 'What does Scale add?',

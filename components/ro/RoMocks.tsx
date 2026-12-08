@@ -1,14 +1,18 @@
-import type { RoVisualCopy } from '@/lib/ro/visuals'
+import type { RoMockPerson, RoVisualCopy } from '@/lib/ro/visuals'
 
 /**
  * Fictional sample only. Not a customer, not a live screen, not a usage count.
  * Areas are Coimbatore localities so an RO owner can read the shape of a record.
  */
-const PEOPLE = [
+const PEOPLE: readonly RoMockPerson[] = [
   { name: 'Lakshmi Nair', area: 'RS Puram, Coimbatore', model: 'Sample RO 8-stage', due: '12 Jan 2026', amcEnd: '11 Apr 2026', amount: '₹3,500', renewal: false },
   { name: 'Karthik Raman', area: 'Gandhipuram, Coimbatore', model: 'Sample RO 10-stage', due: '2 Feb 2026', amcEnd: '1 Nov 2025', amount: '₹4,200', renewal: true },
-  { name: 'Meena Iyer', area: 'Peelamedu, Coimbatore', model: 'Sample RO under-sink', due: '20 Oct 2025', amcEnd: '19 Jan 2026', amount: '₹2,800', renewal: false },
-] as const
+  { name: 'Meena Iyer', area: 'Peelamedu, Coimbatore', model: 'Sample RO under-sink', due: '20 Oct 2025', amcEnd: '19 Jan 2026', amount: '₹2,800', renewal: false, openRequest: true },
+]
+
+function usePeople(people?: readonly RoMockPerson[]) {
+  return people && people.length > 0 ? people : PEOPLE
+}
 
 function Figure({
   caption,
@@ -47,13 +51,21 @@ function Chrome({ title, sample, children }: { title: string; sample: string; ch
   )
 }
 
-export function CustomerListMock({ copy, tone = 'light' }: { copy: RoVisualCopy; tone?: 'light' | 'dark' }) {
+export function CustomerListMock({
+  copy,
+  tone = 'light',
+  people,
+}: {
+  copy: RoVisualCopy
+  tone?: 'light' | 'dark'
+  people?: readonly RoMockPerson[]
+}) {
   const v = copy.customers
   return (
     <Figure caption={v.caption} alt={v.alt} tone={tone}>
       <Chrome title={v.title} sample={copy.sample}>
         <ul>
-          {PEOPLE.map((person) => (
+          {usePeople(people).map((person) => (
             <li key={person.name} className="border-t border-slate-100 px-4 py-3 first:border-t-0">
               <p className="text-sm font-extrabold text-slate-950">{person.name}</p>
               <p className="mt-0.5 text-xs text-slate-500">{person.area} · {person.model}</p>
@@ -66,14 +78,14 @@ export function CustomerListMock({ copy, tone = 'light' }: { copy: RoVisualCopy;
   )
 }
 
-export function ServiceDueMock({ copy }: { copy: RoVisualCopy }) {
+export function ServiceDueMock({ copy, people }: { copy: RoVisualCopy; people?: readonly RoMockPerson[] }) {
   const v = copy.dues
   return (
     <Figure caption={v.caption} alt={v.alt}>
       <Chrome title={v.title} sample={copy.sample}>
         <ul>
-          {PEOPLE.map((person) => {
-            const open = person.name === 'Meena Iyer'
+          {usePeople(people).map((person) => {
+            const open = person.openRequest === true
             return (
               <li key={person.name} className="flex items-start justify-between gap-3 border-t border-slate-100 px-4 py-3 first:border-t-0">
                 <div>
@@ -93,9 +105,17 @@ export function ServiceDueMock({ copy }: { copy: RoVisualCopy }) {
   )
 }
 
-export function JobCardMock({ copy, tone = 'light' }: { copy: RoVisualCopy; tone?: 'light' | 'dark' }) {
+export function JobCardMock({
+  copy,
+  tone = 'light',
+  people,
+}: {
+  copy: RoVisualCopy
+  tone?: 'light' | 'dark'
+  people?: readonly RoMockPerson[]
+}) {
   const v = copy.job
-  const person = PEOPLE[0]
+  const person = usePeople(people)[0]
   return (
     <Figure caption={v.caption} alt={v.alt} tone={tone}>
       <Chrome title={v.title} sample={copy.sample}>
@@ -103,7 +123,7 @@ export function JobCardMock({ copy, tone = 'light' }: { copy: RoVisualCopy; tone
           <p className="text-xs font-extrabold text-[#087c5a]">{v.assigned}</p>
           <div>
             <p className="text-base font-extrabold text-slate-950">{person.name}</p>
-            <p className="mt-1 text-xs text-slate-500">{v.address}, Coimbatore</p>
+            <p className="mt-1 text-xs text-slate-500">{person.address ?? `${v.address}, Coimbatore`}</p>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
             <p className="rounded-xl bg-slate-50 px-3 py-2 font-semibold text-slate-700">{person.model}</p>
@@ -115,13 +135,13 @@ export function JobCardMock({ copy, tone = 'light' }: { copy: RoVisualCopy; tone
   )
 }
 
-export function AmcListMock({ copy }: { copy: RoVisualCopy }) {
+export function AmcListMock({ copy, people }: { copy: RoVisualCopy; people?: readonly RoMockPerson[] }) {
   const v = copy.amc
   return (
     <Figure caption={v.caption} alt={v.alt}>
       <Chrome title={v.title} sample={copy.sample}>
         <ul>
-          {PEOPLE.map((person) => (
+          {usePeople(people).map((person) => (
             <li key={person.name} className="flex items-start justify-between gap-3 border-t border-slate-100 px-4 py-3 first:border-t-0">
               <div>
                 <p className="text-sm font-extrabold text-slate-950">{person.name}</p>
@@ -139,8 +159,17 @@ export function AmcListMock({ copy }: { copy: RoVisualCopy }) {
   )
 }
 
-export function EngineerPhoneMock({ copy, tone = 'dark' }: { copy: RoVisualCopy; tone?: 'light' | 'dark' }) {
+export function EngineerPhoneMock({
+  copy,
+  tone = 'dark',
+  people,
+}: {
+  copy: RoVisualCopy
+  tone?: 'light' | 'dark'
+  people?: readonly RoMockPerson[]
+}) {
   const v = copy.phone
+  const list = usePeople(people)
   return (
     <Figure caption={v.caption} alt={v.alt} tone={tone}>
       <div className="mx-auto w-full max-w-[280px] rounded-[36px] border-[8px] border-[#0b3c31] bg-[#071d2a] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
@@ -148,7 +177,7 @@ export function EngineerPhoneMock({ copy, tone = 'dark' }: { copy: RoVisualCopy;
         <p className="px-1 text-[11px] font-extrabold text-[#9af3c1]">LeadBuddie Engineer</p>
         <p className="mt-3 px-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">{v.jobs}</p>
         <ul className="mt-2 space-y-2">
-          {PEOPLE.slice(0, 2).map((person) => (
+          {list.slice(0, 2).map((person) => (
             <li key={person.name} className="rounded-2xl bg-white/[0.06] px-3 py-2">
               <p className="text-xs font-extrabold text-white">{person.name}</p>
               <p className="mt-0.5 text-[10px] text-slate-400">{person.area}</p>
@@ -157,8 +186,8 @@ export function EngineerPhoneMock({ copy, tone = 'dark' }: { copy: RoVisualCopy;
         </ul>
         <div className="mt-3 rounded-2xl border border-[#67f3bd]/30 bg-[#0d3029] p-3">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#9af3c1]">{v.card}</p>
-          <p className="mt-1 text-xs font-extrabold text-white">{PEOPLE[0].name}</p>
-          <p className="mt-0.5 text-[10px] text-slate-300">{PEOPLE[0].model}</p>
+          <p className="mt-1 text-xs font-extrabold text-white">{list[0].name}</p>
+          <p className="mt-0.5 text-[10px] text-slate-300">{list[0].model}</p>
           <p className="mt-2 rounded-full bg-[#67f3bd] py-2 text-center text-[11px] font-extrabold text-[#06271f]">{v.complete}</p>
         </div>
       </div>

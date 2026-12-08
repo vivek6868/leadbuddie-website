@@ -1,3 +1,16 @@
+/** Fictional row in a sample illustration. Not a customer and not a live account. */
+export type RoMockPerson = {
+  name: string
+  area: string
+  model: string
+  due: string
+  amcEnd: string
+  amount: string
+  renewal: boolean
+  address?: string
+  openRequest?: boolean
+}
+
 export type RoVisualCopy = {
   sample: string
   customers: { caption: string; alt: string; title: string; due: string }

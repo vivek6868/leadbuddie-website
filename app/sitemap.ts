@@ -1,9 +1,11 @@
 import { MetadataRoute } from 'next'
 import { blogLanguageAlternates, getAllPosts, getCategories, categoryPath } from '@/lib/blog'
+import { INDIA_CITIES, cityHreflang, cityPath } from '@/lib/ro/india-cities'
 import { RO_HI_PATH, RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
 import { SITE_URL } from '@/lib/seo'
 
 const CONTENT_UPDATED = new Date('2026-12-03T00:00:00.000Z')
+const CITY_UPDATED = new Date('2026-12-08T00:00:00.000Z')
 const PRIOR_CONTENT = new Date('2026-11-29T00:00:00.000Z')
 
 const RO_LANGUAGES = {
@@ -66,6 +68,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/ro/amc-renewal-tracking', 0.85, 'monthly'),
     entry('/ro/service-due-reminders', 0.85, 'monthly'),
     entry('/ro/excel-customers', 0.85, 'monthly'),
+    ...INDIA_CITIES.flatMap((city) => {
+      const languages = Object.fromEntries(
+        Object.entries(cityHreflang(city)).map(([code, href]) => [code, `${SITE_URL}${href}`]),
+      )
+      const alternates = { alternates: { languages } }
+      const pages = [{ ...entry(cityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates }]
+      if (city.nameHi) pages.push({ ...entry(cityPath(city.slug, 'hi'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates })
+      return pages
+    }),
     entry('/travel-agencies', 0.9, 'monthly', PRIOR_CONTENT),
     entry('/retail-businesses', 0.9, 'monthly', PRIOR_CONTENT),
     entry('/amc-revenue-calculator', 0.85, 'monthly', PRIOR_CONTENT),

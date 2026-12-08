@@ -33,11 +33,25 @@ const FEATURES = [
  * No AggregateRating, Review, or usage counts — none are approved.
  * Prices are the RO offer, not the shared pricing page.
  */
+const CITY_FEATURES = [
+  'Customer database and Excel import',
+  'RO purifier and installation records',
+  'Service Due list, with a service interval of 4, 6, 8 or 12 months, or Custom',
+  'Customer service requests',
+  'Engineer assignment and digital job cards',
+  'LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone',
+  'Job completion, service history and payment tracking',
+  'AMC Renewals list with Cover from and Cover to',
+  'Works manually without WhatsApp',
+  'WhatsApp reminders open pre-filled and the owner taps send',
+]
+
 export function leadbuddieRoSoftwareSchema(opts: {
   path: string
   name: string
   description: string
   inLanguage: 'en-IN' | 'hi-IN' | 'ta-IN'
+  city?: string
 }) {
   return {
     '@context': 'https://schema.org',
@@ -51,11 +65,24 @@ export function leadbuddieRoSoftwareSchema(opts: {
     inLanguage: opts.inLanguage,
     description: opts.description,
     image: `${SITE_URL}/images/og/home.jpg`,
-    featureList: FEATURES,
+    featureList: opts.city ? CITY_FEATURES : FEATURES,
+    ...(opts.city
+      ? {
+          areaServed: {
+            '@type': 'City',
+            name: opts.city,
+            containedInPlace: { '@type': 'Country', name: 'India' },
+          },
+        }
+      : {}),
     audience: {
       '@type': 'BusinessAudience',
-      audienceType: 'Indian residential RO dealers, installers, service centres and AMC businesses',
-      geographicArea: { '@type': 'Country', name: 'India' },
+      audienceType: opts.city
+        ? `RO dealers, installers, service centres and AMC businesses in ${opts.city}`
+        : 'Indian residential RO dealers, installers, service centres and AMC businesses',
+      geographicArea: opts.city
+        ? { '@type': 'City', name: opts.city, containedInPlace: { '@type': 'Country', name: 'India' } }
+        : { '@type': 'Country', name: 'India' },
     },
     offers: roPriceOffers(`${SITE_URL}${RO_PRICING_PATH}`),
     publisher: { '@id': `${SITE_URL}/#organization` },

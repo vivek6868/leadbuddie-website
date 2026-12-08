@@ -319,7 +319,7 @@ export const TESTIMONIALS = [
 export const SEO = {
   title: 'LeadBuddie for RO & Water-Treatment Service Businesses',
   description:
-    'RO and water-treatment service software for Tamil Nadu businesses. Your customers, AMC renewals, filter changes, technician jobs and WhatsApp reminders.',
+    'RO and water-treatment service software for businesses across India. Your customers, AMC renewals, filter changes, technician jobs and WhatsApp reminders.',
   keywords:
     'water purifier service management software, RO service management software India, water treatment business software, AMC renewal software India, water purifier dealer software, service due management software, RO service CRM, AMC reminder app India, travel agency software India, retail business software India, WhatsApp CRM India, WhatsApp automation for business',
 } as const

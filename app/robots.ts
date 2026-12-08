@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { INDIA_CITIES, cityPath, indiaCitiesWithHindi } from '@/lib/ro/india-cities'
 import { SITE_URL } from '@/lib/seo'
 
 export default function robots(): MetadataRoute.Robots {
@@ -14,6 +15,8 @@ export default function robots(): MetadataRoute.Robots {
         '/ro/amc-renewal-tracking',
         '/ro/service-due-reminders',
         '/ro/excel-customers',
+        ...INDIA_CITIES.map((city) => cityPath(city.slug, 'en')),
+        ...indiaCitiesWithHindi().map((city) => cityPath(city.slug, 'hi')),
         '/downloads/leadbuddie-ro-customer-template.csv',
         '/downloads/leadbuddie-ro-customer-template.xlsx',
       ],

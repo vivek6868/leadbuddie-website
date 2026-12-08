@@ -3,12 +3,13 @@ import { RoLanding } from '@/components/ro/RoLanding'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { roCopyEn } from '@/lib/ro/copy-en'
 import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
+import { directoryProps } from '@/lib/ro/india-cities'
 import { RO_HREFLANG, RO_PATH } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/lib/ro/schema'
 
-const TITLE = 'LeadBuddie for RO service businesses'
+const TITLE = 'RO service software for India | LeadBuddie'
 const DESCRIPTION =
-  'LeadBuddie for RO and water-purifier service businesses in Tamil Nadu. Customers, AMC renewals, filter-change and service-due reminders, technician jobs and WhatsApp reminders. Starts from ₹999 a month.'
+  'LeadBuddie for RO and water-purifier service businesses across India. Customers, AMC renewals, filter-change and service-due reminders, technician jobs and WhatsApp reminders. Starts from ₹999 a month.'
 
 export const metadata: Metadata = roMetadata({
   title: TITLE,
@@ -28,7 +29,7 @@ export default function LeadbuddieRoPage() {
         data={[
           leadbuddieRoSoftwareSchema({
             path: RO_PATH,
-            name: 'LeadBuddie for RO service businesses',
+            name: 'RO service software for businesses across India',
             description: DESCRIPTION,
             inLanguage: 'en-IN',
           }),
@@ -39,7 +40,7 @@ export default function LeadbuddieRoPage() {
           ]),
         ]}
       />
-      <RoLanding copy={roCopyEn} localePath={RO_PATH} />
+      <RoLanding copy={roCopyEn} localePath={RO_PATH} cityDirectory={directoryProps('en')} />
     </>
   )
 }
