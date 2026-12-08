@@ -18,14 +18,14 @@ export function roPriceOffers(url: string) {
 const FEATURES = [
   'Customer database and Excel import',
   'RO purifier and installation records',
-  'Service schedules and upcoming dues',
+  'Service Due list, with a service interval of 4, 6, 8 or 12 months, or Custom',
   'Customer service requests',
   'Engineer assignment and digital job cards',
   'LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone',
   'Job completion, service history and payment tracking',
-  'AMC tracking and renewals',
-  'Works manually without WhatsApp: customers, service due, booking, engineer assignment, job cards, payments and AMC renewals',
-  'Optional WhatsApp for automated reminders, follow-ups and more',
+  'AMC Renewals list with Cover from and Cover to',
+  'Works manually without WhatsApp: customers, the Service Due list, booking, engineer assignment, job cards, payments and the AMC Renewals list',
+  'WhatsApp reminders open pre-filled and the owner taps send',
 ]
 
 /**
