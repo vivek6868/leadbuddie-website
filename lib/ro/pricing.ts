@@ -1,6 +1,12 @@
 // Feature lists follow the RO product. Prices are the confirmed public monthly rates
 // in lib/public-pricing.ts. No later-year or yearly rate is published.
+// Customer Excel/CSV import is live on every plan, including Free. Pasting
+// installation orders for review stays on Growth, and on Scale through
+// "Everything in Growth".
 import { PUBLIC_MONTHLY, STARTER_NAME } from '@/lib/public-pricing'
+
+/** Stated once above the plan cards. Free is not a card on the RO pricing page. */
+export const RO_EXCEL_IMPORT_FEATURE = 'Import customer records from Excel.'
 
 type RoPlan = {
   name: string
@@ -25,7 +31,6 @@ export const RO_PLANS = {
     monthly: PUBLIC_MONTHLY.growth,
     reminders: { count: 50, mode: 'prefilled' },
     features: [
-      'Import customer records from Excel.',
       'Assign visits and receive reports through the LeadBuddie Engineer app.',
       'Paste installation orders from WhatsApp or a spreadsheet for review.',
     ],

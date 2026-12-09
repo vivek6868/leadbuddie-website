@@ -156,7 +156,7 @@ export const roCopyEn: RoCopy = {
   growthIncludes: 'What you run on Growth',
   growthPoints: [
     `${counts.growth} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send`,
-    'Customer database and Excel import',
+    'Customer database (Excel import on every plan)',
     'RO purifier and installation records',
     'Service Due list',
     'Customer service requests',
@@ -202,6 +202,12 @@ export const roCopyEn: RoCopy = {
       label: 'Excel',
       title: 'RO customers from Excel',
       copy: 'Download a sample customer sheet and upload the file you already maintain.',
+    },
+    {
+      href: '/amc-revenue-calculator',
+      label: 'Calculator',
+      title: 'AMC revenue calculator',
+      copy: 'Enter your customers, average AMC value and renewals missed each month. The result is an estimate from your numbers.',
     },
   ],
   faqTitle: 'Questions RO dealers ask first',

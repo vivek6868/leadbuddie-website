@@ -1,37 +1,39 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { AmcCalculator } from '@/components/tools/AmcCalculator'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { GROWTH_FREE_LINE, PUBLIC_MONTHLY } from '@/lib/public-pricing'
 import { faqSchema, breadcrumbSchema, pageMetadata, SITE_URL } from '@/lib/seo'
+import { formatInr } from '@/lib/tools/amc-estimate'
 
 const PATH = '/amc-revenue-calculator'
-const TITLE = 'AMC & Contract Revenue Leak Calculator | LeadBuddie'
+const TITLE = 'AMC Revenue Calculator for RO Owners | LeadBuddie'
 const DESCRIPTION =
-  'Free calculator: model potential contract and AMC renewal revenue using your own account count, contract value and renewal-rate assumptions. No sign-up needed.'
+  'Enter your AMC customers, average AMC value and missed renewals per month. The revenue you lose is an estimate from your own numbers.'
+
+const PRICE_LINE = `Starter is ${formatInr(PUBLIC_MONTHLY.starter)}/month, Growth is ${formatInr(PUBLIC_MONTHLY.growth)}/month and Scale is ${formatInr(PUBLIC_MONTHLY.scale)}/month. ${GROWTH_FREE_LINE}`
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
   keywords:
-    'AMC revenue calculator, contract renewal calculator, renewal revenue calculator, AMC revenue loss, service dealer revenue, contract leak calculator',
+    'AMC revenue calculator, RO AMC renewal calculator, missed AMC renewal revenue, water purifier AMC calculator, RO dealer renewal reminder',
 })
 
 const FAQ = [
   {
     question: 'What does this calculator estimate?',
     answer:
-      'It models potential annual renewal revenue from the account count, average contract value and renewal rate you enter. It is a planning tool, not a benchmark for your business or an outcome forecast.',
+      'It multiplies the renewals you say you miss each month by the average AMC value you enter. That is the monthly estimate. The 12-month figure repeats that month twelve times. Every figure is an estimate from your inputs. It does not use an industry average.',
   },
   {
-    question: 'How does this calculator estimate recoverable revenue?',
+    question: 'How is the amount I could recover with reminders worked out?',
     answer:
-      'It multiplies your recurring or AMC-eligible accounts by your average contract value, then compares your current renewal rate with a planning scenario you can adjust. The difference is illustrative, not a promise of recoverable revenue.',
+      'It is the same 12-month total. A reminder is aimed at each renewal you said you miss. The estimate assumes each of those renewals is paid at your average AMC value. It is not a forecast of how many customers will renew.',
   },
   {
-    question: 'How can I actually recover that revenue?',
-    answer:
-      'Use a documented workflow: keep contract end dates current, review contracts due by urgency, record callbacks and use approved customer messaging where appropriate. LeadBuddie provides renewal tools for eligible water-treatment businesses; sends depend on plan, setup, templates and messaging eligibility.',
+    question: 'What happens when I tap Send my recovery plan?',
+    answer: `WhatsApp opens with a message to the LeadBuddie team that includes the numbers you entered and the estimates on this page. You can edit the message before you send it. You can also start on the app. ${PRICE_LINE}`,
   },
 ]
 
@@ -43,7 +45,7 @@ export default function AmcRevenueCalculatorPage() {
           {
             '@context': 'https://schema.org',
             '@type': 'WebApplication',
-            name: 'AMC & Contract Revenue Leak Calculator',
+            name: 'AMC Revenue Calculator',
             url: `${SITE_URL}${PATH}`,
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
@@ -54,70 +56,35 @@ export default function AmcRevenueCalculatorPage() {
           faqSchema(FAQ),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'AMC Revenue Calculator', path: PATH },
+            { name: 'AMC revenue calculator', path: PATH },
           ]),
         ]}
       />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden px-4 pb-10 pt-28 sm:px-6 md:pt-36 lg:px-8 bg-bg-primary border-b border-border">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_15%,rgba(37,211,102,0.05),transparent_45%)]" />
+      <section className="relative overflow-hidden bg-[#061722] px-4 pb-14 pt-28 text-white sm:px-6 md:pb-20 md:pt-36 lg:px-8">
+        <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:54px_54px]" />
+        <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#25d366]/20 blur-[100px]" />
         <div className="relative mx-auto max-w-3xl text-center">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-hover">
-            Free tool · No sign-up
-          </span>
-          <h1 className="text-balance text-3xl font-bold leading-[1.08] tracking-tight text-text-primary sm:text-4xl md:text-5xl font-heading">
-            Model your contract renewal revenue
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8bf0aa]">Free tool for RO owners</p>
+          <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-6xl">
+            See what missed AMC renewals cost
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-text-secondary md:text-lg">
-            Use your own account count, contract value and renewal-rate assumptions to compare today’s renewal revenue with a planning scenario.
+          {/* Tamil label for Vivek to check. English is the page copy. */}
+          <p lang="ta" className="mt-4 text-sm font-semibold text-[#9af3c1]">
+            AMC வருவாய் கணிப்பான்
+          </p>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Enter how many AMC customers you have, what one AMC is worth, and how many renewals you miss in a month. The result is the revenue those misses cost, and the revenue a reminder is aimed at.
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm font-semibold text-slate-400">
+            Every figure is an estimate from the numbers you enter. This page does not use an industry average.
           </p>
         </div>
       </section>
 
-      {/* Calculator */}
-      <section className="relative px-4 pb-16 pt-10 sm:px-6 md:pb-24 lg:px-8 bg-bg-primary">
+      <section className="bg-[#f4f7f6] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-5xl">
-          <AmcCalculator />
-        </div>
-      </section>
-
-      {/* Context + FAQ */}
-      <section className="relative px-4 pb-24 sm:px-6 lg:px-8 bg-bg-primary border-t border-border">
-        <div className="mx-auto max-w-3xl pt-12">
-          <h2 className="mb-6 text-2xl font-bold text-text-primary md:text-3xl font-heading">
-            Why renewals are the most valuable sales you make
-          </h2>
-          <div className="space-y-4 text-base leading-relaxed text-text-secondary">
-            <p>
-              Existing customers already know your team and service history. Keeping renewal dates and follow-up commitments visible can help your team plan the next conversation.
-            </p>
-            <p>
-              It is an operations and communication workflow. Review your own results over time rather than treating this calculator’s scenario as a forecast.{' '}
-              <Link href="/ro/amc-renewal-tracking" className="font-semibold text-brand-hover hover:underline">
-                See how RO AMC renewal tracking works →
-              </Link>
-            </p>
-          </div>
-
-          <div className="mt-12 space-y-4">
-            {FAQ.map((f) => (
-              <div key={f.question} className="rounded-2xl border border-border bg-bg-card p-5 shadow-sm">
-                <h3 className="text-base font-semibold text-text-primary font-heading">{f.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{f.answer}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <span className="text-sm text-text-muted">Explore more:</span>
-            <Link href="/ro/amc-renewal-tracking" className="rounded-full border border-border bg-bg-card px-4 py-2 text-sm font-medium text-text-secondary hover:border-brand hover:text-text-primary shadow-sm transition-all">
-              RO AMC tracking
-            </Link>
-            <Link href="/ro" className="rounded-full border border-border bg-bg-card px-4 py-2 text-sm font-medium text-text-secondary hover:border-brand hover:text-text-primary shadow-sm transition-all">
-              LeadBuddie RO
-            </Link>
-          </div>
+          <AmcCalculator faq={FAQ} />
         </div>
       </section>
     </>
