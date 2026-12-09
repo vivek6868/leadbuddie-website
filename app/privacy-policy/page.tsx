@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { BRAND, CONTACT } from '@/lib/constants'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 
 /** Update this when the policy text changes (Google Play and users expect an accurate date). */
 const LAST_UPDATED = 'April 15, 2026'
@@ -34,6 +35,15 @@ export default function PrivacyPolicyPage() {
               our lead management platform and services (collectively, the &quot;Service&quot;). By using our Service, you agree 
               to the collection and use of information in accordance with this policy.
             </p>
+            <p className="mt-4 text-text-secondary leading-relaxed">
+              <a href="#customer-data-promise" className="font-semibold text-brand-hover underline underline-offset-2">
+                Customer-data promise
+              </a>
+            </p>
+          </div>
+
+          <div id="customer-data-promise" className="scroll-mt-28">
+            <CustomerDataTrust showPolicyLink={false} />
           </div>
 
           <div className="bg-bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm">

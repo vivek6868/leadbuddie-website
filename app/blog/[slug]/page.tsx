@@ -12,6 +12,7 @@ import { tamilFont } from '@/lib/fonts/tamil'
 import { BlogCard } from '@/components/blog/BlogCard'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FinalCTA } from '@/components/sections/FinalCTA'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { ReadingProgress } from '@/components/blog/ReadingProgress'
 import { TableOfContents } from '@/components/blog/TableOfContents'
 
@@ -441,6 +442,7 @@ export default async function BlogPostPage({ params }: Props) {
                     Start 1-Month Trial
                   </Button>
                 </div>
+                <CustomerDataTrust layout="stack" className="mt-4" />
               </div>
             </div>
           </aside>
