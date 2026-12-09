@@ -30,7 +30,7 @@ Here is how you can set up a modern RO service management system using WhatsApp.
 graph TD
     A[Customer reports complaint on WhatsApp] --> B{Log Job in 1 Tap}
     B --> C[Assign Technician & Schedule Date]
-    C --> D[Send Auto-Confirmation on WhatsApp]
+    C --> D[Open a pre-filled WhatsApp confirmation]
     D --> E[Technician completes job & collects feedback]
     E --> F[Service history saved to Customer Profile]
 ```
@@ -45,10 +45,10 @@ Keeping this log digital means your office staff can view a unified calendar of 
 
 ### Step 3: Send Instant WhatsApp Confirmations
 Technicians frequently show up when the customer is not at home, leading to wasted travel time and fuel costs. 
-Solve this by automating a confirmation message the moment the job is scheduled:
+Solve this by opening a pre-filled confirmation in the same WhatsApp thread when the job is scheduled. Nothing goes out until you tap Send:
 > *"Hi [Customer Name], your service visit has been scheduled for [Date] at [Time]. Our technician [Technician Name] ([Technician Phone]) will visit your address. Please ensure someone is available."*
 
-Having this sent automatically in the same WhatsApp thread ensures the customer sees it and can reschedule immediately if needed.
+After you tap Send, the customer sees it in the same thread and can reschedule if the time does not work.
 
 ### Step 4: Track Service History
 Every filter change, membrane replacement, and electrical repair must travel with the customer's profile. When the customer messages you again six months later, you should be able to see the full service history:
