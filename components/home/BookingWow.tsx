@@ -164,7 +164,7 @@ export function TodaysBookings() {
             {[
               'Only ready customers — no scrolling 200 chats',
               'Your whole team sees the same Today’s list',
-              'Reminders go out automatically — fewer no-shows',
+              'Reminders open pre-filled — you tap send',
             ].map((t, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-text-secondary">
                 <span
