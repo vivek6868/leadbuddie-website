@@ -2,6 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The latin subsets omit U+20B9 and most arrows. These faces join the same
+   next/font families (the const names `inter` and `bricolage`). A shared
+   unicode-range on localFont() would apply to the latin file too.
+   Each weight is its own face: a variable `font-weight: 200 800` range is
+   chosen instead of the latin face and then drops every Latin glyph. */
+@font-face {
+  font-family: inter;
+  src: url('../lib/fonts/inter/inter-symbols.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: inter;
+  src: url('../lib/fonts/inter/inter-symbols.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: inter;
+  src: url('../lib/fonts/inter/inter-symbols.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: inter;
+  src: url('../lib/fonts/inter/inter-symbols.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: inter;
+  src: url('../lib/fonts/inter/inter-symbols.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: bricolage;
+  src: url('../lib/fonts/bricolage/bricolage-symbols.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: bricolage;
+  src: url('../lib/fonts/bricolage/bricolage-symbols.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: bricolage;
+  src: url('../lib/fonts/bricolage/bricolage-symbols.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+@font-face {
+  font-family: bricolage;
+  src: url('../lib/fonts/bricolage/bricolage-symbols.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9, U+2190-21FF;
+}
+
 /*
  * WhatsApp Premium — light theme.
  * Single WhatsApp green (#25D366) brand, slate ink, warm-white surfaces.
