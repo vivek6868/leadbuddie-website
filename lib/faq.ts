@@ -22,7 +22,7 @@ export const HOMEPAGE_FAQ: { question: string; answer: string }[] = [
   {
     question: 'What does it cover for a water purifier business?',
     answer:
-      'Customers and the units you installed, service due dates, complaints and requests, technician visits, service history, AMC renewals and the next service. Automatic WhatsApp messages depend on your plan and on your number being connected.',
+      'Customers and the units you installed, service due dates, complaints and requests, technician visits, service history, AMC renewals and the next service. LeadBuddie opens a pre-filled WhatsApp message and the owner taps Send. How many reminders you get depends on your plan and on your number being connected.',
   },
   {
     question: 'How does it help a travel agency?',
