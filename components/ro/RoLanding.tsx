@@ -98,12 +98,12 @@ export function RoLanding({
                     ? 'rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#06271f]'
                     : 'rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-slate-200 transition hover:border-white/40 hover:text-white'
                   return current ? (
-                    <span key={locale.href} aria-current="page" className={className}>
+                    <span key={locale.href} lang={locale.hrefLang} aria-current="page" className={className}>
                       {locale.label}
                     </span>
                   ) : (
                     <Link key={locale.href} href={locale.href} hrefLang={locale.hrefLang} className={className}>
-                      {locale.label}
+                      <span lang={locale.hrefLang}>{locale.label}</span>
                     </Link>
                   )
                 })}
