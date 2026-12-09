@@ -112,7 +112,7 @@ LeadBuddie RO बिना WhatsApp के भी आने वाली service
 4. कुछ पंक्तियाँ मिलाएँ। हाल में की एक service, इस हफ़्ते due एक घर, और दो machine वाला एक ग्राहक।
 5. इस हफ़्ते उसी list से फ़ोन करें। Reminder का message तभी भेजें जब तारीखों पर भरोसा हो जाए।
 
-File पहले से Excel है तो कॉलम sample sheet से कैसे मिलाएँ, यह [Excel गाइड](/ro/excel-customers) पर है। App आज़माना हो तो एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। Sheet अब दिन का काम बताना बंद कर चुकी हो तो फ़ैसला यहाँ है: [RO सर्विस में Excel या app](/blog/excel-vs-app-ro-service-businesses-hindi)।
+File पहले से Excel है तो अपने कॉलम sample sheet जैसे कैसे लगाएँ, यह [Excel गाइड](/ro/excel-customers) पर है। App आज़माना हो तो एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। Sheet अब दिन का काम बताना बंद कर चुकी हो तो फ़ैसला यहाँ है: [RO सर्विस में Excel या app](/blog/excel-vs-app-ro-service-businesses-hindi)।
 
 ## अक्सर पूछे जाने वाले सवाल
 
