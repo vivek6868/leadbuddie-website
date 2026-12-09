@@ -9,6 +9,7 @@ import { CONTACT } from '@/lib/constants'
  *
  * Hides on:
  *   • /contact — already has a prominent WhatsApp button in the page content
+ *   • /amc-revenue-calculator — the recovery-plan button is the WhatsApp action
  *   • print — `print:hidden` so it doesn't appear in saved/printed pages
  *
  * Why a fixed-position client component? It needs `usePathname` to read the current route and
@@ -19,7 +20,7 @@ import { CONTACT } from '@/lib/constants'
  */
 const PREFILLED_MESSAGE = "Hi LeadBuddie team — I'd like to know how Buddie can operate inside my business."
 
-const HIDE_ON_PATHS = ['/contact']
+const HIDE_ON_PATHS = ['/contact', '/amc-revenue-calculator']
 
 export function WhatsAppFloatingButton() {
   const pathname = usePathname()

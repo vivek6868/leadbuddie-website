@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { track } from '@vercel/analytics'
-import { anchorLabel, classifyAppCta, ctaLocation, pagePath, type CtaEventName, type CtaProps } from '@/lib/analytics/cta'
+import { anchorLabel, classifyTrackedCta, ctaLocation, pagePath, type CtaEventName, type CtaProps } from '@/lib/analytics/cta'
 
 declare global {
   interface Window {
@@ -11,11 +11,12 @@ declare global {
 }
 
 /**
- * Signup and login clicks on app.leadbuddie.com.
- * Vercel: track('signup_click' | 'login_click', { location, page })
- * GA4:    gtag('event', 'signup_click' | 'login_click', { location, page })
+ * Signup and login clicks on app.leadbuddie.com, and WhatsApp clicks marked
+ * data-cta="whatsapp" (the AMC recovery-plan button).
+ * Vercel: track('signup_click' | 'login_click' | 'whatsapp_click', { location, page })
+ * GA4:    gtag('event', same name, { location, page })
  *
- * The Google Ads conversion for the same links is sent from the inline handler
+ * The Google Ads conversion for app links is sent from the inline handler
  * in app/layout.tsx. This listener does not cancel the click, so cmd/ctrl-click
  * and middle-click still open a new tab. Plain clicks are not delayed here.
  */
@@ -28,7 +29,7 @@ export function CtaTracker() {
       const anchor = linkFromEvent(event)
       if (!anchor) return
 
-      const name = classifyAppCta(anchor.href, anchorLabel(anchor), anchor.getAttribute('data-cta'))
+      const name = classifyTrackedCta(anchor.href, anchorLabel(anchor), anchor.getAttribute('data-cta'))
       if (!name) return
 
       const props: CtaProps = {
