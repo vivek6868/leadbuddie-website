@@ -27,7 +27,7 @@ const FAQ = [
   {
     question: 'What do the reminder limits cover?',
     answer:
-      'Service-due and AMC reminders share one allowance each calendar month. Connect WhatsApp to send reminders from LeadBuddie RO. Starter drafts are ready for you to review and send.',
+      'Service Due and AMC Renewals reminders share one allowance each calendar month. A WhatsApp reminder opens pre-filled, and the owner taps send.',
   },
   {
     question: 'Does Growth include the Engineer app?',
@@ -37,7 +37,7 @@ const FAQ = [
   {
     question: 'Do I need WhatsApp?',
     answer:
-      'You can manage customers, book visits, assign engineers, record payments and track AMC renewals without WhatsApp. Connect WhatsApp to send reminders and follow-ups. WhatsApp charges may apply separately through your Meta account.',
+      'You can manage customers, book visits, assign engineers, record payments and track the AMC Renewals list without WhatsApp. Connect WhatsApp when you want a reminder to open pre-filled so you can tap send. WhatsApp charges may apply separately through your Meta account.',
   },
 ]
 
@@ -160,7 +160,7 @@ export default function LeadbuddieRoPricingPage() {
           <CustomerDataTrust className="mt-6" />
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">
-            Service and AMC reminders share a monthly allowance. WhatsApp message charges may apply separately through your Meta account.
+            Service Due and AMC Renewals reminders share a monthly allowance. Each WhatsApp reminder opens pre-filled, and the owner taps send. WhatsApp message charges may apply separately through your Meta account.
           </p>
           <p className="mt-6 text-sm text-slate-600">
             Support: <a className="font-bold text-[#087c5a]" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>

@@ -66,7 +66,7 @@ export function WhatsAppFlowDemo() {
             tone="border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
             icon={CircleCheck}
             title="Closes the loop and sets next year's reminder."
-            body="When the AMC renews, the activity is logged and the next renewal reminder is set automatically — a year out."
+            body="When the AMC renews, the activity is logged and the next reminder date is saved for you to send."
           />
         </div>
       </div>
