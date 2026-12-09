@@ -106,4 +106,4 @@ Part के लिए, गुस्से वाले ग्राहक के
 
 सुबह assign, engineer का status, job card पर note, और शाम को pending काम व repeat complaint पर एक नज़र। दो से दस की टीम के लिए इतना काफी है।
 
-[LeadBuddie RO हिन्दी](/ro/hi) ग्राहक, job card और AMC की तारीख साथ रखता है। [Plans देखें](/ro/pricing), या [app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com/?src=blog) और जो customer file आपके पास है उसे डालें। पहले [demo बुक](/demo) भी कर सकते हैं।
+[LeadBuddie RO हिन्दी](/ro/hi) ग्राहक, job card और AMC की तारीख साथ रखता है। [Plans देखें](/ro/pricing), या [app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com/?src=blog) और app में एक काम करके देखें: एक job जोड़ें और उसे एक engineer को assign करें। पहले [demo बुक](/demo) भी कर सकते हैं।

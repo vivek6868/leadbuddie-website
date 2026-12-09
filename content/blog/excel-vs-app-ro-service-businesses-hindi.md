@@ -63,7 +63,7 @@ lang: hi
 5. **हफ़्ता नई list से चलाएँ।** पुरानी file backup रहे, जब तक नई पर भरोसा न हो। रोज़ का काम बहुत दिन तक दोनों जगह मत लिखें।
 6. **Reminder तभी जोड़ें जब तारीखों पर भरोसा हो।** WhatsApp ज़रूरी नहीं। पहले दिन से list देखकर फ़ोन कर सकते हैं। [Service due reminders](/ro/service-due-reminders) और [AMC renewal tracking](/ro/amc-renewal-tracking) दोनों WhatsApp के बिना चलते हैं। Filter की आदत, तारीख सही होने के बाद: [RO filter change का reminder कैसे न छूटे](/blog/ro-filter-change-service-due-reminders-hindi)।
 
-LeadBuddie RO इसी रास्ते पर बना है: [साइन अप करें और जो Excel आप इस्तेमाल करते हैं उसे डालें](/ro/excel-customers)। कॉलम सीध में लाने हों तो वहाँ sample sheet है। Software गायब due date नहीं गढ़ता। खाली जगह खाली रहती है, जब तक आप भरें नहीं।
+App में एक काम करके देखें: एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। कॉलम सीध में लाने हों तो [Excel गाइड](/ro/excel-customers) पर sample sheet है। Software गायब due date नहीं गढ़ता। खाली जगह खाली रहती है, जब तक आप भरें नहीं।
 
 ## RO सर्विस app में क्या देखें
 
@@ -99,4 +99,4 @@ Excel ने कई RO दुकानों को यहाँ तक पह�
 
 इस हफ़्ते का due काम पहले से मुश्किल से दिख रहा हो, तो [जो customer file आपके पास है](/ro/excel-customers) उसी से शुरू करें। [LeadBuddie RO](/ro/hi) में Starter (LeadBuddie Lite) ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
 
-[app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com) और अपनी Excel डालें, या पहले [demo बुक करें](/demo)। [प्लान तुलना करें](/ro/pricing)।
+[app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com) और app में एक काम करके देखें: एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। पहले [demo बुक करें](/demo)। [प्लान तुलना करें](/ro/pricing)।

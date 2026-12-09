@@ -116,4 +116,4 @@ No. From Service Due and from AMC Renewals, LeadBuddie opens a pre-filled WhatsA
 
 A good reminder names the home, names the reason, and lets the customer answer. The templates are a starting text. The list is what makes them true.
 
-[LeadBuddie RO](/ro) puts Service Due and AMC Renewals on the customer you already have, and opens the WhatsApp message for you to send. [Compare plans](/ro/pricing), or [sign up at app.leadbuddie.com](https://app.leadbuddie.com/?src=blog) and upload the customer file you already keep. You can [book a demo](/demo) first.
+[LeadBuddie RO](/ro) puts Service Due and AMC Renewals on the customer you already have, and opens the WhatsApp message for you to send. [Compare plans](/ro/pricing), or [sign up at app.leadbuddie.com](https://app.leadbuddie.com/?src=blog) and try one thing in the app: add one customer's service date and see them on the Service Due list. You can [book a demo](/demo) first.

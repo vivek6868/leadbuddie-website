@@ -88,6 +88,8 @@ const config: Config = {
         body: ['var(--font-body)', 'sans-serif'],
         sans: ['var(--font-body)', 'sans-serif'],
         display: ['var(--font-heading)', 'sans-serif'],
+        hindi: ['var(--font-hindi)', 'Noto Sans Devanagari', 'sans-serif'],
+        tamil: ['var(--font-tamil)', 'Noto Sans Tamil', 'sans-serif'],
       },
     },
   },

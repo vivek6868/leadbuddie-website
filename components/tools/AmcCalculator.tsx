@@ -6,6 +6,7 @@ import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { CONTACT } from '@/lib/constants'
 import { APP_URL } from '@/lib/ro/paths'
 import { GROWTH_FREE_LINE, PUBLIC_MONTHLY } from '@/lib/public-pricing'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import {
   AMC_INPUT_LIMITS,
   estimateAmcRevenue,
@@ -309,6 +310,7 @@ export function AmcCalculator({ faq }: { faq: { question: string; answer: string
             Send my recovery plan
           </a>
         </div>
+        <CustomerDataTrust tone="dark" layout="stack" className="mt-6 max-w-3xl" />
       </section>
     </div>
   )

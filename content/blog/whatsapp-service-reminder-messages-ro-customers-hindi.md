@@ -119,4 +119,4 @@ Plans ₹999 से शुरू। Starter (LeadBuddie Lite) ₹999 प्र�
 
 अच्छा reminder घर का नाम लेता है, वजह बताता है, और जवाब की जगह देता है। ऊपर के message शुरुआत हैं। List उन्हें सच बनाती है।
 
-[LeadBuddie RO हिन्दी](/ro/hi) Service Due और AMC Renewals को उसी ग्राहक पर रखता है, और WhatsApp message आपके भेजने के लिए खोलता है। [Plans देखें](/ro/pricing), या [app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com/?src=blog) और जो customer file है उसे डालें। पहले [demo बुक](/demo) भी कर सकते हैं।
+[LeadBuddie RO हिन्दी](/ro/hi) Service Due और AMC Renewals को उसी ग्राहक पर रखता है, और WhatsApp message आपके भेजने के लिए खोलता है। [Plans देखें](/ro/pricing), या [app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com/?src=blog) और app में एक काम करके देखें: एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। पहले [demo बुक](/demo) भी कर सकते हैं।
