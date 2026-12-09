@@ -224,7 +224,7 @@ export const roCopyTa: RoCopy = {
       href: RO_VS_SERVEWELL_PATH,
       label: 'ஒப்பீடு',
       title: 'LeadBuddie vs ServeWell',
-      copy: 'பகிரங்க விலை, பீச்சர். பக்கம் ஆங்கிலத்துல.',
+      copy: 'பகிரங்க விலை, ஃபீச்சர். பக்கம் ஆங்கிலத்துல.',
     },
     {
       href: RO_VS_AMCFLOW_PATH,

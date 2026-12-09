@@ -101,7 +101,7 @@ export const amcSoftwareEn: SeoPageContent = {
     {
       type: 'callout',
       title: 'WhatsApp is not required',
-      text: 'Without WhatsApp the whole flow works manually: customers, service due, booking, engineer assignment, job cards, payments and AMC renewals. Connecting WhatsApp automates reminders, follow-ups and more. Conversation charges may apply separately via your Meta account.',
+      text: 'Without WhatsApp the whole flow works manually: customers, service due, booking, engineer assignment, job cards, payments and AMC renewals. Connecting WhatsApp opens a pre-filled message for a reminder or a follow-up. The owner taps Send. Conversation charges may apply separately via your Meta account.',
     },
     {
       type: 'h2',
@@ -140,7 +140,7 @@ export const amcSoftwareEn: SeoPageContent = {
     {
       question: 'Do I need WhatsApp to track AMC renewals?',
       answer:
-        'No. AMC renewals, customers, service due, booking, engineer assignment, job cards and payments work without WhatsApp. Connecting WhatsApp automates reminders and follow-ups. WhatsApp conversation charges may apply separately via your Meta account.',
+        'No. AMC renewals, customers, service due, booking, engineer assignment, job cards and payments work without WhatsApp. Connecting WhatsApp opens a pre-filled message for a reminder or a follow-up. The owner taps Send. WhatsApp conversation charges may apply separately via your Meta account.',
     },
     priceFaq,
     {
@@ -200,7 +200,7 @@ export const waterSoftwareEn: SeoPageContent = {
     },
     {
       type: 'p',
-      text: '[LeadBuddie RO](/ro) is water purifier service software for that moment. Customers, installed units, service schedules, service requests, engineer jobs and AMC renewals sit on one record. Dealers across India can keep homes on that list. Tamil Nadu is a key market. WhatsApp can wait until you want reminders to go out on their own.',
+      text: '[LeadBuddie RO](/ro) is water purifier service software for that moment. Customers, installed units, service schedules, service requests, engineer jobs and AMC renewals sit on one record. Dealers across India can keep homes on that list. Tamil Nadu is a key market. WhatsApp can wait until you want a reminder to open as a pre-filled message you send yourself.',
     },
     {
       type: 'h2',
@@ -235,7 +235,7 @@ export const waterSoftwareEn: SeoPageContent = {
     {
       type: 'callout',
       title: 'The whole flow works manually',
-      text: 'Without WhatsApp you can still run customers, service due, booking, engineer assignment, job cards, payments and AMC renewals. Connecting WhatsApp automates reminders, follow-ups and more. Conversation charges may apply separately via your Meta account.',
+      text: 'Without WhatsApp you can still run customers, service due, booking, engineer assignment, job cards, payments and AMC renewals. Connecting WhatsApp opens a pre-filled message for a reminder or a follow-up. The owner taps Send. Conversation charges may apply separately via your Meta account.',
     },
     {
       type: 'h2',
@@ -290,7 +290,7 @@ export const waterSoftwareEn: SeoPageContent = {
     {
       question: 'Do I need WhatsApp on day one?',
       answer:
-        'No. Customers, service due, booking, engineer assignment, job cards, payments and AMC renewals work manually. Connect WhatsApp when you want reminders and follow-ups to send themselves. WhatsApp conversation charges may apply separately via your Meta account.',
+        'No. Customers, service due, booking, engineer assignment, job cards, payments and AMC renewals work manually. Connect WhatsApp when you want a reminder or a follow-up to open as a pre-filled message. The owner taps Send. WhatsApp conversation charges may apply separately via your Meta account.',
     },
     priceFaq,
     {

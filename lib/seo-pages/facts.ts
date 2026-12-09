@@ -10,7 +10,7 @@ const scale = formatRoPrice(PUBLIC_MONTHLY.scale)
 
 export const leadbuddiePriceParagraph = `${PUBLIC_PRICE_LINE}. ${STARTER_NAME} is ${starter} a month and includes ${roReminderAllowance(RO_PLANS.starter.reminders)}. Growth is ${growth} a month and includes ${roReminderAllowance(RO_PLANS.growth.reminders)}. Scale is ${scale} a month and includes ${roReminderAllowance(RO_PLANS.scale.reminders)}. ${GROWTH_FREE_LINE} WhatsApp conversation charges may apply separately via your Meta account. Whether GST is added to the LeadBuddie subscription is not listed publicly.`
 
-export const leadbuddiePriceTamil = `₹999 முதல். Starter (LeadBuddie Lite) மாதம் ${starter}. இதுல சர்வீஸ், AMC ரிமைண்டர் வரைவு ${RO_PLANS.starter.reminders.count.toLocaleString('en-IN')}. Growth மாதம் ${growth}. இதுல சர்வீஸ், AMC சேர்த்து தானியங்கி ரிமைண்டர் ${RO_PLANS.growth.reminders.count.toLocaleString('en-IN')}. Scale மாதம் ${scale}. இதுல தானியங்கி ரிமைண்டர் ${RO_PLANS.scale.reminders.count.toLocaleString('en-IN')}. புதுசா சைன் அப் பண்ற எல்லாருக்கும் Growth ஒரு மாசம் இலவசம். WhatsApp உரையாடல் கட்டணம் உங்க Meta கணக்குல தனியா வரலாம். சந்தாவுக்கு GST சேருமான்னு இந்த சைட்ல பகிரங்கமா போடல.`
+export const leadbuddiePriceTamil = `₹999 முதல். Starter (LeadBuddie Lite) மாதம் ${starter}. இதுல சர்வீஸ், AMC ரிமைண்டர் வரைவு ${RO_PLANS.starter.reminders.count.toLocaleString('en-IN')}. Growth மாதம் ${growth}. இதுல சர்வீஸ், AMC சேர்த்து ரிமைண்டர் ${RO_PLANS.growth.reminders.count.toLocaleString('en-IN')}. Scale மாதம் ${scale}. இதுல ரிமைண்டர் ${RO_PLANS.scale.reminders.count.toLocaleString('en-IN')}. ஒவ்வொன்றும் நிரப்பிய WhatsApp மெசேஜா திறக்கும். அனுப்ப Send-ஐ நீங்க தட்டணும். புதுசா சைன் அப் பண்ற எல்லாருக்கும் Growth ஒரு மாசம் இலவசம். WhatsApp உரையாடல் கட்டணம் உங்க Meta கணக்குல தனியா வரலாம். சந்தாவுக்கு GST சேருமான்னு இந்த சைட்ல பகிரங்கமா போடல.`
 
 export const leadbuddieCustomerCell =
   'Customer database. Excel import is on every plan, including Free. Sign up and upload the Excel the office already uses. A sample sheet, with the columns LeadBuddie expects, is on the [Excel guide](/ro/excel-customers).'
@@ -31,7 +31,7 @@ export const leadbuddieEngineerCell =
   'The LeadBuddie Engineer app is included with Growth. The engineer sees assigned jobs, opens the digital job card, and marks the job complete on their phone. The office still assigns the work. Scale adds more engineer logins. The number of logins on each plan is not listed publicly, beyond Scale having more than Growth.'
 
 export const leadbuddieWhatsappCell =
-  'WhatsApp is optional. Without it, customers, service due, booking, engineer assignment, job cards, payments and AMC renewals still run by hand. Connecting WhatsApp automates reminders, follow-ups and more. Those are service and AMC reminders, within the monthly allowance above.'
+  'WhatsApp is optional. Without it, customers, service due, booking, engineer assignment, job cards, payments and AMC renewals still run by hand. Connecting WhatsApp opens a pre-filled message for a service or AMC reminder or a follow-up. The owner taps Send. Those reminders sit inside the monthly allowance above.'
 
 export const leadbuddieBillingCell =
   'The payment on a visit is recorded with the job. GST invoices, e-invoices and e-way bills are not listed publicly.'

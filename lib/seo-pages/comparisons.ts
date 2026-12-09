@@ -90,15 +90,15 @@ export const servewellComparison: SeoPageContent = {
       headers: ['What the office needs', 'LeadBuddie', 'ServeWell'],
       rows: [
         ['Who it is built for', lbBuiltFor, 'AMC and field-service software for many trades. Water purifier and RO is listed on the homepage as tracking installations, service visits and recurring maintenance.'],
-        ['Customer list', leadbuddieCustomerCell, 'Customer records on the field-service page, searchable by name, mobile or serial id, and filterable by category, area and reference. Special instructions, and separate billing and service addresses, are listed. Uploading an existing customer Excel is an add-on at ₹1,035, once, on the pricing page. It is not in the base CRM price.'],
-        ['Purifier on the record', leadbuddiePurifierCell, 'Installations, service visits and recurring maintenance are named for water purifier and RO on the homepage. The field-service page lists a product serial id, more than one product per customer, and an automatic AMC service schedule. A field named for the filter-change date is not listed publicly.'],
-        ['AMC renewal list', leadbuddieAmcCell, 'The field-service page lists an AMC contract, an automatic service schedule, contract status, and date-wise alerts for today, this week and this month. It also lists an automatic SMS to the customer about AMC service and contract expiry. An AMC amount stored on the contract is not listed publicly.'],
-        ['Service due', leadbuddieDueCell, 'Automatic AMC service schedule, searchable by address, service count, date and product, and one-click appointment scheduling. A list labelled as filter changes is not listed publicly.'],
+        ['Customer list', leadbuddieCustomerCell, 'Customer records on the features page, searchable by name, mobile or serial id, and filterable by category, area and reference. Special instructions, and separate billing and service addresses, are listed. The pricing page lists an Excel upload of existing customers as a paid add-on, not in the base CRM price. That page prints ₹1,035 in one section and ₹810 in another, so the fee is not a single figure.'],
+        ['Purifier on the record', leadbuddiePurifierCell, 'Installations, service visits and recurring maintenance are named for water purifier and RO on the homepage. The features page lists a product serial id, more than one product per customer, and an AMC service schedule generated from the contract. A field named for the filter-change date is not listed publicly.'],
+        ['AMC renewal list', leadbuddieAmcCell, 'The features page lists an AMC contract, a service schedule, contract status, and date-wise alerts for today, this week and this month. It also lists an SMS to the customer about AMC service and contract expiry. An AMC amount stored on the contract is not listed publicly.'],
+        ['Service due', leadbuddieDueCell, 'The features page lists an AMC service schedule, searchable by address, service count, date and product, and one-click appointment scheduling. A list labelled as filter changes is not listed publicly.'],
         ['Complaints and job cards', leadbuddieJobCell, 'A job, call, appointment and complaint module. Each job has a serial id and can be filtered by work, type, priority, technician and date. The record can store work done, labour and spare charges. SMS and email are listed when a job is registered and when it is completed.'],
-        ['Field engineer', leadbuddieEngineerCell, 'The technician app is not in CRM Starter. The pricing page includes it in CRM Professional and in the one-time licence. The field-service page says the technician sees today’s, yesterday’s and this week’s schedule, and that the app stays in sync with the CRM. Visit photos are a paid add-on at ₹1,800 a year, limited to 2 images.'],
+        ['Field engineer', leadbuddieEngineerCell, 'The technician app is not in CRM Starter. The pricing page includes it in CRM Professional and in the one-time licence. The features page says the technician sees today’s, yesterday’s and this week’s schedule, and that the app stays in sync with the CRM. Visit photos are a paid add-on on the pricing page, ₹1,800 a year, limited to 2 images.'],
         ['WhatsApp and SMS', leadbuddieWhatsappCell, 'SMS and email are listed for payments, AMC expiry, and job registration and completion. WhatsApp is sold as message quantity from the business’s own mobile number. Starter includes 500 messages once. Professional and the one-time licence include 1,500 once. A pack of 2,500 messages is ₹1,350, with 6 months’ validity. The pricing page says the phone needs a strong internet connection, and that this WhatsApp use is for transactions and information, not promotion.'],
         ['Bills and payments', leadbuddieBillingCell, 'GST and non-GST invoice PDFs, a separate bill-number series for each, proforma invoices, and payments recorded as cash, cheque, Paytm, NEFT and similar. Pending amounts are tracked. An SMS and email after payment, with the date and amount, is listed.'],
-        ['Price', leadbuddiePriceParagraph, 'CRM Starter is ₹6,480 a year, plus GST at 18%, paid in full for the year. The package list says web CRM only, no technician app, up to 5,000 customers, then ₹810 per extra 1,000, renewal ₹6,480 a year. The page also shows ₹540 a month. CRM Professional is ₹8,100 a year, plus GST at 18%, with the technician app, unlimited customers, complaints and AMCs, up to 35 users, renewal ₹8,100 a year. The page also shows ₹675 a month. A one-time licence is ₹13,500, then ₹4,050 a year, GST extra, with the technician app and the same unlimited records and 35 users. Each plan lists one live online training. The cards repeat a tagline that mentions a single-page website. The package lists do not match that tagline, so the prices here follow the package lists.'],
+        ['Price', leadbuddiePriceParagraph, 'CRM Starter is ₹6,480 a year, plus GST at 18%, paid in full for the year. The package list says web CRM only, no technician app, up to 5,000 customers, then ₹810 per extra 1,000, renewal ₹6,480 a year. The page also shows ₹540 a month. CRM Professional is ₹8,100 a year, plus GST at 18%, with the technician app, unlimited customers, complaints and AMCs, and up to 25 CRM users and technician-app logins together, renewal ₹8,100 a year. The page also shows ₹675 a month. A one-time licence is ₹13,500, then ₹4,050 a year, GST extra, with the technician app and the same unlimited records and the same cap of 25. Each plan lists one live online training. The cards repeat a tagline that mentions a single-page website. The package lists do not match that tagline, so the prices here follow the package lists.'],
       ],
     },
     {
@@ -144,8 +144,8 @@ export const servewellComparison: SeoPageContent = {
         { label: 'ServeWell homepage', href: 'https://www.servewellcrm.in/' },
         { label: 'ServeWell pricing', href: 'https://www.servewellcrm.in/pricing/' },
         {
-          label: 'ServeWell field-service feature list',
-          href: 'https://www.servewellcrm.in/field-service-management-software-for-small-business.php',
+          label: 'ServeWell features',
+          href: 'https://servewellcrm.in/crm-software-features.php',
         },
       ],
     },
@@ -159,7 +159,7 @@ export const servewellComparison: SeoPageContent = {
     {
       question: 'Does ServeWell include a technician app?',
       answer:
-        'Not on CRM Starter. ServeWell’s pricing page includes the technician app in CRM Professional at ₹8,100 a year plus GST, and in the one-time licence at ₹13,500 plus a yearly charge of ₹4,050. The field-service page says the technician sees a date-wise schedule and that the app stays in sync with the CRM.',
+        'Not on CRM Starter. ServeWell’s pricing page includes the technician app in CRM Professional at ₹8,100 a year plus GST, and in the one-time licence at ₹13,500 plus a yearly charge of ₹4,050. The features page says the technician sees a date-wise schedule and that the app stays in sync with the CRM.',
     },
     {
       question: 'What does LeadBuddie cost next to ServeWell?',
@@ -168,12 +168,12 @@ export const servewellComparison: SeoPageContent = {
     {
       question: 'Can I move my existing customer Excel?',
       answer:
-        'On LeadBuddie, yes. Excel import is on every plan, including Free. Sign up and upload the Excel you already use. A sample file is on the Excel guide. On ServeWell, the pricing page lists Excel upload of existing customers as an add-on at ₹1,035, once, not as part of the base CRM price.',
+        'On LeadBuddie, yes. Excel import is on every plan, including Free. Sign up and upload the Excel you already use. A sample file is on the Excel guide. On ServeWell, the pricing page lists Excel upload of existing customers as a paid add-on, not part of the base CRM price. That page prints ₹1,035 in one section and ₹810 in another.',
     },
     {
       question: 'Do I have to use WhatsApp?',
       answer:
-        'On LeadBuddie, no. Customers, service due, booking, engineer assignment, job cards, payments and AMC renewals work without WhatsApp. Connecting it automates reminders and follow-ups. WhatsApp conversation charges may apply separately via your Meta account. ServeWell lists SMS and email inside the service flow, and sells WhatsApp as message packs from the business’s own mobile number.',
+        'On LeadBuddie, no. Customers, service due, booking, engineer assignment, job cards, payments and AMC renewals work without WhatsApp. Connecting it opens a pre-filled message for a reminder or a follow-up. The owner taps Send. WhatsApp conversation charges may apply separately via your Meta account. ServeWell lists SMS and email inside the service flow, and sells WhatsApp as message packs from the business’s own mobile number.',
     },
   ],
 }
@@ -283,7 +283,7 @@ export const amcflowComparison: SeoPageContent = {
     },
     {
       type: 'p',
-      text: 'AMCFlow publishes a one-user plan at ₹0, a customer portal, technician logins in the browser, and a WhatsApp job alert that does not need your own WhatsApp Business API account. LeadBuddie publishes the Engineer app on Growth, payment on the visit, and service and AMC reminders to customers when you connect WhatsApp. Neither page lists everything the other lists.',
+      text: 'AMCFlow publishes a one-user plan at ₹0, a customer portal, technician logins in the browser, and a WhatsApp job alert that does not need your own WhatsApp Business API account. LeadBuddie publishes the Engineer app on Growth, payment on the visit, and a pre-filled WhatsApp message for a service or AMC reminder, which the owner sends. Neither page lists everything the other lists.',
     },
     {
       type: 'choices',
@@ -328,7 +328,7 @@ export const amcflowComparison: SeoPageContent = {
     {
       question: 'How does WhatsApp differ?',
       answer:
-        'LeadBuddie uses WhatsApp as an optional layer on top of a manual service flow. Connecting it automates service and AMC reminders and follow-ups, and WhatsApp conversation charges may apply separately via your Meta account. AMCFlow’s pages describe WhatsApp as a job alert to the technician, and as a one-time code for the customer portal, from Growth upward. The FAQ says you do not register your own WhatsApp Business API account for that job alert. Customer renewal messages on WhatsApp are not listed publicly for AMCFlow.',
+        'LeadBuddie uses WhatsApp as an optional layer on top of a manual service flow. Connecting it opens a pre-filled message for a service or AMC reminder or a follow-up, and the owner taps Send. WhatsApp conversation charges may apply separately via your Meta account. AMCFlow’s pages describe WhatsApp as a job alert to the technician, and as a one-time code for the customer portal, from Growth upward. The FAQ says you do not register your own WhatsApp Business API account for that job alert. Customer renewal messages on WhatsApp are not listed publicly for AMCFlow.',
     },
     {
       question: 'What does LeadBuddie cost next to AMCFlow?',
@@ -412,7 +412,7 @@ export const vyaparComparison: SeoPageContent = {
         [
           'Service due',
           leadbuddieDueCell,
-          'The auto-repair invoicing page, which is about vehicle workshops, describes service reminders by SMS and WhatsApp. The AMC glossary mentions an alert for a service or a renewal. A filter-change due list for RO homes is not listed publicly.',
+          'The AMC glossary mentions an alert for a service or a renewal. A filter-change due list for RO homes is not listed publicly.',
         ],
         [
           'Complaints and job cards',
@@ -427,7 +427,7 @@ export const vyaparComparison: SeoPageContent = {
         [
           'WhatsApp and SMS',
           leadbuddieWhatsappCell,
-          'The homepage says bills and payment reminders can be sent on WhatsApp. The auto-repair page describes service reminders by SMS and WhatsApp for vehicle workshops. Connecting those reminders to an RO AMC list is not listed publicly.',
+          'The homepage says bills and payment reminders can be sent on WhatsApp, and that a bill can be shared by WhatsApp or SMS. An RO filter-change reminder is not listed publicly.',
         ],
         [
           'Bills and payments',
@@ -437,7 +437,7 @@ export const vyaparComparison: SeoPageContent = {
         [
           'Price',
           leadbuddiePriceParagraph,
-          'Vyapar’s pages do not agree, so both are quoted. The retail billing page, which shows a modified date of 2 December 2026, lists a mobile free plan with limited access: 1 firm, invoices, GSTR reports, expense tracking and an audit trail. Mobile Silver is ₹699 a year, Gold ₹799 a year, Retail Pro ₹2,099 a year. Desktop on that page is a 7-day trial, then Silver ₹3,799 a year, Gold ₹4,099 a year, Retail Pro ₹8,999 a year. The desktop billing page labels those same desktop amounts as per month. The accounting-pricing page says the Android app’s functionalities are free with no limitations, that a paid option removes invoice branding and syncs devices, and it does not print a rupee price. It also says the app is not yet compatible with iOS. Vyapar’s llms.txt says the mobile app is on Android and iOS and that core features are free. Use the page you are buying from, and ask Vyapar which figure is current.',
+          'The retail billing page, which shows a modified date of 2 December 2026, lists a mobile free plan with limited access: 1 firm, invoices, GSTR reports, expense tracking and an audit trail. Mobile Silver is ₹699 a year, Gold ₹799 a year, Retail Pro ₹2,099 a year. Desktop on that page is a 7-day trial, then Silver ₹3,799 a year, Gold ₹4,099 a year, Retail Pro ₹8,999 a year. The accounting-pricing page says the Android app’s functionalities are free with no limitations, that a paid option removes invoice branding and syncs devices, and it does not print a rupee price. It also says the app is not yet compatible with iOS. Vyapar’s llms.txt says the mobile app is on Android and iOS and that core features are free. Those pages do not describe the free plan the same way. This comparison quotes the yearly labels from the retail billing page.',
         ],
       ],
     },
@@ -480,11 +480,9 @@ export const vyaparComparison: SeoPageContent = {
         { label: 'Vyapar homepage', href: 'https://vyaparapp.in/' },
         { label: 'Vyapar accounting pricing', href: 'https://vyaparapp.in/accounting-pricing' },
         { label: 'Vyapar retail billing plans', href: 'https://vyaparapp.in/free/billing-software-for-retail-shop' },
-        { label: 'Vyapar desktop billing page', href: 'https://vyaparapp.in/gst-accounting-pc' },
         { label: 'Vyapar appliance inventory', href: 'https://vyaparapp.in/free/inventory-management-software/appliance' },
         { label: 'Vyapar AMC invoice glossary', href: 'https://vyaparapp.in/glossaries/invoicing/what-is-amc-invoice' },
         { label: 'Vyapar car-dealer accounting', href: 'https://vyaparapp.in/free/small-business-accounting-software/car-dealer' },
-        { label: 'Vyapar auto-repair invoicing', href: 'https://vyaparapp.in/free/invoicing-software/auto-repair' },
         { label: 'Vyapar llms.txt', href: 'https://vyaparapp.in/llms.txt' },
       ],
     },
@@ -505,9 +503,9 @@ export const vyaparComparison: SeoPageContent = {
       answer: leadbuddiePriceParagraph,
     },
     {
-      question: 'Why are Vyapar’s prices quoted two ways?',
+      question: 'Why do Vyapar’s pages disagree on the free mobile plan?',
       answer:
-        'The retail billing page lists desktop Silver at ₹3,799 a year, Gold at ₹4,099 a year and Retail Pro at ₹8,999 a year. The desktop billing page labels those same amounts as per month. The accounting-pricing page describes a free Android app and does not print those rupee prices. The free mobile plan is “limited access” on the retail page and “no limitations” on the accounting-pricing page. Both wordings are on Vyapar’s site.',
+        'The retail billing page lists desktop Silver at ₹3,799 a year, Gold at ₹4,099 a year and Retail Pro at ₹8,999 a year, and calls the free mobile plan limited access. The accounting-pricing page says the Android app’s functionalities are free with no limitations, and it does not print those rupee prices. This comparison uses the yearly labels from the retail billing page.',
     },
     {
       question: 'Does LeadBuddie make GST invoices?',

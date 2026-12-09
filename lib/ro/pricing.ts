@@ -11,7 +11,7 @@ export const RO_EXCEL_IMPORT_FEATURE = 'Import customer records from Excel.'
 type RoPlan = {
   name: string
   monthly: number
-  reminders: { count: number; mode: 'draft' | 'automatic' }
+  reminders: { count: number; mode: 'draft' | 'prefilled' }
   features: readonly string[]
 }
 
@@ -29,7 +29,7 @@ export const RO_PLANS = {
   growth: {
     name: 'Growth',
     monthly: PUBLIC_MONTHLY.growth,
-    reminders: { count: 50, mode: 'automatic' },
+    reminders: { count: 50, mode: 'prefilled' },
     features: [
       'Assign visits and receive reports through the LeadBuddie Engineer app.',
       'Paste installation orders from WhatsApp or a spreadsheet for review.',
@@ -38,7 +38,7 @@ export const RO_PLANS = {
   scale: {
     name: 'Scale',
     monthly: PUBLIC_MONTHLY.scale,
-    reminders: { count: 2000, mode: 'automatic' },
+    reminders: { count: 2000, mode: 'prefilled' },
     features: [
       'Everything in Growth, with more engineer logins.',
       'Buddie drafts payment reminders for your team to approve.',
@@ -56,5 +56,5 @@ export function formatRoPrice(amount: number) {
 export function roReminderAllowance({ count, mode }: RoPlan['reminders']) {
   return mode === 'draft'
     ? `${count.toLocaleString('en-IN')} service and AMC reminder drafts per month`
-    : `${count.toLocaleString('en-IN')} automatic service and AMC reminders per month, combined`
+    : `${count.toLocaleString('en-IN')} service and AMC reminders per month, combined. Each one opens a pre-filled WhatsApp message for you to send`
 }
