@@ -46,7 +46,7 @@ Before you fix the leak you need to know exactly where it is happening. Across t
 | :-: | --- | --- | --- |
 | 1 | The "I'll call later" customer | "Send me the plan details, I will let you know." You send. They go quiet. Two months later their AMC has expired and they are on a cheaper local technician. | Every "let me know" needs a hard scheduled callback with the customer's note attached — *"wife to approve"*, *"call after salary on 20th"*. |
 | 2 | The expiring AMC nobody noticed | AMC quietly expired three weeks ago. Customer calls in with a filter complaint and now you are negotiating from weakness. | Every AMC surfaces on someone's screen **30 days before expiry** — not after. |
-| 3 | The 11 PM WhatsApp | Customer messages at 10:47 PM. You see it next morning. By then they have two competing quotes. | After-hours messages get an automatic, on-brand reply — acknowledge, attach the right plan PDF, book a callback. |
+| 3 | The 11 PM WhatsApp | Customer messages at 10:47 PM. You see it next morning. By then they have two competing quotes. | When you're free, reply from the same WhatsApp chat. |
 | 4 | The service-complaint renewal | Customer messages about strange-tasting water. Technician fixes it. Nobody marks the customer for a renewal touchpoint. | Add a renewal touchpoint after every service visit. |
 | 5 | The lost callback | You called last Tuesday. They asked for a Monday callback. Monday came. You forgot. Three weeks later, they have moved on. | Every promised callback lands on a real list on the real day — not a notebook, not a phone reminder. |
 

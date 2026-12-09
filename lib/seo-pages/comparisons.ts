@@ -90,7 +90,7 @@ export const servewellComparison: SeoPageContent = {
       headers: ['What the office needs', 'LeadBuddie', 'ServeWell'],
       rows: [
         ['Who it is built for', lbBuiltFor, 'AMC and field-service software for many trades. Water purifier and RO is listed on the homepage as tracking installations, service visits and recurring maintenance.'],
-        ['Customer list', leadbuddieCustomerCell, 'Customer records on the features page, searchable by name, mobile or serial id, and filterable by category, area and reference. Special instructions, and separate billing and service addresses, are listed. The pricing page lists an Excel upload of existing customers as a paid add-on, not in the base CRM price. That page prints ₹1,035 in one section and ₹810 in another, so the fee is not a single figure.'],
+        ['Customer list', leadbuddieCustomerCell, 'Customer records on the features page, searchable by name, mobile or serial id, and filterable by category, area and reference. Special instructions, and separate billing and service addresses, are listed. The pricing page’s add-on list prices an Excel upload of existing customers at ₹1,035, once. It is not in the base CRM price. A later answer on that page, about help uploading existing data, prices that help at ₹810.'],
         ['Purifier on the record', leadbuddiePurifierCell, 'Installations, service visits and recurring maintenance are named for water purifier and RO on the homepage. The features page lists a product serial id, more than one product per customer, and an AMC service schedule generated from the contract. A field named for the filter-change date is not listed publicly.'],
         ['AMC renewal list', leadbuddieAmcCell, 'The features page lists an AMC contract, a service schedule, contract status, and date-wise alerts for today, this week and this month. It also lists an SMS to the customer about AMC service and contract expiry. An AMC amount stored on the contract is not listed publicly.'],
         ['Service due', leadbuddieDueCell, 'The features page lists an AMC service schedule, searchable by address, service count, date and product, and one-click appointment scheduling. A list labelled as filter changes is not listed publicly.'],
@@ -168,7 +168,7 @@ export const servewellComparison: SeoPageContent = {
     {
       question: 'Can I move my existing customer Excel?',
       answer:
-        'On LeadBuddie, yes. Excel import is on every plan, including Free. Sign up and upload the Excel you already use. A sample file is on the Excel guide. On ServeWell, the pricing page lists Excel upload of existing customers as a paid add-on, not part of the base CRM price. That page prints ₹1,035 in one section and ₹810 in another.',
+        'On LeadBuddie, yes. Excel import is on every plan, including Free. Sign up and upload the Excel you already use. A sample file is on the Excel guide. On ServeWell, the pricing page’s add-on list prices an Excel upload of existing customers at ₹1,035, once, outside the base CRM price. A later answer on that page, about help uploading existing data, prices that help at ₹810.',
     },
     {
       question: 'Do I have to use WhatsApp?',

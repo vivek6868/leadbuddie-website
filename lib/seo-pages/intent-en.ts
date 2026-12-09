@@ -114,7 +114,7 @@ export const amcSoftwareEn: SeoPageContent = {
     },
     {
       type: 'p',
-      text: 'Growth is the plan that includes the LeadBuddie Engineer app: assigned jobs, a digital job card, and job completion on the engineer’s phone. The office still assigns the work. Scale adds more engineer logins, a larger reminder allowance, payment-reminder drafts for the team to approve, and priority support.',
+      text: 'Growth is the plan that includes the LeadBuddie Engineer app: assigned jobs, a digital job card, and job completion on the engineer’s phone. The office still assigns the work. Scale adds more engineer logins, a larger reminder allowance, and priority support. A payment reminder opens as a pre-filled WhatsApp message, and the owner taps Send.',
     },
     {
       type: 'h2',

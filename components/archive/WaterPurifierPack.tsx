@@ -354,7 +354,7 @@ const WORKFLOWS: Workflow[] = [
     icon: RefreshCcw,
     title: 'Automated AMC renewals by Buddie',
     description:
-      'Buddie automatically follows up with customers on WhatsApp 60, 30, 15, and 7 days before their AMC expires. One-tap reactivation for lapsed AMCs prevents recurring revenue from walking out the door.',
+      'Buddie opens a pre-filled WhatsApp follow-up 60, 30, 15, and 7 days before an AMC expires. Nothing goes out until you tap send. One-tap reactivation for lapsed AMCs prevents recurring revenue from walking out the door.',
     Mockup: RenewalsDashboardMockup,
     backgroundImage: '/images/workflows/amc-renewals.png',
   },
@@ -423,14 +423,14 @@ const FLOW_STEPS: FlowStep[] = [
     icon: RefreshCcw,
     tone: 'border-teal-400/30 bg-teal-400/10 text-teal-300',
     title: 'Automated AMC reminders by Buddie',
-    caption: 'Buddie sends the 60, 30, 15 and 7-day renewal reminders on WhatsApp — after you approve them, or on their own once you trust it.',
+    caption: 'Buddie opens the 60, 30, 15 and 7-day renewal reminders on WhatsApp, pre-filled. Nothing goes out until you tap send.',
   },
   {
     number: '05',
     icon: PhoneCall,
     tone: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
     title: 'Callbacks & dormant leads revived',
-    caption: '“Call me next week” schedules a callback. Buddie also reaches out automatically to cold leads (30+ days quiet).',
+    caption: '“Call me next week” schedules a callback. For a quiet lead, Buddie opens a pre-filled follow-up. You tap send.',
   },
   {
     number: '06',
