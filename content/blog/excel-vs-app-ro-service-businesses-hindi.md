@@ -63,7 +63,7 @@ lang: hi
 5. **हफ़्ता नई list से चलाएँ।** पुरानी file backup रहे, जब तक नई पर भरोसा न हो। रोज़ का काम बहुत दिन तक दोनों जगह मत लिखें।
 6. **Reminder तभी जोड़ें जब तारीखों पर भरोसा हो।** WhatsApp ज़रूरी नहीं। पहले दिन से list देखकर फ़ोन कर सकते हैं। [Service due reminders](/ro/service-due-reminders) और [AMC renewal tracking](/ro/amc-renewal-tracking) दोनों WhatsApp के बिना चलते हैं। Filter की आदत, तारीख सही होने के बाद: [RO filter change का reminder कैसे न छूटे](/blog/ro-filter-change-service-due-reminders-hindi)।
 
-App में एक काम करके देखें: एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। कॉलम सीध में लाने हों तो [Excel गाइड](/ro/excel-customers) पर sample sheet है। Software गायब due date नहीं गढ़ता। खाली जगह खाली रहती है, जब तक आप भरें नहीं।
+App में एक काम करके देखें: एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। कॉलम sample sheet जैसे लगाने हों तो [Excel गाइड](/ro/excel-customers) पर sample sheet है। Software गायब due date नहीं गढ़ता। खाली जगह खाली रहती है, जब तक आप भरें नहीं।
 
 ## RO सर्विस app में क्या देखें
 

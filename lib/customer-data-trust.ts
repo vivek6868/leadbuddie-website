@@ -13,8 +13,8 @@ export const CUSTOMER_DATA_TRUST = {
   points: [
     {
       en: "Your customer list belongs to you. LeadBuddie doesn't sell it or market to your customers.",
-      hi: 'आपकी ग्राहक लिस्ट आपकी है। LeadBuddie उसे बेचता नहीं, और आपके ग्राहकों पर अपनी मार्केटिंग नहीं करता।',
-      ta: 'உங்க கஸ்டமர் லிஸ்ட் உங்களுடையது. LeadBuddie அதை விற்காது. உங்க கஸ்டமர்களுக்கு தானே விளம்பரம் அனுப்பாது.',
+      hi: 'आपकी ग्राहक लिस्ट आपकी है। LeadBuddie उसे बेचता नहीं, और आपके ग्राहकों को अपना कोई प्रचार नहीं भेजता।',
+      ta: 'உங்க கஸ்டமர் லிஸ்ட் உங்களுடையது. LeadBuddie அதை விற்காது. உங்க கஸ்டமர்களுக்கு தன்னோட பிராடக்ட்டை விளம்பரம் பண்ணாது.',
     },
     {
       en: 'LeadBuddie never messages your customers on its own account. Anything they receive comes from your own number, for features you switch on.',
