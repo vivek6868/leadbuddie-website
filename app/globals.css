@@ -77,12 +77,6 @@ body {
 }
 
 @layer base {
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-heading), sans-serif;
-  }
-
   body,
   p,
   span,
@@ -93,6 +87,16 @@ body {
   textarea,
   label {
     font-family: var(--font-body), system-ui, sans-serif;
+  }
+
+  /* Spans inside a heading only change colour. They stay in the heading face. */
+  h1,
+  h2,
+  h3,
+  h1 :is(span, a, strong, em),
+  h2 :is(span, a, strong, em),
+  h3 :is(span, a, strong, em) {
+    font-family: var(--font-heading), sans-serif;
   }
 }
 
@@ -174,6 +178,60 @@ body {
 
 .blog-ta :where(h2, h3, h4) {
   line-height: 1.5;
+}
+
+/* Beat the layered body/heading rules. Script faces only cover their own
+   unicode range, so Latin in Tamil or Hindi copy falls through to Inter,
+   and Latin in headings falls through to Bricolage. */
+:lang(ta),
+:lang(ta) :is(p, span, li, a, button, input, textarea, label) {
+  font-family: var(--font-tamil), var(--font-body), sans-serif;
+}
+
+:lang(ta) :is(h1, h2, h3, h4),
+:lang(ta) :is(h1, h2, h3, h4) :is(span, a, strong, em) {
+  font-family: var(--font-heading), var(--font-tamil), sans-serif;
+}
+
+:lang(hi),
+:lang(hi) :is(p, span, li, a, button, input, textarea, label) {
+  font-family: var(--font-hindi), var(--font-body), sans-serif;
+}
+
+:lang(hi) :is(h1, h2, h3, h4),
+:lang(hi) :is(h1, h2, h3, h4) :is(span, a, strong, em) {
+  font-family: var(--font-heading), var(--font-hindi), sans-serif;
+}
+
+/* A .font-heading utility is display type. It stays Bricolage, and script
+   glyphs fall through the unicode-range. The page's own script comes first
+   so a shared character such as the danda is not taken from the other face. */
+:lang(ta) .font-heading {
+  font-family: var(--font-heading), var(--font-tamil), var(--font-hindi), sans-serif;
+}
+
+:lang(hi) .font-heading {
+  font-family: var(--font-heading), var(--font-hindi), var(--font-tamil), sans-serif;
+}
+
+/* A language pill inside the other language must beat the outer :lang() rule. */
+:lang(ta) :lang(hi),
+:lang(en) :lang(hi),
+:lang(ta) :lang(hi) :is(p, span, li, a, button, label) {
+  font-family: var(--font-hindi), var(--font-body), sans-serif;
+}
+
+:lang(hi) :lang(ta),
+:lang(en) :lang(ta),
+:lang(hi) :lang(ta) :is(p, span, li, a, button, label) {
+  font-family: var(--font-tamil), var(--font-body), sans-serif;
+}
+
+:lang(hi) :lang(en),
+:lang(ta) :lang(en),
+:lang(hi) :lang(en) :is(p, span, li, a, button, label),
+:lang(ta) :lang(en) :is(p, span, li, a, button, label) {
+  font-family: var(--font-body), sans-serif;
 }
 
 /* Ensure contact form input and textarea text is visible (light backgrounds) */
