@@ -364,7 +364,7 @@ export function RoLanding({ copy, localePath }: { copy: RoCopy; localePath: stri
             {copy.guidesTitle}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">{copy.guidesLede}</p>
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+          <div className={`mt-10 grid gap-4 sm:grid-cols-2 ${copy.guides.length > 3 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
             {copy.guides.map((guide) => (
               <Link
                 key={guide.href}

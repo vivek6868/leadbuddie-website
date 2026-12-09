@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { anchorLabel, classifyAppCta, ctaLocation, pagePath } from './cta.ts'
+import { anchorLabel, classifyAppCta, classifyTrackedCta, ctaLocation, pagePath } from './cta.ts'
 
 test('app trial links are signup clicks', () => {
   assert.equal(classifyAppCta('https://app.leadbuddie.com', 'Get Started'), 'signup_click')
@@ -24,6 +24,17 @@ test('the url decides when it is explicitly login; data-cta can override it', ()
   assert.equal(classifyAppCta('https://app.leadbuddie.com/login', 'Log in', 'signup'), 'signup_click')
   assert.equal(classifyAppCta('https://app.leadbuddie.com', 'Get Started', 'login'), 'login_click')
   assert.equal(classifyAppCta('https://app.leadbuddie.com/login-help', 'Help'), 'signup_click')
+})
+
+test('a marked WhatsApp link is a whatsapp click; an unmarked one is not', () => {
+  assert.equal(
+    classifyTrackedCta('https://wa.me/918870733673?text=AMC%20customers%3A%2080', 'Send my recovery plan', 'whatsapp'),
+    'whatsapp_click',
+  )
+  assert.equal(classifyTrackedCta('https://wa.me/918870733673', 'Chat on WhatsApp', 'WhatsApp'), 'whatsapp_click')
+  assert.equal(classifyTrackedCta('https://wa.me/918870733673', 'Chat on WhatsApp'), null)
+  assert.equal(classifyTrackedCta('https://app.leadbuddie.com', 'Start on LeadBuddie'), 'signup_click')
+  assert.equal(classifyTrackedCta('https://app.leadbuddie.com', 'Start on LeadBuddie', 'signup'), 'signup_click')
 })
 
 test('other hosts and assets are ignored', () => {

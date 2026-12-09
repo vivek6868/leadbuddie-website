@@ -31,6 +31,7 @@ const relatedBase = [
   { href: RO_VS_SERVEWELL_PATH, label: 'LeadBuddie vs ServeWell' },
   { href: RO_VS_AMCFLOW_PATH, label: 'LeadBuddie vs AMCFlow' },
   { href: RO_VS_VYAPAR_PATH, label: 'LeadBuddie vs Vyapar' },
+  { href: '/amc-revenue-calculator', label: 'AMC revenue calculator' },
 ]
 
 function relatedExcept(path: string) {

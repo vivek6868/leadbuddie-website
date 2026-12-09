@@ -42,7 +42,7 @@ const columns = [
     links: [
       { name: 'Resources', href: '/resources' },
       { name: 'Blog', href: '/blog' },
-      { name: 'AMC calculator', href: '/amc-revenue-calculator' },
+      { name: 'AMC revenue calculator', href: '/amc-revenue-calculator' },
       { name: 'Customer story', href: '/case-study' },
       { name: 'About', href: '/about' },
       { name: 'Contact', href: '/contact' },

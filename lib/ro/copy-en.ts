@@ -161,7 +161,7 @@ export const roCopyEn: RoCopy = {
   growthIncludes: 'What you run on Growth',
   growthPoints: [
     `${counts.growth} automatic service and AMC reminders per month, combined`,
-    'Customer database and Excel import',
+    'Customer database (Excel import on every plan)',
     'RO purifier and installation records',
     'Service schedules and upcoming dues',
     'Customer service requests',
@@ -238,6 +238,12 @@ export const roCopyEn: RoCopy = {
       label: 'Compare',
       title: 'LeadBuddie vs Vyapar',
       copy: 'GST billing on one side, the RO service list on the other.',
+    },
+    {
+      href: '/amc-revenue-calculator',
+      label: 'Calculator',
+      title: 'AMC revenue calculator',
+      copy: 'Enter your customers, average AMC value and renewals missed each month. The result is an estimate from your numbers.',
     },
   ],
   faqTitle: 'Questions RO dealers ask first',

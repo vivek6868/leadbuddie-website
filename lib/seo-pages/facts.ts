@@ -13,7 +13,7 @@ export const leadbuddiePriceParagraph = `${PUBLIC_PRICE_LINE}. ${STARTER_NAME} i
 export const leadbuddiePriceTamil = `₹999 முதல். Starter (LeadBuddie Lite) மாதம் ${starter}. இதுல சர்வீஸ், AMC ரிமைண்டர் வரைவு ${RO_PLANS.starter.reminders.count.toLocaleString('en-IN')}. Growth மாதம் ${growth}. இதுல சர்வீஸ், AMC சேர்த்து தானியங்கி ரிமைண்டர் ${RO_PLANS.growth.reminders.count.toLocaleString('en-IN')}. Scale மாதம் ${scale}. இதுல தானியங்கி ரிமைண்டர் ${RO_PLANS.scale.reminders.count.toLocaleString('en-IN')}. புதுசா சைன் அப் பண்ற எல்லாருக்கும் Growth ஒரு மாசம் இலவசம். WhatsApp உரையாடல் கட்டணம் உங்க Meta கணக்குல தனியா வரலாம். சந்தாவுக்கு GST சேருமான்னு இந்த சைட்ல பகிரங்கமா போடல.`
 
 export const leadbuddieCustomerCell =
-  'Customer database. Sign up and upload the Excel the office already uses. A sample sheet, with the columns LeadBuddie expects, is on the [Excel guide](/ro/excel-customers).'
+  'Customer database. Excel import is on every plan, including Free. Sign up and upload the Excel the office already uses. A sample sheet, with the columns LeadBuddie expects, is on the [Excel guide](/ro/excel-customers).'
 
 export const leadbuddiePurifierCell =
   'Purifier model, installation date and address stay on the customer record.'
