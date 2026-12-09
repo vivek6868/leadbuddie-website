@@ -1,5 +1,4 @@
 import localFont from 'next/font/local'
-import './bricolage.css'
 
 /**
  * Bricolage Grotesque is self-hosted because Google Fonts sometimes serves it
