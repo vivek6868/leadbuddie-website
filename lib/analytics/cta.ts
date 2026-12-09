@@ -1,5 +1,5 @@
 /** Click names sent to Vercel Web Analytics and GA4. */
-export type CtaEventName = 'signup_click' | 'login_click'
+export type CtaEventName = 'signup_click' | 'login_click' | 'whatsapp_click'
 
 export type CtaProps = {
   /** Where on the page the link sits, such as `navbar` or `footer`. */
@@ -36,6 +36,16 @@ export function classifyAppCta(href: string, label: string, intent?: string | nu
   if (marked && SIGNUP_INTENT.has(marked)) return 'signup_click'
   if (isLoginUrl(url) || isLoginLabel(label)) return 'login_click'
   return 'signup_click'
+}
+
+/**
+ * App links stay signup or login clicks.
+ * `data-cta="whatsapp"` is the matching event for a WhatsApp lead click,
+ * including the AMC recovery-plan button. Unmarked wa.me links stay quiet.
+ */
+export function classifyTrackedCta(href: string, label: string, intent?: string | null): CtaEventName | null {
+  if (normalizeIntent(intent) === 'whatsapp') return 'whatsapp_click'
+  return classifyAppCta(href, label, intent)
 }
 
 function isAppHost(hostname: string): boolean {

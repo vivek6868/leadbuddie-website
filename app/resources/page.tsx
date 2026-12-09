@@ -24,7 +24,7 @@ const resources = [
   {
     icon: Calculator,
     title: 'AMC revenue calculator',
-    description: 'Estimate the renewal revenue at risk in your service business and identify the follow-up gap to fix.',
+    description: 'Enter your AMC customers, average AMC value and renewals missed each month. The result is an estimate from your own numbers.',
     href: '/amc-revenue-calculator',
     cta: 'Calculate renewal revenue',
   },

@@ -5,6 +5,7 @@ import { SITE_URL } from '@/lib/seo'
 
 const CONTENT_UPDATED = new Date('2026-12-03T00:00:00.000Z')
 const PRIOR_CONTENT = new Date('2026-11-29T00:00:00.000Z')
+const CALCULATOR_UPDATED = new Date('2026-12-07T00:00:00.000Z')
 
 const RO_LANGUAGES = {
   'en-IN': `${SITE_URL}${RO_PATH}`,
@@ -68,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/ro/excel-customers', 0.85, 'monthly'),
     entry('/travel-agencies', 0.9, 'monthly', PRIOR_CONTENT),
     entry('/retail-businesses', 0.9, 'monthly', PRIOR_CONTENT),
-    entry('/amc-revenue-calculator', 0.85, 'monthly', PRIOR_CONTENT),
+    entry('/amc-revenue-calculator', 0.85, 'monthly', CALCULATOR_UPDATED),
     entry('/case-study', 0.8, 'monthly', PRIOR_CONTENT),
     entry('/product', 0.8, 'monthly', PRIOR_CONTENT),
     entry('/pricing', 0.9, 'monthly'),

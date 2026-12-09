@@ -21,6 +21,7 @@ const relatedBase = [
   { href: RO_AMC_PATH, label: 'RO AMC renewal tracking' },
   { href: RO_DUE_PATH, label: 'RO service due reminders' },
   { href: RO_EXCEL_PATH, label: 'RO customers from Excel' },
+  { href: '/amc-revenue-calculator', label: 'AMC revenue calculator' },
 ]
 
 function relatedExcept(path: string) {
