@@ -60,7 +60,7 @@ A switch should not mean a week of downtime.
 5. **Run the week from the new list.** Keep the old file as a backup until you trust the new one. Do not enter daily work in both places for long.
 6. **Add reminders only when the dates are trustworthy.** WhatsApp is optional. You can call from the list from the first day. [Service due reminders](/ro/service-due-reminders) and [AMC renewal tracking](/ro/amc-renewal-tracking) both work without WhatsApp. The filter-change habit, once those dates exist, is in [Filter-change and service-due reminders for RO service owners](/blog/ro-filter-change-service-due-reminders).
 
-LeadBuddie RO is built around this path: [sign up and upload the Excel you already use](/ro/excel-customers). A sample sheet is there if your columns need lining up. The software does not invent a missing due date. Empty stays empty until you fill it.
+To see whether the app helps, try one thing in the app: add one customer's service date and see them on the Service Due list. [The Excel guide](/ro/excel-customers) has a sample sheet if your columns need lining up later. The software does not invent a missing due date. Empty stays empty until you fill it.
 
 ## What to look for in an RO service app
 
@@ -96,4 +96,4 @@ Excel got many RO shops this far. It does not have to be the place the next miss
 
 If this week's due work is already hard to see, [start with the customer file you have](/ro/excel-customers). [LeadBuddie RO](/ro) starts from ₹999 a month for Starter (LeadBuddie Lite). Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
-[Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and upload your Excel, or [book a demo](/demo) first. You can also [compare plans](/ro/pricing).
+[Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and try one thing in the app: add one customer's service date and see them on the Service Due list. You can [book a demo](/demo) first. You can also [compare plans](/ro/pricing).

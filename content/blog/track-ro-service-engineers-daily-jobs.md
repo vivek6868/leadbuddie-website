@@ -103,4 +103,4 @@ Service due is when the unit is coming up for planned work. The job is today's v
 
 A morning assignment, a status the engineer updates, a note on the job card, and a short look at pending work and repeat complaints is enough for a team of two to ten.
 
-[LeadBuddie RO](/ro) keeps the customer, the job card and the AMC date together. [Compare plans](/ro/pricing), or [sign up at app.leadbuddie.com](https://app.leadbuddie.com/?src=blog) and upload the customer file you already keep. You can [book a demo](/demo) first.
+[LeadBuddie RO](/ro) keeps the customer, the job card and the AMC date together. [Compare plans](/ro/pricing), or [sign up at app.leadbuddie.com](https://app.leadbuddie.com/?src=blog) and try one thing in the app: add one job and assign it to an engineer. You can [book a demo](/demo) first.

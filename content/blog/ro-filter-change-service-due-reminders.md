@@ -97,7 +97,7 @@ You do not need WhatsApp to start. Opening the list and calling is a complete ha
 - Follow WhatsApp's rules: approved templates where they are required, and a simple way for the customer to stop reminders.
 - Conversation charges may apply separately through your Meta account. They are not the software subscription.
 
-LeadBuddie RO can show the upcoming service list without WhatsApp. Your team can call from that list. If you connect WhatsApp, Starter prepares reminder drafts for you to review; Growth and Scale can send automatic reminders within the plan's monthly allowance. See [LeadBuddie RO](/ro) and [LeadBuddie RO pricing](/ro/pricing).
+LeadBuddie RO can show the upcoming service list without WhatsApp. Your team can call from that list. If you connect WhatsApp, LeadBuddie opens a pre-filled WhatsApp message. Nothing goes out until you tap Send. See [LeadBuddie RO](/ro) and [LeadBuddie RO pricing](/ro/pricing).
 
 ## Start from the Excel or the register you already have
 
@@ -109,7 +109,7 @@ You do not have to type every customer again. Line up the list you already use.
 4. Spot-check a few rows: a service you did recently, a home due this week, and a customer with two units.
 5. Call this week from that list. Send reminder messages only after you trust the dates.
 
-If the file is already Excel, [adding customers from Excel](/ro/excel-customers) is the path: sign up, line the columns up against the sample sheet if you need to, and upload the file you have. When the sheet itself has stopped telling you the day's work, [Excel vs an app for RO service businesses: when to switch](/blog/excel-vs-app-ro-service-businesses) is the decision.
+If the file is already Excel, [the Excel guide](/ro/excel-customers) shows how to line the columns up against the sample sheet. To try the app, add one customer's service date and see them on the Service Due list. When the sheet itself has stopped telling you the day's work, [Excel vs an app for RO service businesses: when to switch](/blog/excel-vs-app-ro-service-businesses) is the decision.
 
 ## Frequently asked questions
 
@@ -143,4 +143,4 @@ Reaching a customer before they notice the water is the service. You do not need
 
 [LeadBuddie RO](/ro) keeps the customer, the visit, the filter due date and the AMC date in one place. WhatsApp can come later. Plans start from ₹999 a month for Starter (LeadBuddie Lite). Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
-[Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and upload the customer file you already keep, or [book a demo](/demo) first. You can also [compare plans](/ro/pricing).
+[Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and try one thing in the app: add one customer's service date and see them on the Service Due list. You can [book a demo](/demo) first. You can also [compare plans](/ro/pricing).

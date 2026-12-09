@@ -95,7 +95,7 @@ WhatsApp तब काम का है जब record पर भरोसा ह
 
 WhatsApp एक channel है, काम का इकलौता record नहीं। जहाँ template ज़रूरी हो वहाँ approved template इस्तेमाल करें। बात बिक्री जैसी न हो, काम की हो। ग्राहक के पास reminder रोकने का आसान तरीका हो। बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है।
 
-LeadBuddie RO बिना WhatsApp के भी renewal की list दिखाता है। WhatsApp जोड़ें तो Starter में reminder का draft आप देखकर भेजते हैं। Growth और Scale में प्लान की महीने की सीमा के अंदर automatic reminder जा सकते हैं। [LeadBuddie RO हिन्दी](/ro/hi) और [LeadBuddie RO pricing](/ro/pricing) देखें।
+LeadBuddie RO बिना WhatsApp के भी renewal की list दिखाता है। WhatsApp जोड़ें तो LeadBuddie भरा हुआ WhatsApp message खोलता है। आप Send दबाते हैं। उस टैप से पहले ग्राहक को कुछ नहीं जाता। [LeadBuddie RO हिन्दी](/ro/hi) और [LeadBuddie RO pricing](/ro/pricing) देखें।
 
 ## अक्सर पूछे जाने वाले सवाल
 
@@ -123,4 +123,4 @@ Sheet अभी भी दिन का काम बता रही है य
 
 [LeadBuddie RO](/ro/hi) ग्राहक, visit और AMC की तारीख एक जगह रखता है। [जो Excel आपके पास है](/ro/excel-customers), उसी से शुरू करें। Starter (LeadBuddie Lite) ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
 
-[app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com) और अपनी customer file डालें, या पहले [demo बुक करें](/demo)।
+[app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com) और app में एक काम करके देखें: एक ग्राहक की AMC खत्म होने की तारीख डालें, और AMC Renewals की list पर उस ग्राहक को देखें। पहले [demo बुक करें](/demo)।
