@@ -33,7 +33,7 @@ export const amcGuide: RoGuideContent = {
   eyebrow: 'AMC management for RO dealers',
   title: 'RO AMC renewal tracking for dealers who still live in Excel',
   description:
-    'Track RO AMC start, end and amount on the customer record. See renewals before they lapse, without WhatsApp. LeadBuddie RO for Indian dealers.',
+    'Track Cover from, Cover to and the amount on the AMC Renewals list. See renewals before they lapse, without WhatsApp. LeadBuddie RO for Indian dealers.',
   keywords:
     'AMC management software for RO dealers, RO AMC renewal tracking, water purifier AMC software India, AMC renewal reminder RO, LeadBuddie RO',
   updated: RO_UPDATED,
@@ -44,7 +44,7 @@ export const amcGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'LeadBuddie RO is AMC management software for RO dealers. AMC start, AMC end and AMC amount stay on the same customer as the purifier and the service history. You can run that list without connecting WhatsApp.',
+      text: 'LeadBuddie RO is AMC management software for RO dealers. Cover from, Cover to and the amount stay on the AMC Renewals list, next to the purifier and the service history. The Excel template still calls those columns AMC start and AMC end. You can run that list without connecting WhatsApp.',
     },
     {
       type: 'h2',
@@ -61,7 +61,7 @@ export const amcGuide: RoGuideContent = {
         'Customer name and phone, so the right person is called.',
         'Address and area, so the engineer knows which locality the home is in.',
         'Purifier model and installation date, so the conversation is about their unit.',
-        'AMC start, AMC end and AMC amount.',
+        'Cover from and Cover to, shown in the Excel template as AMC start and AMC end, plus the amount.',
         'Last service date and next service due. A renewal is easier when the last visit is on the same screen.',
       ],
     },
@@ -94,20 +94,20 @@ export const amcGuide: RoGuideContent = {
     {
       type: 'callout',
       title: 'WhatsApp is not required',
-      text: 'Without WhatsApp the whole flow works manually: customers, service due, booking, engineer assignment, job cards, payments and AMC renewals. Connecting WhatsApp automates reminders, follow-ups and more. Conversation charges may apply separately via your Meta account.',
+      text: 'Without WhatsApp the whole flow works manually: customers, the Service Due list, booking, engineer assignment, job cards, payments and the AMC Renewals list. A WhatsApp reminder opens pre-filled, and the owner taps send. Conversation charges may apply separately via your Meta account.',
     },
     {
       type: 'h2',
       id: 'when-you-want-the-chase-done',
-      text: 'When you want the follow-up done for you',
+      text: 'When you want the reminder ready to send',
     },
     {
       type: 'p',
-      text: 'Growth includes the LeadBuddie Engineer app, so field engineers see assigned jobs, digital job cards and job completion on their phone. Connect WhatsApp to send automatic service and AMC reminders within your plan’s monthly allowance.',
+      text: 'Growth includes the LeadBuddie Engineer app, so field engineers see assigned jobs, digital job cards and job completion on their phone. Connect WhatsApp and a service or AMC reminder opens pre-filled. The owner taps send. The monthly allowance still applies.',
     },
     {
       type: 'p',
-      text: 'Scale includes a larger monthly allowance for automatic service and AMC reminders. Buddie also drafts payment reminders for your team to approve.',
+      text: 'Scale includes a larger monthly allowance for service and AMC reminders. Each one opens in WhatsApp pre-filled, and the owner taps send. A payment reminder is prepared the same way.',
     },
     {
       type: 'h2',
@@ -127,12 +127,12 @@ export const amcGuide: RoGuideContent = {
     {
       question: 'Does RO AMC tracking need WhatsApp?',
       answer:
-        'No. AMC start, end and amount stay on the customer record without WhatsApp. Notifications and automation are optional once you connect it. Conversation charges may apply separately via your Meta account.',
+        'No. Cover from, Cover to and the amount stay on the AMC Renewals list without WhatsApp. A reminder opens pre-filled only after you connect WhatsApp, and the owner taps send. Conversation charges may apply separately via your Meta account.',
     },
     {
       question: 'Can I bring AMC dates across from Excel?',
       answer:
-        'Yes. Upload your customer Excel when you sign up. The sample template includes AMC start, AMC end and AMC amount.',
+        'Yes. Upload your customer Excel when you sign up. The sample template includes AMC start and AMC end, which the app shows as Cover from and Cover to, plus the amount.',
     },
     {
       question: 'How much is LeadBuddie RO for AMC renewals?',
@@ -155,11 +155,11 @@ export const serviceDueGuide: RoGuideContent = {
   blocks: [
     {
       type: 'p',
-      text: 'A residential RO is sold once and serviced for years. The next visit is usually the last service plus the interval your team already uses, written on a card, in Excel, or in someone’s memory. When that date passes and nobody calls, the customer complains or leaves. The installation you were paid for becomes someone else’s service income.',
+      text: 'A residential RO is sold once and serviced for years. The next visit is the last service plus the interval: 4, 6, 8 or 12 months, or Custom. When that date passes and nobody calls, the customer complains or leaves. The installation you were paid for becomes someone else’s service income.',
     },
     {
       type: 'p',
-      text: 'LeadBuddie RO is RO service management software for that gap. Service schedules and upcoming dues sit next to the customer and the purifier. You can work the list by phone. WhatsApp reminders are optional, not the starting point.',
+      text: 'LeadBuddie RO is RO service management software for that gap. The Service Due list sits next to the customer and the purifier. You can work the list by phone. A WhatsApp reminder is optional, and it opens pre-filled for the owner to send.',
     },
     {
       type: 'h2',
@@ -209,7 +209,7 @@ export const serviceDueGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'Connect WhatsApp to send reminder drafts on Starter or automatic reminders on Growth and Scale. Service-due and AMC reminders share one monthly allowance. WhatsApp charges may apply separately through your Meta account.',
+      text: 'Connect WhatsApp and the reminder opens pre-filled. The owner taps send, on every plan. Service Due and AMC Renewals reminders share one monthly allowance. WhatsApp charges may apply separately through your Meta account.',
     },
     {
       type: 'h2',
@@ -222,14 +222,14 @@ export const serviceDueGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'Service dues and AMC end dates are different lists that should still share a customer. A home can be due for a filter change and also be a month from the end of the contract. Seeing both is how a service centre stops doing the visit and forgetting the renewal, or chasing the renewal and missing the complaint.',
+      text: 'The Service Due list and the AMC Renewals list are different, and they should still share a customer. A home can be due for a filter change and also be close to Cover to. Seeing both is how a service centre stops doing the visit and forgetting the renewal, or chasing the renewal and missing the complaint.',
     },
   ],
   faq: [
     {
       question: 'Can I see upcoming RO services without WhatsApp?',
       answer:
-        'Yes. Service schedules and upcoming dues are in LeadBuddie RO even when WhatsApp is not connected. Your team can call from that list.',
+        'Yes. The Service Due list is in LeadBuddie RO even when WhatsApp is not connected. Your team can call from that list. The interval is 4, 6, 8 or 12 months, or Custom.',
     },
     {
       question: 'What is on the engineer job card?',
@@ -284,9 +284,9 @@ export const excelGuide: RoGuideContent = {
         ['Purifier model', 'The RO unit you installed'],
         ['Installation date', 'When it was installed, or blank if you do not know'],
         ['Last service date', 'The last visit you actually completed, or blank'],
-        ['Next service due', 'The next date your team will work from, or blank'],
-        ['AMC start', 'Contract start, or blank if there is no AMC'],
-        ['AMC end', 'Contract end, or blank'],
+        ['Next service due', 'The next date on the Service Due list, or blank. The interval in the app is 4, 6, 8 or 12 months, or Custom'],
+        ['AMC start', 'Cover from in the app. Contract start, or blank if there is no AMC'],
+        ['AMC end', 'Cover to in the app. Contract end, or blank'],
         ['AMC amount', 'The renewal amount as a number, or blank'],
       ],
     },
@@ -331,11 +331,11 @@ export const excelGuide: RoGuideContent = {
     },
     {
       type: 'p',
-      text: 'The customer database is the base. On each customer you can keep the RO purifier and installation, see service schedules and upcoming dues, log a service request, assign an engineer a digital job card, and when the job is done record completion, service history and payment. AMC start, end and amount stay there for renewals.',
+      text: 'The customer database is the base. On each customer you can keep the RO purifier and installation, see the Service Due list, log a service request, assign an engineer a digital job card, and when the job is done record completion, service history and payment. Cover from, Cover to and the amount stay on the AMC Renewals list.',
     },
     {
       type: 'p',
-      text: 'Without WhatsApp that flow works manually. Connecting WhatsApp automates reminders, follow-ups and more. Conversation charges may apply separately via your Meta account. Growth also includes the LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone. Scale includes a larger monthly allowance for automatic service and AMC reminders and drafts payment reminders for your team to approve.',
+      text: 'Without WhatsApp that flow works manually. A WhatsApp reminder opens pre-filled, and the owner taps send. Conversation charges may apply separately via your Meta account. Growth also includes the LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone. Scale includes a larger monthly allowance. Payment reminders open the same way.',
     },
     {
       type: 'h2',
@@ -356,7 +356,7 @@ export const excelGuide: RoGuideContent = {
     {
       question: 'Do I need WhatsApp before I upload?',
       answer:
-        'No. Without WhatsApp the whole flow works manually. Connecting WhatsApp automates reminders, follow-ups and more.',
+        'No. Without WhatsApp the whole flow works manually. A WhatsApp reminder opens pre-filled, and the owner taps send.',
     },
     {
       question: 'Are the sample rows real customers?',

@@ -11,7 +11,7 @@ export const RO_EXCEL_IMPORT_FEATURE = 'Import customer records from Excel.'
 type RoPlan = {
   name: string
   monthly: number
-  reminders: { count: number; mode: 'draft' | 'automatic' }
+  reminders: { count: number; mode: 'prefilled' }
   features: readonly string[]
 }
 
@@ -19,7 +19,7 @@ export const RO_PLANS = {
   starter: {
     name: STARTER_NAME,
     monthly: PUBLIC_MONTHLY.starter,
-    reminders: { count: 30, mode: 'draft' },
+    reminders: { count: 30, mode: 'prefilled' },
     features: [
       'Manage customers, purifiers, service history and AMCs.',
       'Book visits, complete jobs and record payments.',
@@ -29,7 +29,7 @@ export const RO_PLANS = {
   growth: {
     name: 'Growth',
     monthly: PUBLIC_MONTHLY.growth,
-    reminders: { count: 50, mode: 'automatic' },
+    reminders: { count: 50, mode: 'prefilled' },
     features: [
       'Assign visits and receive reports through the LeadBuddie Engineer app.',
       'Paste installation orders from WhatsApp or a spreadsheet for review.',
@@ -38,10 +38,10 @@ export const RO_PLANS = {
   scale: {
     name: 'Scale',
     monthly: PUBLIC_MONTHLY.scale,
-    reminders: { count: 2000, mode: 'automatic' },
+    reminders: { count: 2000, mode: 'prefilled' },
     features: [
       'Everything in Growth, with more engineer logins.',
-      'Buddie drafts payment reminders for your team to approve.',
+      'A payment reminder opens in WhatsApp pre-filled, and the owner taps send.',
       'Priority support.',
     ],
   },
@@ -53,8 +53,6 @@ export function formatRoPrice(amount: number) {
   return `₹${amount.toLocaleString('en-IN')}`
 }
 
-export function roReminderAllowance({ count, mode }: RoPlan['reminders']) {
-  return mode === 'draft'
-    ? `${count.toLocaleString('en-IN')} service and AMC reminder drafts per month`
-    : `${count.toLocaleString('en-IN')} automatic service and AMC reminders per month, combined`
+export function roReminderAllowance({ count }: RoPlan['reminders']) {
+  return `${count.toLocaleString('en-IN')} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send.`
 }

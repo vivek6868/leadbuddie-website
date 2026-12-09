@@ -12,7 +12,7 @@ export const HOMEPAGE_FAQ: { question: string; answer: string }[] = [
   {
     question: 'Do I need WhatsApp to use LeadBuddie?',
     answer:
-      'No. You can start with your customers, the products you installed, service visits and AMC renewals straight away. Connect your WhatsApp Business number later if you want reminders and updates going out on it.',
+      'No. You can start with your customers, the products you installed, service visits and AMC renewals straight away. Connect your WhatsApp Business number later if you want a reminder to open pre-filled so you can tap send.',
   },
   {
     question: 'Is this just another CRM?',
