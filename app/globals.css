@@ -176,6 +176,47 @@ body {
   line-height: 1.5;
 }
 
+/* Beat the layered body/heading rules. Script faces only cover their own
+   unicode range, so Latin in Tamil or Hindi copy falls through to Inter,
+   and Latin in headings falls through to Bricolage. */
+:lang(ta),
+:lang(ta) :is(p, span, li, a, button, input, textarea, label) {
+  font-family: var(--font-tamil), var(--font-body), sans-serif;
+}
+
+:lang(ta) :is(h1, h2, h3, h4) {
+  font-family: var(--font-heading), var(--font-tamil), sans-serif;
+}
+
+:lang(hi),
+:lang(hi) :is(p, span, li, a, button, input, textarea, label) {
+  font-family: var(--font-hindi), var(--font-body), sans-serif;
+}
+
+:lang(hi) :is(h1, h2, h3, h4) {
+  font-family: var(--font-heading), var(--font-hindi), sans-serif;
+}
+
+/* A language pill inside the other language must beat the outer :lang() rule. */
+:lang(ta) :lang(hi),
+:lang(en) :lang(hi),
+:lang(ta) :lang(hi) :is(p, span, li, a, button, label) {
+  font-family: var(--font-hindi), var(--font-body), sans-serif;
+}
+
+:lang(hi) :lang(ta),
+:lang(en) :lang(ta),
+:lang(hi) :lang(ta) :is(p, span, li, a, button, label) {
+  font-family: var(--font-tamil), var(--font-body), sans-serif;
+}
+
+:lang(hi) :lang(en),
+:lang(ta) :lang(en),
+:lang(hi) :lang(en) :is(p, span, li, a, button, label),
+:lang(ta) :lang(en) :is(p, span, li, a, button, label) {
+  font-family: var(--font-body), sans-serif;
+}
+
 /* Ensure contact form input and textarea text is visible (light backgrounds) */
 input[type="text"],
 input[type="email"],

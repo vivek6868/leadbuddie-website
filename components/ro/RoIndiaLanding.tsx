@@ -62,9 +62,9 @@ export function RoIndiaLanding({ city, copy, lang }: { city: IndiaCityEntry; cop
                     ? 'rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#06271f]'
                     : 'rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-slate-200'
                   return locale.current ? (
-                    <span key={locale.href} aria-current="page" className={className}>{locale.label}</span>
+                    <span key={locale.href} lang={locale.hrefLang} aria-current="page" className={className}>{locale.label}</span>
                   ) : (
-                    <Link key={locale.href} href={locale.href} hrefLang={locale.hrefLang} className={className}>{locale.label}</Link>
+                    <Link key={locale.href} href={locale.href} hrefLang={locale.hrefLang} className={className}><span lang={locale.hrefLang}>{locale.label}</span></Link>
                   )
                 })}
               </nav>
