@@ -352,7 +352,7 @@ type Workflow = {
 const WORKFLOWS: Workflow[] = [
   {
     icon: RefreshCcw,
-    title: 'Automated AMC renewals by Buddie',
+    title: 'Pre-filled AMC renewals by Buddie',
     description:
       'Buddie opens a pre-filled WhatsApp follow-up 60, 30, 15, and 7 days before an AMC expires. Nothing goes out until you tap send. One-tap reactivation for lapsed AMCs prevents recurring revenue from walking out the door.',
     Mockup: RenewalsDashboardMockup,
@@ -422,7 +422,7 @@ const FLOW_STEPS: FlowStep[] = [
     number: '04',
     icon: RefreshCcw,
     tone: 'border-teal-400/30 bg-teal-400/10 text-teal-300',
-    title: 'Automated AMC reminders by Buddie',
+    title: 'Pre-filled AMC reminders by Buddie',
     caption: 'Buddie opens the 60, 30, 15 and 7-day renewal reminders on WhatsApp, pre-filled. Nothing goes out until you tap send.',
   },
   {
