@@ -23,6 +23,8 @@ export function roMetadata(opts: {
   locale?: 'en_IN' | 'hi_IN' | 'ta_IN'
   languages?: Record<string, string>
   image?: { url: string; width: number; height: number; alt: string }
+  /** Guides stay articles. City and product pages are websites. */
+  pageType?: 'website' | 'article'
 }): Metadata {
   const image = opts.image ?? RO_OG_IMAGE
   return {
@@ -44,7 +46,9 @@ export function roMetadata(opts: {
       title: opts.title,
       description: opts.description,
       url: `${SITE_URL}${opts.path}`,
-      type: ['/ro', '/ro/hi', '/ro/ta', '/ro/pricing'].includes(opts.path) ? 'website' : 'article',
+      type:
+        opts.pageType ??
+        (['/ro', '/ro/hi', '/ro/ta', '/ro/pricing'].includes(opts.path) ? 'website' : 'article'),
       locale: opts.locale ?? 'en_IN',
       siteName: 'LeadBuddie',
       images: [image],

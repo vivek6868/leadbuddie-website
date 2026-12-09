@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { blogLanguageAlternates, getAllPosts, getCategories, categoryPath } from '@/lib/blog'
+import { RO_CITIES, cityPath } from '@/lib/ro/cities'
 import {
   AMC_SOFTWARE_HREFLANG,
   RO_AMC_SOFTWARE_PATH,
@@ -17,6 +18,7 @@ import {
 import { SITE_URL } from '@/lib/seo'
 
 const CONTENT_UPDATED = new Date('2026-12-03T00:00:00.000Z')
+const CITY_UPDATED = new Date('2026-12-08T00:00:00.000Z')
 const PRIOR_CONTENT = new Date('2026-11-29T00:00:00.000Z')
 const CALCULATOR_UPDATED = new Date('2026-12-07T00:00:00.000Z')
 
@@ -97,6 +99,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/ro/amc-renewal-tracking', 0.85, 'monthly'),
     entry('/ro/service-due-reminders', 0.85, 'monthly'),
     entry('/ro/excel-customers', 0.85, 'monthly'),
+    ...RO_CITIES.flatMap((city) => {
+      const languages = {
+        'en-IN': `${SITE_URL}${cityPath(city.slug, 'en')}`,
+        'ta-IN': `${SITE_URL}${cityPath(city.slug, 'ta')}`,
+        'x-default': `${SITE_URL}${cityPath(city.slug, 'en')}`,
+      }
+      const alternates = { alternates: { languages } }
+      return [
+        { ...entry(cityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
+        { ...entry(cityPath(city.slug, 'ta'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
+      ]
+    }),
     withLanguages(RO_AMC_SOFTWARE_PATH, 0.9, AMC_SOFTWARE_HREFLANG),
     withLanguages(RO_AMC_SOFTWARE_TA_PATH, 0.85, AMC_SOFTWARE_HREFLANG),
     withLanguages(RO_WATER_SOFTWARE_PATH, 0.9, WATER_SOFTWARE_HREFLANG),

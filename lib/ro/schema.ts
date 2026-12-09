@@ -15,6 +15,20 @@ export function roPriceOffers(url: string) {
   }))
 }
 
+/** Labels and reminder behaviour confirmed for city pages. /ro keeps FEATURES. */
+const CITY_FEATURES = [
+  'Customer database and Excel import',
+  'RO purifier and installation records',
+  'Service Due list with a service interval of 4, 6, 8 or 12 months, or Custom',
+  'Customer service requests',
+  'Engineer assignment and digital job cards',
+  'LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone',
+  'Job completion, service history and payment tracking',
+  'AMC Renewals list with Cover from and Cover to',
+  'Works manually without WhatsApp: customers, Service Due, booking, engineer assignment, job cards, payments and AMC Renewals',
+  'WhatsApp reminders open pre-filled and the owner taps send',
+]
+
 const FEATURES = [
   'Customer database (Excel import on every plan)',
   'RO purifier and installation records',
@@ -38,6 +52,8 @@ export function leadbuddieRoSoftwareSchema(opts: {
   name: string
   description: string
   inLanguage: 'en-IN' | 'hi-IN' | 'ta-IN'
+  /** Set on a city page. The Tamil Nadu product pages stay country-level. */
+  city?: string
 }) {
   return {
     '@context': 'https://schema.org',
@@ -51,12 +67,29 @@ export function leadbuddieRoSoftwareSchema(opts: {
     inLanguage: opts.inLanguage,
     description: opts.description,
     image: `${SITE_URL}/images/og/home.jpg`,
-    featureList: FEATURES,
+    featureList: opts.city ? CITY_FEATURES : FEATURES,
     audience: {
       '@type': 'BusinessAudience',
-      audienceType: 'Indian residential RO dealers, installers, service centres and AMC businesses',
-      geographicArea: { '@type': 'Country', name: 'India' },
+      audienceType: opts.city
+        ? `RO dealers, installers, service centres and AMC businesses in ${opts.city}`
+        : 'Indian residential RO dealers, installers, service centres and AMC businesses',
+      geographicArea: opts.city
+        ? {
+            '@type': 'City',
+            name: opts.city,
+            containedInPlace: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
+          }
+        : { '@type': 'Country', name: 'India' },
     },
+    ...(opts.city
+      ? {
+          areaServed: {
+            '@type': 'City',
+            name: opts.city,
+            containedInPlace: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
+          },
+        }
+      : {}),
     offers: roPriceOffers(`${SITE_URL}${RO_PRICING_PATH}`),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }

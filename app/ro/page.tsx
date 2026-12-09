@@ -3,6 +3,7 @@ import { RoLanding } from '@/components/ro/RoLanding'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { roCopyEn } from '@/lib/ro/copy-en'
 import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
+import { cityHubLinks } from '@/lib/ro/cities'
 import { RO_HREFLANG, RO_PATH } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/lib/ro/schema'
 
@@ -39,7 +40,16 @@ export default function LeadbuddieRoPage() {
           ]),
         ]}
       />
-      <RoLanding copy={roCopyEn} localePath={RO_PATH} />
+      <RoLanding
+        copy={roCopyEn}
+        localePath={RO_PATH}
+        cityLinks={{
+          eyebrow: 'Cities',
+          title: 'RO service software in Tamil Nadu cities',
+          lede: 'The same LeadBuddie RO. Each page is about how service shops in that city run the day. It is not a different product.',
+          links: cityHubLinks('en'),
+        }}
+      />
     </>
   )
 }

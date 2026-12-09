@@ -4,6 +4,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { roCopyTa } from '@/lib/ro/copy-ta'
 import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
 import { visualsTa } from '@/lib/ro/visuals'
+import { cityHubLinks } from '@/lib/ro/cities'
 import { RO_HREFLANG, RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/lib/ro/schema'
 
@@ -41,7 +42,16 @@ export default function LeadbuddieRoTamilPage() {
           ]),
         ]}
       />
-      <RoLanding copy={roCopyTa} localePath={RO_TA_PATH} />
+      <RoLanding
+        copy={roCopyTa}
+        localePath={RO_TA_PATH}
+        cityLinks={{
+          eyebrow: 'நகரங்கள்',
+          title: 'தமிழ்நாடு நகரங்களுக்கான RO சேவை மென்பொருள்',
+          lede: 'அதே LeadBuddie RO. அந்த நகரத்து சேவை கடைகள் ஒரு நாளை எப்படி நடத்துகின்றன என்பதற்கு ஒரு பக்கம். வேறு பொருள் இல்லை.',
+          links: cityHubLinks('ta'),
+        }}
+      />
     </>
   )
 }
