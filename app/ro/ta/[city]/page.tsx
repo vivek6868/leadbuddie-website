@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { RoCityLanding } from '@/components/ro/RoCityLanding'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { cityCopyTa } from '@/lib/ro/city-copy-ta'
-import { RO_CITIES, cityHreflang, cityPath, getRoCity } from '@/lib/ro/cities'
+import { cityHreflang, cityPath, getRoCity } from '@/lib/ro/cities'
+import { tamilCityParams } from '@/lib/ro/city-routes'
 import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
 import { visualsTa } from '@/lib/ro/visuals'
 import { RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
@@ -12,7 +13,7 @@ import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/l
 type Props = { params: Promise<{ city: string }> }
 
 export function generateStaticParams() {
-  return RO_CITIES.map((city) => ({ city: city.slug }))
+  return tamilCityParams()
 }
 
 export const dynamicParams = false
@@ -50,6 +51,7 @@ export default async function RoCityTamilPage({ params }: Props) {
             description: copy.description,
             inLanguage: 'ta-IN',
             city: city.nameTa,
+            region: 'Tamil Nadu',
           }),
           roFaqSchema(copy.faq),
           roBreadcrumbSchema([

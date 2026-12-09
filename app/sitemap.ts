@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { blogLanguageAlternates, getAllPosts, getCategories, categoryPath } from '@/lib/blog'
-import { RO_CITIES, cityPath } from '@/lib/ro/cities'
+import { RO_CITIES, cityPath as tnCityPath } from '@/lib/ro/cities'
+import { INDIA_CITIES, cityHreflang, cityPath as indiaCityPath } from '@/lib/ro/india-cities'
 import {
   AMC_SOFTWARE_HREFLANG,
   RO_AMC_SOFTWARE_PATH,
@@ -101,15 +102,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/ro/excel-customers', 0.85, 'monthly'),
     ...RO_CITIES.flatMap((city) => {
       const languages = {
-        'en-IN': `${SITE_URL}${cityPath(city.slug, 'en')}`,
-        'ta-IN': `${SITE_URL}${cityPath(city.slug, 'ta')}`,
-        'x-default': `${SITE_URL}${cityPath(city.slug, 'en')}`,
+        'en-IN': `${SITE_URL}${tnCityPath(city.slug, 'en')}`,
+        'ta-IN': `${SITE_URL}${tnCityPath(city.slug, 'ta')}`,
+        'x-default': `${SITE_URL}${tnCityPath(city.slug, 'en')}`,
       }
       const alternates = { alternates: { languages } }
       return [
-        { ...entry(cityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
-        { ...entry(cityPath(city.slug, 'ta'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
+        { ...entry(tnCityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
+        { ...entry(tnCityPath(city.slug, 'ta'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
       ]
+    }),
+    ...INDIA_CITIES.flatMap((city) => {
+      const languages = Object.fromEntries(
+        Object.entries(cityHreflang(city)).map(([code, href]) => [code, `${SITE_URL}${href}`]),
+      )
+      const alternates = { alternates: { languages } }
+      const pages = [{ ...entry(indiaCityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates }]
+      if (city.nameHi) pages.push({ ...entry(indiaCityPath(city.slug, 'hi'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates })
+      return pages
     }),
     withLanguages(RO_AMC_SOFTWARE_PATH, 0.9, AMC_SOFTWARE_HREFLANG),
     withLanguages(RO_AMC_SOFTWARE_TA_PATH, 0.85, AMC_SOFTWARE_HREFLANG),

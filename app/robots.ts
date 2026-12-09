@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { RO_CITIES, cityPath } from '@/lib/ro/cities'
+import { publishedCityPaths } from '@/lib/ro/city-routes'
 import { SITE_URL } from '@/lib/seo'
 
 export default function robots(): MetadataRoute.Robots {
@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         '/ro/amc-renewal-tracking',
         '/ro/service-due-reminders',
         '/ro/excel-customers',
-        ...RO_CITIES.flatMap((city) => [cityPath(city.slug, 'en'), cityPath(city.slug, 'ta')]),
+        ...publishedCityPaths(),
         '/ro/amc-software',
         '/ro/ta/amc-software',
         '/ro/water-purifier-service-software',

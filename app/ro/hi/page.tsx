@@ -4,6 +4,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { roCopyHi } from '@/lib/ro/copy-hi'
 import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
 import { visualsHi } from '@/lib/ro/visuals'
+import { directoryProps } from '@/lib/ro/india-cities'
 import { RO_HI_PATH, RO_HREFLANG, RO_PATH } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/lib/ro/schema'
 
@@ -41,7 +42,7 @@ export default function LeadbuddieRoHindiPage() {
           ]),
         ]}
       />
-      <RoLanding copy={roCopyHi} localePath={RO_HI_PATH} />
+      <RoLanding copy={roCopyHi} localePath={RO_HI_PATH} cityDirectory={directoryProps('hi')} />
     </>
   )
 }

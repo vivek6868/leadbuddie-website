@@ -4,13 +4,13 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { roCopyTa } from '@/lib/ro/copy-ta'
 import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
 import { visualsTa } from '@/lib/ro/visuals'
-import { cityHubLinks } from '@/lib/ro/cities'
+import { directoryProps } from '@/lib/ro/india-cities'
 import { RO_HREFLANG, RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/lib/ro/schema'
 
-const TITLE = 'LeadBuddie RO தமிழ் | RO சேவை மற்றும் AMC மென்பொருள்'
+const TITLE = 'இந்தியா முழுவதற்கும் LeadBuddie RO | தமிழ்'
 const DESCRIPTION =
-  'தமிழ்நாடு RO டீலர்களுக்கான LeadBuddie RO. வாடிக்கையாளர் பதிவு, RO நிறுவல், சேவை நிலுவை, இன்ஜினியர் வேலை, AMC renewal ஒரே இடத்தில். Excel-லிருந்து தொடங்குங்கள். WhatsApp கட்டாயம் அல்ல.'
+  'இந்தியா முழுவதும் RO டீலர்களுக்கான LeadBuddie RO. தமிழ்நாடு ஒரு பகுதி. வாடிக்கையாளர் பதிவு, RO நிறுவல், சேவை நிலுவை, இன்ஜினியர் வேலை, AMC renewal ஒரே இடத்தில். Excel-லிருந்து தொடங்குங்கள். WhatsApp கட்டாயம் அல்ல.'
 
 export const metadata: Metadata = roMetadata({
   title: TITLE,
@@ -42,16 +42,7 @@ export default function LeadbuddieRoTamilPage() {
           ]),
         ]}
       />
-      <RoLanding
-        copy={roCopyTa}
-        localePath={RO_TA_PATH}
-        cityLinks={{
-          eyebrow: 'நகரங்கள்',
-          title: 'தமிழ்நாடு நகரங்களுக்கான RO சேவை மென்பொருள்',
-          lede: 'அதே LeadBuddie RO. அந்த நகரத்து சேவை கடைகள் ஒரு நாளை எப்படி நடத்துகின்றன என்பதற்கு ஒரு பக்கம். வேறு பொருள் இல்லை.',
-          links: cityHubLinks('ta'),
-        }}
-      />
+      <RoLanding copy={roCopyTa} localePath={RO_TA_PATH} cityDirectory={directoryProps('ta')} />
     </>
   )
 }

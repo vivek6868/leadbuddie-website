@@ -52,9 +52,21 @@ export function leadbuddieRoSoftwareSchema(opts: {
   name: string
   description: string
   inLanguage: 'en-IN' | 'hi-IN' | 'ta-IN'
-  /** Set on a city page. The Tamil Nadu product pages stay country-level. */
+  /** Set on a city page. The national product pages stay country-level. */
   city?: string
+  /** Tamil Nadu city pages pass Tamil Nadu. Other city pages stay in India. */
+  region?: string
 }) {
+  const place = opts.city
+    ? {
+        '@type': 'City',
+        name: opts.city,
+        containedInPlace:
+          opts.region === 'Tamil Nadu'
+            ? { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }
+            : { '@type': 'Country', name: 'India' },
+      }
+    : null
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -73,23 +85,9 @@ export function leadbuddieRoSoftwareSchema(opts: {
       audienceType: opts.city
         ? `RO dealers, installers, service centres and AMC businesses in ${opts.city}`
         : 'Indian residential RO dealers, installers, service centres and AMC businesses',
-      geographicArea: opts.city
-        ? {
-            '@type': 'City',
-            name: opts.city,
-            containedInPlace: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
-          }
-        : { '@type': 'Country', name: 'India' },
+      geographicArea: place ?? { '@type': 'Country', name: 'India' },
     },
-    ...(opts.city
-      ? {
-          areaServed: {
-            '@type': 'City',
-            name: opts.city,
-            containedInPlace: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
-          },
-        }
-      : {}),
+    ...(place ? { areaServed: place } : {}),
     offers: roPriceOffers(`${SITE_URL}${RO_PRICING_PATH}`),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }
