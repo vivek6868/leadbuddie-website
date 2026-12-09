@@ -106,7 +106,7 @@ export const FEATURES = [
   {
     id: 'revive-dormant-leads',
     title: 'Revive dormant leads',
-    description: 'Leads who went quiet get one polite nudge instead of being forgotten. You choose whether it sends on its own or waits for your approval.',
+    description: 'Leads who went quiet get one polite nudge instead of being forgotten. Buddie prepares the message, it opens pre-filled in WhatsApp, and the owner taps Send.',
     icon: 'Clock',
   },
   {
