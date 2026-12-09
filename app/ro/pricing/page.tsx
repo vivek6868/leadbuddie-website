@@ -4,11 +4,12 @@ import { ArrowRight, Check } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { roMetadata } from '@/lib/ro/metadata'
 import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
 import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
-import { formatRoPrice, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
+import { formatRoPrice, RO_EXCEL_IMPORT_FEATURE, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
 import { SITE_URL } from '@/lib/seo'
 
 const TITLE = `LeadBuddie RO pricing | ${PUBLIC_PRICE_LINE}`
@@ -92,6 +93,7 @@ export default function LeadbuddieRoPricingPage() {
             Sign up and upload your Excel
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
+          <CustomerDataTrust tone="dark" className="mt-6" />
         </div>
       </section>
 
@@ -107,6 +109,9 @@ export default function LeadbuddieRoPricingPage() {
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-700">
             {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
+          </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
+            Included on every plan, including Free: {RO_EXCEL_IMPORT_FEATURE}
           </p>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -151,6 +156,8 @@ export default function LeadbuddieRoPricingPage() {
               )
             })}
           </div>
+
+          <CustomerDataTrust className="mt-6" />
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">
             Service and AMC reminders share a monthly allowance. WhatsApp message charges may apply separately through your Meta account.

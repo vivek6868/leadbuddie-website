@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Inter, Noto_Sans_Devanagari, Noto_Sans_Tamil } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -27,6 +27,20 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-body',
+  display: 'swap',
+})
+
+const hindi = Noto_Sans_Devanagari({
+  subsets: ['devanagari'],
+  weight: ['500', '600', '700'],
+  variable: '--font-hindi',
+  display: 'swap',
+})
+
+const tamil = Noto_Sans_Tamil({
+  subsets: ['tamil'],
+  weight: ['500', '600', '700'],
+  variable: '--font-tamil',
   display: 'swap',
 })
 
@@ -96,7 +110,7 @@ export default async function RootLayout({
   const pathname = (await headers()).get('x-pathname') ?? ''
   const lang = documentLang(pathname)
   return (
-    <html lang={lang} className={`${bricolage.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${bricolage.variable} ${inter.variable} ${hindi.variable} ${tamil.variable}`} suppressHydrationWarning>
       <head>
         {/* Google tag (gtag.js) - Analytics GA4 + Ads */}
         <script
@@ -202,17 +216,19 @@ export default async function RootLayout({
               {children}
             </main>
             <Footer />
-            {/* Persistent "Chat on WhatsApp" bubble — hides itself on the /contact page where
-                the same CTA already lives. Renders once, follows the user across navigation. */}
+            {/* Persistent "Chat on WhatsApp" bubble. Hides on pages that already end on a
+                WhatsApp action. Renders once, follows the user across navigation. */}
             <WhatsAppFloatingButton />
           </DemoModalProvider>
         </ThemeProvider>
-        <script
-          src="https://app.leadbuddie.com/widget.js"
-          data-lb-key="HutlivTech123nologies"
-          data-lb-theme="light"
-          async
-        ></script>
+        {pathname !== '/amc-revenue-calculator' ? (
+          <script
+            src="https://app.leadbuddie.com/widget.js"
+            data-lb-key="HutlivTech123nologies"
+            data-lb-theme="light"
+            async
+          />
+        ) : null}
       </body>
     </html>
   )

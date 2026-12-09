@@ -315,7 +315,7 @@ export const restCityCopyEn = {
       {
         question: 'Who sends a Salem WhatsApp reminder?',
         answer:
-          'No. The reminder opens pre-filled and the owner taps send. You can also run the whole service day with no WhatsApp. Meta may charge conversations on your account if you connect it.',
+          'The owner. The reminder opens pre-filled and the owner taps send. You can also run the whole service day with no WhatsApp. Meta may charge conversations on your account if you connect it.',
       },
       {
         question: 'What does a Salem shop pay per month?',

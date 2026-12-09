@@ -30,7 +30,7 @@ const CITY_FEATURES = [
 ]
 
 const FEATURES = [
-  'Customer database and Excel import',
+  'Customer database (Excel import on every plan)',
   'RO purifier and installation records',
   'Service schedules and upcoming dues',
   'Customer service requests',

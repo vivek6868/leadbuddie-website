@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import {
   AmcListMock,
   CustomerListMock,
@@ -46,8 +47,8 @@ function SignupLink({
 }) {
   const className =
     tone === 'solid'
-      ? 'inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] shadow-[0_18px_46px_rgba(71,235,173,0.24)] transition hover:-translate-y-0.5 hover:bg-[#8af7cd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#67f3bd] sm:w-auto'
-      : 'inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-sm font-extrabold text-[#06271f] transition hover:bg-[#e7fff5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto'
+      ? 'inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-center text-sm font-extrabold text-[#06271f] shadow-[0_18px_46px_rgba(71,235,173,0.24)] transition hover:-translate-y-0.5 hover:bg-[#8af7cd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#67f3bd] sm:w-auto'
+      : 'inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-center text-sm font-extrabold text-[#06271f] transition hover:bg-[#e7fff5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto'
   return (
     <a href={APP_URL} className={className}>
       {children}
@@ -79,8 +80,8 @@ export function RoLanding({
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#061722_0%,rgba(6,23,34,0.96)_38%,rgba(6,23,34,0.72)_68%,rgba(6,23,34,0.45)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,23,34,0.2)_0%,#061722_92%)]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-          <div className="max-w-2xl">
+        <div className="relative mx-auto grid w-full min-w-0 max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+          <div className="w-full min-w-0 max-w-2xl">
             <div className="flex flex-wrap items-center gap-3">
               <p className="text-sm font-extrabold tracking-[0.04em] text-[#9af3c1]">{copy.productName}</p>
               <nav aria-label="Language" className="flex flex-wrap gap-2">
@@ -123,6 +124,7 @@ export function RoLanding({
                 {copy.secondaryCta}
               </Link>
             </div>
+            <CustomerDataTrust tone="dark" className="mt-6" />
             <ul className="mt-6 space-y-2 text-sm font-semibold text-slate-300">
               {copy.trust.map((item) => (
                 <li key={item} className="flex items-start gap-2">
@@ -360,6 +362,7 @@ export function RoLanding({
               </div>
             </article>
           </div>
+          <CustomerDataTrust className="mt-6" />
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">{copy.starterNote}</p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-500">{copy.pricingNote}</p>
         </div>
@@ -372,7 +375,7 @@ export function RoLanding({
             {copy.guidesTitle}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">{copy.guidesLede}</p>
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+          <div className={`mt-10 grid gap-4 sm:grid-cols-2 ${copy.guides.length > 3 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
             {copy.guides.map((guide) => (
               <Link
                 key={guide.href}
@@ -443,6 +446,7 @@ export function RoLanding({
           <div className="mt-8 flex justify-center">
             <SignupLink tone="dark">{copy.finalCta}</SignupLink>
           </div>
+          <CustomerDataTrust tone="dark" className="mx-auto mt-8 max-w-5xl" />
         </div>
       </section>
     </>
