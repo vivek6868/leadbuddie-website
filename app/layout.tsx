@@ -1,9 +1,5 @@
 import type { Metadata } from 'next'
-import { bricolage } from '@/lib/fonts/bricolage'
-import { hindiFont } from '@/lib/fonts/devanagari'
-import { inter } from '@/lib/fonts/inter'
-import { tamilFont } from '@/lib/fonts/tamil'
-import '@/lib/fonts/faces.css'
+import { Bricolage_Grotesque, Inter, Noto_Sans_Devanagari, Noto_Sans_Tamil } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -19,6 +15,34 @@ import { SEO } from '@/lib/constants'
 import { headers } from 'next/headers'
 import { DocumentLang } from '@/components/seo/DocumentLang'
 import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA, OG_IMAGE, SITE_URL } from '@/lib/seo'
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-heading',
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-body',
+  display: 'swap',
+})
+
+const hindi = Noto_Sans_Devanagari({
+  subsets: ['devanagari'],
+  weight: ['500', '600', '700'],
+  variable: '--font-hindi',
+  display: 'swap',
+})
+
+const tamil = Noto_Sans_Tamil({
+  subsets: ['tamil'],
+  weight: ['500', '600', '700'],
+  variable: '--font-tamil',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -86,7 +110,7 @@ export default async function RootLayout({
   const pathname = (await headers()).get('x-pathname') ?? ''
   const lang = documentLang(pathname)
   return (
-    <html lang={lang} className={`${bricolage.variable} ${inter.variable} ${hindiFont.variable} ${tamilFont.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${bricolage.variable} ${inter.variable} ${hindi.variable} ${tamil.variable}`} suppressHydrationWarning>
       <head>
         {/* Google tag (gtag.js) - Analytics GA4 + Ads */}
         <script
