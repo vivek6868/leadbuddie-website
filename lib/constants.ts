@@ -93,8 +93,8 @@ export const FEATURES = [
   },
   {
     id: 'amc-renewal-reminders',
-    title: 'Automated AMC Reminders',
-    description: 'Buddie reminds your water-treatment customers 60, 30, 15 and 7 days before their AMC runs out — after you approve each one, or on its own once you trust it.',
+    title: 'Pre-filled AMC reminders',
+    description: 'Buddie opens a pre-filled WhatsApp message 60, 30, 15 and 7 days before an AMC runs out. The owner taps Send. How many reminders you get depends on your plan.',
     icon: 'RefreshCcw',
   },
   {

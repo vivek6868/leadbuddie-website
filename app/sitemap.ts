@@ -1,7 +1,20 @@
 import { MetadataRoute } from 'next'
 import { blogLanguageAlternates, getAllPosts, getCategories, categoryPath } from '@/lib/blog'
 import { RO_CITIES, cityPath } from '@/lib/ro/cities'
-import { RO_HI_PATH, RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
+import {
+  AMC_SOFTWARE_HREFLANG,
+  RO_AMC_SOFTWARE_PATH,
+  RO_AMC_SOFTWARE_TA_PATH,
+  RO_HI_PATH,
+  RO_PATH,
+  RO_TA_PATH,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_PATH,
+  RO_WATER_SOFTWARE_TA_PATH,
+  WATER_SOFTWARE_HREFLANG,
+} from '@/lib/ro/paths'
 import { SITE_URL } from '@/lib/seo'
 
 const CONTENT_UPDATED = new Date('2026-12-03T00:00:00.000Z')
@@ -14,6 +27,23 @@ const RO_LANGUAGES = {
   'ta-IN': `${SITE_URL}${RO_TA_PATH}`,
   'hi-IN': `${SITE_URL}${RO_HI_PATH}`,
   'x-default': `${SITE_URL}${RO_PATH}`,
+}
+
+const SEO_UPDATED = new Date('2026-12-07T00:00:00.000Z')
+
+function withLanguages(
+  path: string,
+  priority: number,
+  languages: Record<string, string>,
+): MetadataRoute.Sitemap[number] {
+  return {
+    ...entry(path, priority, 'monthly', SEO_UPDATED),
+    alternates: {
+      languages: Object.fromEntries(
+        Object.entries(languages).map(([code, href]) => [code, href.startsWith('http') ? href : `${SITE_URL}${href}`]),
+      ),
+    },
+  }
 }
 
 function entry(
@@ -81,6 +111,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { ...entry(cityPath(city.slug, 'ta'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
       ]
     }),
+    withLanguages(RO_AMC_SOFTWARE_PATH, 0.9, AMC_SOFTWARE_HREFLANG),
+    withLanguages(RO_AMC_SOFTWARE_TA_PATH, 0.85, AMC_SOFTWARE_HREFLANG),
+    withLanguages(RO_WATER_SOFTWARE_PATH, 0.9, WATER_SOFTWARE_HREFLANG),
+    withLanguages(RO_WATER_SOFTWARE_TA_PATH, 0.85, WATER_SOFTWARE_HREFLANG),
+    entry(RO_VS_SERVEWELL_PATH, 0.8, 'monthly', SEO_UPDATED),
+    entry(RO_VS_AMCFLOW_PATH, 0.8, 'monthly', SEO_UPDATED),
+    entry(RO_VS_VYAPAR_PATH, 0.8, 'monthly', SEO_UPDATED),
     entry('/travel-agencies', 0.9, 'monthly', PRIOR_CONTENT),
     entry('/retail-businesses', 0.9, 'monthly', PRIOR_CONTENT),
     entry('/amc-revenue-calculator', 0.85, 'monthly', CALCULATOR_UPDATED),
