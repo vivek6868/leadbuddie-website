@@ -312,7 +312,7 @@ export const indiaCopyEn: Record<IndiaCitySlug, IndiaCityCopy> = {
     localParagraphs: [
       'A shop near C-Scheme or the walled city works short lanes and old houses. Vaishali Nagar, Mansarovar and Jagatpura are planned colonies with blocks and flats. The same owner often covers both, and the diary does not say which kind of stop is next.',
       'Malviya Nagar can sit in the middle of the day or blow it up, depending on what else is already assigned. The area has to be on the job before the scooter leaves.',
-      'LeadBuddie RO keeps the purifier and the address together. Service Due shows the next visit. Cover from and Cover to on the AMC Renewals list mean a Mansarovar contract is a row you can open.',
+      'LeadBuddie RO keeps the purifier and the address together. Service Due shows the next visit. Cover from and Cover to are the AMC start and end dates on that customer’s record. You can open them to see or change them.',
     ],
     points: [
       { title: 'Lane or block', copy: 'A walled-city house needs the lane. A Vaishali Nagar flat needs the block. Write the one you mean.' },
