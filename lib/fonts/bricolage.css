@@ -1,0 +1,4 @@
+/* Same heading variable as next/font/google. Each family is one unicode-range of Bricolage Grotesque, weights 500–800. */
+.bricolage-heading {
+  --font-heading: var(--font-bricolage-latin), var(--font-bricolage-latin-ext), var(--font-bricolage-vietnamese);
+}

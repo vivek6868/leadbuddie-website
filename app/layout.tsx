@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Inter, Noto_Sans_Devanagari, Noto_Sans_Tamil } from 'next/font/google'
+import { Inter, Noto_Sans_Devanagari, Noto_Sans_Tamil } from 'next/font/google'
+import { bricolage } from '@/lib/fonts/bricolage'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -15,13 +16,6 @@ import { SEO } from '@/lib/constants'
 import { headers } from 'next/headers'
 import { DocumentLang } from '@/components/seo/DocumentLang'
 import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA, OG_IMAGE, SITE_URL } from '@/lib/seo'
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-heading',
-  display: 'swap',
-})
 
 const inter = Inter({
   subsets: ['latin'],
