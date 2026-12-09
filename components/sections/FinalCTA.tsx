@@ -1,5 +1,6 @@
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { MessageCircle } from 'lucide-react'
 import { CONTACT } from '@/lib/constants'
 
@@ -45,6 +46,7 @@ export function FinalCTA() {
               Chat on WhatsApp
             </Button>
           </div>
+          <CustomerDataTrust tone="dark" className="mx-auto mt-8 max-w-5xl" />
         </div>
       </div>
     </Section>

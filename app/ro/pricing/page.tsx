@@ -4,6 +4,7 @@ import { ArrowRight, Check } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { roMetadata } from '@/lib/ro/metadata'
 import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
@@ -92,6 +93,7 @@ export default function LeadbuddieRoPricingPage() {
             Sign up and upload your Excel
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
+          <CustomerDataTrust tone="dark" className="mt-6" />
         </div>
       </section>
 
@@ -154,6 +156,8 @@ export default function LeadbuddieRoPricingPage() {
               )
             })}
           </div>
+
+          <CustomerDataTrust className="mt-6" />
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">
             Service and AMC reminders share a monthly allowance. WhatsApp message charges may apply separately through your Meta account.
