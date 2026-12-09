@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { RO_CITIES } from './cities.ts'
+import { directoryLinksResolve, englishCityParams, hindiCityParams, publishedCityPaths, resolveEnglishCity, tamilCityParams } from './city-routes.ts'
 import { INDIA_CHROME } from './india-chrome.ts'
 import { indiaCopyEn } from './india-copy-en.ts'
 import { indiaCopyHi } from './india-copy-hi.ts'
@@ -69,4 +71,39 @@ test('hindi pages exist only for the six named cities and use hreflang', () => {
   assert.match(INDIA_CHROME.hi.cta, /पहली जॉब/)
   assert.match(INDIA_CHROME.en.productNote, /4, 6, 8 or 12 months, or Custom/)
   assert.match(INDIA_CHROME.en.productNote, /owner taps send/)
+})
+
+test('every Tamil Nadu city and every India city returns a page', () => {
+  const english = englishCityParams().map((param) => param.city)
+  const tamil = tamilCityParams().map((param) => param.city)
+  const hindi = hindiCityParams().map((param) => param.city)
+  const paths = publishedCityPaths()
+  assert.equal(new Set(english).size, english.length)
+  assert.equal(english.length, RO_CITIES.length + INDIA_CITIES.length)
+  for (const city of RO_CITIES) {
+    const page = resolveEnglishCity(city.slug)
+    assert.equal(page?.kind, 'tn')
+    assert.equal(page?.city.nameEn, city.nameEn)
+    assert.ok(english.includes(city.slug))
+    assert.ok(tamil.includes(city.slug))
+    assert.equal(hindi.includes(city.slug), false)
+    assert.ok(paths.has(`/ro/${city.slug}`))
+    assert.ok(paths.has(`/ro/ta/${city.slug}`))
+  }
+  for (const city of INDIA_CITIES) {
+    const page = resolveEnglishCity(city.slug)
+    assert.equal(page?.kind, 'india')
+    assert.equal(page?.city.nameEn, city.nameEn)
+    assert.ok(english.includes(city.slug))
+    assert.equal(tamil.includes(city.slug), false)
+    assert.ok(paths.has(`/ro/${city.slug}`))
+    if (city.nameHi) {
+      assert.ok(hindi.includes(city.slug))
+      assert.ok(paths.has(`/ro/hi/${city.slug}`))
+    } else {
+      assert.equal(hindi.includes(city.slug), false)
+      assert.equal(paths.has(`/ro/hi/${city.slug}`), false)
+    }
+  }
+  assert.deepEqual(directoryLinksResolve(), [])
 })

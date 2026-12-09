@@ -94,7 +94,7 @@ WhatsApp helps once the records are trustworthy. Then a reminder can go out ahea
 
 Treat WhatsApp as one channel, not the only record of the work. Use approved templates where required, keep the wording useful rather than salesy, and give the customer an easy way to stop reminders. Conversation charges may apply separately through your Meta account.
 
-LeadBuddie RO can show the renewal list without WhatsApp. If you connect it, Starter prepares reminder drafts for you to review; Growth and Scale can send automatic reminders within the plan's monthly allowance. See [LeadBuddie RO](/ro) and [LeadBuddie RO pricing](/ro/pricing) for plan details.
+LeadBuddie RO can show the renewal list without WhatsApp. If you connect WhatsApp, LeadBuddie opens a pre-filled WhatsApp message. Nothing goes out until you tap Send. See [LeadBuddie RO](/ro) and [LeadBuddie RO pricing](/ro/pricing) for plan details.
 
 ## Frequently asked questions
 
@@ -122,4 +122,4 @@ If that record still lives in Excel, [Excel vs an app for RO service businesses:
 
 [LeadBuddie RO](/ro) keeps customers, visits and AMC dates in one place. Start from [the Excel you already keep](/ro/excel-customers). Plans start from ₹999 a month for Starter (LeadBuddie Lite). Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
-[Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and upload your customer file, or [book a demo](/demo) first.
+[Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and try one thing in the app: add one customer's AMC end date and see them on the AMC Renewals list. You can [book a demo](/demo) first.

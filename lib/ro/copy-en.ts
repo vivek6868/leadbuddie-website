@@ -3,8 +3,13 @@ import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
+  RO_AMC_SOFTWARE_PATH,
   RO_DUE_PATH,
   RO_EXCEL_PATH,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
@@ -37,7 +42,7 @@ export const roCopyEn: RoCopy = {
   audienceEyebrow: 'Who it is for',
   audienceTitle: 'The RO businesses that have outgrown a register.',
   audienceLede:
-    'You already have the customers. The trouble is finding the purifier, the next service and the AMC end date when the phone rings.',
+    'You already have the customers. The trouble is finding the purifier, the next service and Cover to when the phone rings.',
   audiences: [
     {
       title: 'Residential RO dealers',
@@ -53,7 +58,7 @@ export const roCopyEn: RoCopy = {
     },
     {
       title: 'AMC businesses',
-      copy: 'Contract start, end and amount sit with the customer, not in a side file.',
+      copy: 'Cover from, Cover to and the amount sit on the AMC Renewals list, not in a side file.',
     },
   ],
   capabilityEyebrow: 'What you can run',
@@ -73,8 +78,8 @@ export const roCopyEn: RoCopy = {
     },
     {
       id: 'dues',
-      title: 'Service schedules and upcoming dues',
-      copy: 'See filter changes and other service visits that are coming up, instead of hunting through a register or an old sheet.',
+      title: 'Service Due list',
+      copy: 'See filter changes and other service visits that are coming up, instead of hunting through a register or an old sheet. The service interval is 4, 6, 8 or 12 months, or Custom.',
     },
     {
       id: 'requests',
@@ -93,29 +98,29 @@ export const roCopyEn: RoCopy = {
     },
     {
       id: 'amc',
-      title: 'AMC tracking and renewals',
-      copy: 'AMC management for RO dealers: start, end and amount stay on the customer so renewals are a list, not a memory.',
+      title: 'AMC Renewals list',
+      copy: 'Cover from, Cover to and the amount stay on the customer in the AMC Renewals list, so a renewal is a row, not a memory.',
     },
   ],
   whatsappEyebrow: 'WhatsApp is optional',
-  whatsappTitle: 'The whole flow works manually. WhatsApp automates it.',
+  whatsappTitle: 'The whole flow works manually. WhatsApp only prepares the message.',
   whatsappLede:
-    'Sign up and upload your customer Excel. You can run the service business by hand. Connect WhatsApp only when you want the reminders and follow-ups to go out on their own.',
+    'Sign up and upload your customer Excel. You can run the service business by hand. Connect WhatsApp when you want a reminder to open pre-filled, so you can tap send.',
   withoutKicker: 'Without WhatsApp',
   withoutTitle: 'The whole flow works manually',
   withoutPoints: [
     'Customers',
-    'Service due',
+    'Service Due list',
     'Booking',
     'Engineer assignment',
     'Job cards',
     'Payments',
-    'AMC renewals',
+    'AMC Renewals list',
   ],
   withKicker: 'When you connect WhatsApp',
   withTitle: 'Reminders, follow-ups and more',
   withCopy:
-    'Connecting WhatsApp automates reminders, follow-ups and more. WhatsApp conversation charges may apply separately via your Meta account.',
+    'A WhatsApp reminder opens pre-filled, and the owner taps send. The same is true of a follow-up. WhatsApp conversation charges may apply separately via your Meta account.',
   engineerEyebrow: 'Included with Growth',
   engineerTitle: 'LeadBuddie Engineer, on the engineer’s phone.',
   engineerLede:
@@ -132,17 +137,17 @@ export const roCopyEn: RoCopy = {
     'The same customer record carries the purifier, the due date, the engineer’s job and the AMC. Your office does not retype it at each step.',
   flow: [
     { title: 'Upload the Excel you have', copy: 'Names, phones, addresses, models and the dates you already keep.' },
-    { title: 'See who is due', copy: 'Upcoming services and open service requests on one list.' },
+    { title: 'See who is due', copy: 'Upcoming services and open service requests on the Service Due list.' },
     { title: 'Assign the engineer', copy: 'A digital job card with the customer and the purifier.' },
     { title: 'Close the visit', copy: 'Completion, service history and the payment on that job.' },
-    { title: 'Catch the renewal', copy: 'AMC end dates sit with the customer, ready for a follow-up.' },
+    { title: 'Catch the renewal', copy: 'Cover from and Cover to sit on the AMC Renewals list, ready for a follow-up.' },
   ],
   exampleLabel: 'Example layout',
   exampleTitle: 'What the office looks at',
   exampleRows: [
-    { label: 'Service due', detail: 'Next service date on the customer record' },
+    { label: 'Service Due', detail: 'Next service date on the Service Due list' },
     { label: 'Service request', detail: 'Waiting for an engineer to be assigned' },
-    { label: 'AMC renewal', detail: 'End date and amount on the same record' },
+    { label: 'AMC Renewals', detail: 'Cover to and the amount on the same record' },
   ],
   jobCardTitle: 'On the digital job card',
   jobCardItems: ['Customer and address', 'Area and phone', 'Purifier model', 'What the visit is for'],
@@ -155,14 +160,14 @@ export const roCopyEn: RoCopy = {
   growthPrice,
   growthIncludes: 'What you run on Growth',
   growthPoints: [
-    `${counts.growth} automatic service and AMC reminders per month, combined`,
-    'Customer database and Excel import',
+    `${counts.growth} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send`,
+    'Customer database (Excel import on every plan)',
     'RO purifier and installation records',
-    'Service schedules and upcoming dues',
+    'Service Due list',
     'Customer service requests',
     'Engineer assignment and digital job cards',
     'Job completion, service history and payment tracking',
-    'AMC tracking and renewals',
+    'AMC Renewals list, with Cover from and Cover to',
     'LeadBuddie Engineer app for field engineers',
     'Full manual use without WhatsApp',
   ],
@@ -172,28 +177,29 @@ export const roCopyEn: RoCopy = {
   scaleKicker: 'More room for a growing team',
   scaleCopy: 'Scale includes everything in Growth, with more engineer logins and a larger reminder allowance.',
   scalePoints: [
-    `${counts.scale} automatic service and AMC reminders per month, combined`,
-    'Buddie drafts payment reminders for your team to approve',
+    `${counts.scale} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send`,
+    'A payment reminder opens in WhatsApp pre-filled, and the owner taps send',
     'Priority support',
   ],
   scaleCta: 'Sign up for Scale',
-  starterNote: `${RO_PLANS.starter.name} is ${starterPrice} per month and includes ${counts.starter} service and AMC reminder drafts per month.`,
+  starterNote: `${RO_PLANS.starter.name} is ${starterPrice} per month and includes ${counts.starter} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send.`,
   pricingNote:
     'WhatsApp conversation charges may apply separately via your Meta account. You can use LeadBuddie RO fully without connecting WhatsApp.',
   guidesEyebrow: 'Practical guides',
   guidesTitle: 'Read the part you are stuck on.',
-  guidesLede: 'Short guides for the three jobs RO offices ask about first. No case studies and no invented numbers.',
+  guidesLede:
+    'Guides for AMC, service due and the customer file, plus RO AMC software, water purifier service software, and fair comparisons. No case studies and no invented numbers.',
   guidesCta: 'Read the guide',
   guides: [
     {
       href: RO_AMC_PATH,
       label: 'AMC',
       title: 'RO AMC renewal tracking',
-      copy: 'Keep AMC start, end and amount on the customer, and see renewals before they lapse.',
+      copy: 'Keep Cover from, Cover to and the amount on the AMC Renewals list, and see renewals before they lapse.',
     },
     {
       href: RO_DUE_PATH,
-      label: 'Service due',
+      label: 'Service Due',
       title: 'RO service due reminders',
       copy: 'Upcoming services, customer requests and the engineer job that closes the visit.',
     },
@@ -203,6 +209,42 @@ export const roCopyEn: RoCopy = {
       title: 'RO customers from Excel',
       copy: 'Download a sample customer sheet and upload the file you already maintain.',
     },
+    {
+      href: RO_AMC_SOFTWARE_PATH,
+      label: 'RO AMC software',
+      title: 'RO AMC software',
+      copy: 'Whose contract ends, on which purifier, for what amount.',
+    },
+    {
+      href: RO_WATER_SOFTWARE_PATH,
+      label: 'Service software',
+      title: 'Water purifier service software',
+      copy: 'The unit, the due visit, the engineer and the AMC on one record.',
+    },
+    {
+      href: RO_VS_SERVEWELL_PATH,
+      label: 'Compare',
+      title: 'LeadBuddie vs ServeWell',
+      copy: 'Public features and yearly prices, with gaps left as not listed publicly.',
+    },
+    {
+      href: RO_VS_AMCFLOW_PATH,
+      label: 'Compare',
+      title: 'LeadBuddie vs AMCFlow',
+      copy: 'Founding prices, the ₹0 plan, and the service list side by side.',
+    },
+    {
+      href: RO_VS_VYAPAR_PATH,
+      label: 'Compare',
+      title: 'LeadBuddie vs Vyapar',
+      copy: 'GST billing on one side, the RO service list on the other.',
+    },
+    {
+      href: '/amc-revenue-calculator',
+      label: 'Calculator',
+      title: 'AMC revenue calculator',
+      copy: 'Enter your customers, average AMC value and renewals missed each month. The result is an estimate from your numbers.',
+    },
   ],
   faqTitle: 'Questions RO dealers ask first',
   faqLede: `Support is a real person at ${SUPPORT_EMAIL}.`,
@@ -210,7 +252,7 @@ export const roCopyEn: RoCopy = {
     {
       question: 'Do I need WhatsApp?',
       answer:
-        'No. Without WhatsApp the whole flow works manually: customers, service due, booking, engineer assignment, job cards, payments and AMC renewals. Connecting WhatsApp automates reminders, follow-ups and more. WhatsApp conversation charges may apply separately via your Meta account.',
+        'No. Without WhatsApp the whole flow works manually: customers, the Service Due list, booking, engineer assignment, job cards, payments and the AMC Renewals list. A WhatsApp reminder opens pre-filled, and the owner taps send. WhatsApp conversation charges may apply separately via your Meta account.',
     },
     {
       question: 'Can I import my Excel?',
@@ -233,7 +275,7 @@ export const roCopyEn: RoCopy = {
     {
       question: 'What does Scale add?',
       answer:
-        `Scale gives you more engineer logins and ${counts.scale} automatic service and AMC reminders per month, combined. Buddie also drafts payment reminders for your team to approve.`,
+        `Scale gives you more engineer logins and ${counts.scale} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send. Buddie also prepares a payment reminder the same way, for your team to send.`,
     },
   ],
   supportLabel: 'Email support',

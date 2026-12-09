@@ -12,7 +12,7 @@ export const HOMEPAGE_FAQ: { question: string; answer: string }[] = [
   {
     question: 'Do I need WhatsApp to use LeadBuddie?',
     answer:
-      'No. You can start with your customers, the products you installed, service visits and AMC renewals straight away. Connect your WhatsApp Business number later if you want reminders and updates going out on it.',
+      'No. You can start with your customers, the products you installed, service visits and AMC renewals straight away. Connect your WhatsApp Business number later if you want a reminder to open pre-filled so you can tap send.',
   },
   {
     question: 'Is this just another CRM?',
@@ -22,7 +22,7 @@ export const HOMEPAGE_FAQ: { question: string; answer: string }[] = [
   {
     question: 'What does it cover for a water purifier business?',
     answer:
-      'Customers and the units you installed, service due dates, complaints and requests, technician visits, service history, AMC renewals and the next service. Automatic WhatsApp messages depend on your plan and on your number being connected.',
+      'Customers and the units you installed, service due dates, complaints and requests, technician visits, service history, AMC renewals and the next service. LeadBuddie opens a pre-filled WhatsApp message and the owner taps Send. How many reminders you get depends on your plan and on your number being connected.',
   },
   {
     question: 'How does it help a travel agency?',

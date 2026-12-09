@@ -15,26 +15,22 @@ export function roPriceOffers(url: string) {
   }))
 }
 
-const FEATURES = [
+/** Labels and reminder behaviour confirmed for city pages. /ro keeps FEATURES. */
+const CITY_FEATURES = [
   'Customer database and Excel import',
   'RO purifier and installation records',
-  'Service schedules and upcoming dues',
+  'Service Due list with a service interval of 4, 6, 8 or 12 months, or Custom',
   'Customer service requests',
   'Engineer assignment and digital job cards',
   'LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone',
   'Job completion, service history and payment tracking',
-  'AMC tracking and renewals',
-  'Works manually without WhatsApp: customers, service due, booking, engineer assignment, job cards, payments and AMC renewals',
-  'Optional WhatsApp for automated reminders, follow-ups and more',
+  'AMC Renewals list with Cover from and Cover to',
+  'Works manually without WhatsApp: customers, Service Due, booking, engineer assignment, job cards, payments and AMC Renewals',
+  'WhatsApp reminders open pre-filled and the owner taps send',
 ]
 
-/**
- * SoftwareApplication for LeadBuddie RO only.
- * No AggregateRating, Review, or usage counts — none are approved.
- * Prices are the RO offer, not the shared pricing page.
- */
-const CITY_FEATURES = [
-  'Customer database and Excel import',
+const FEATURES = [
+  'Customer database (Excel import on every plan)',
   'RO purifier and installation records',
   'Service Due list, with a service interval of 4, 6, 8 or 12 months, or Custom',
   'Customer service requests',
@@ -42,17 +38,35 @@ const CITY_FEATURES = [
   'LeadBuddie Engineer app: assigned jobs, digital job cards and job completion on the engineer’s phone',
   'Job completion, service history and payment tracking',
   'AMC Renewals list with Cover from and Cover to',
-  'Works manually without WhatsApp',
+  'Works manually without WhatsApp: customers, the Service Due list, booking, engineer assignment, job cards, payments and the AMC Renewals list',
   'WhatsApp reminders open pre-filled and the owner taps send',
 ]
 
+/**
+ * SoftwareApplication for LeadBuddie RO only.
+ * No AggregateRating, Review, or usage counts — none are approved.
+ * Prices are the RO offer, not the shared pricing page.
+ */
 export function leadbuddieRoSoftwareSchema(opts: {
   path: string
   name: string
   description: string
   inLanguage: 'en-IN' | 'hi-IN' | 'ta-IN'
+  /** Set on a city page. The national product pages stay country-level. */
   city?: string
+  /** Tamil Nadu city pages pass Tamil Nadu. Other city pages stay in India. */
+  region?: string
 }) {
+  const place = opts.city
+    ? {
+        '@type': 'City',
+        name: opts.city,
+        containedInPlace:
+          opts.region === 'Tamil Nadu'
+            ? { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }
+            : { '@type': 'Country', name: 'India' },
+      }
+    : null
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -66,24 +80,14 @@ export function leadbuddieRoSoftwareSchema(opts: {
     description: opts.description,
     image: `${SITE_URL}/images/og/home.jpg`,
     featureList: opts.city ? CITY_FEATURES : FEATURES,
-    ...(opts.city
-      ? {
-          areaServed: {
-            '@type': 'City',
-            name: opts.city,
-            containedInPlace: { '@type': 'Country', name: 'India' },
-          },
-        }
-      : {}),
     audience: {
       '@type': 'BusinessAudience',
       audienceType: opts.city
         ? `RO dealers, installers, service centres and AMC businesses in ${opts.city}`
         : 'Indian residential RO dealers, installers, service centres and AMC businesses',
-      geographicArea: opts.city
-        ? { '@type': 'City', name: opts.city, containedInPlace: { '@type': 'Country', name: 'India' } }
-        : { '@type': 'Country', name: 'India' },
+      geographicArea: place ?? { '@type': 'Country', name: 'India' },
     },
+    ...(place ? { areaServed: place } : {}),
     offers: roPriceOffers(`${SITE_URL}${RO_PRICING_PATH}`),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }

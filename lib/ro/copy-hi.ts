@@ -2,8 +2,13 @@ import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
+  RO_AMC_SOFTWARE_PATH,
   RO_DUE_PATH,
   RO_EXCEL_PATH,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_PATH,
   SUPPORT_EMAIL,
 } from '@/lib/ro/paths'
 
@@ -97,9 +102,9 @@ export const roCopyHi: RoCopy = {
     },
   ],
   whatsappEyebrow: 'WhatsApp ज़रूरी नहीं',
-  whatsappTitle: 'पूरा काम हाथ से चलता है। WhatsApp उसे अपने आप करता है।',
+  whatsappTitle: 'पूरा काम हाथ से चलता है। WhatsApp सिर्फ़ भरा हुआ मैसेज खोलता है।',
   whatsappLede:
-    'साइन अप करें और ग्राहक Excel अपलोड करें। सर्विस कारोबार हाथ से चला सकते हैं। रिमाइंडर और फॉलो-अप अपने आप भेजने हों, तभी WhatsApp जोड़ें।',
+    'साइन अप करें और ग्राहक Excel अपलोड करें। सर्विस कारोबार हाथ से चला सकते हैं। रिमाइंडर या फॉलो-अप चाहिए, तभी WhatsApp जोड़ें। LeadBuddie भरा हुआ मैसेज खोलता है। मालिक Send दबाने तक कुछ नहीं जाता।',
   withoutKicker: 'WhatsApp के बिना',
   withoutTitle: 'पूरा काम हाथ से चलता है',
   withoutPoints: [
@@ -114,7 +119,7 @@ export const roCopyHi: RoCopy = {
   withKicker: 'जब WhatsApp जोड़ते हैं',
   withTitle: 'रिमाइंडर, फॉलो-अप और आगे',
   withCopy:
-    'WhatsApp जोड़ने पर रिमाइंडर, फॉलो-अप और आगे का काम अपने आप होता है। WhatsApp बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है।',
+    'WhatsApp जोड़ने पर LeadBuddie रिमाइंडर और फॉलो-अप का मैसेज भरा हुआ खोलता है। मालिक Send दबाने तक कुछ नहीं जाता। WhatsApp बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है।',
   engineerEyebrow: 'Growth में शामिल',
   engineerTitle: 'LeadBuddie Engineer, इंजीनियर के फ़ोन पर।',
   engineerLede:
@@ -154,8 +159,8 @@ export const roCopyHi: RoCopy = {
   growthPrice,
   growthIncludes: 'Growth पर आप क्या चलाते हैं',
   growthPoints: [
-    `हर महीने सर्विस और AMC के कुल ${counts.growth} ऑटोमैटिक रिमाइंडर`,
-    'ग्राहक डेटाबेस और Excel इम्पोर्ट',
+    `हर महीने सर्विस और AMC के कुल ${counts.growth} रिमाइंडर। WhatsApp पर भरा हुआ मैसेज खुलता है, Send मालिक दबाता है`,
+    'ग्राहक डेटाबेस (Excel इम्पोर्ट हर प्लान पर)',
     'RO प्यूरीफायर और इंस्टॉलेशन रिकॉर्ड',
     'सर्विस शेड्यूल और आने वाली ड्यू',
     'ग्राहक की सर्विस रिक्वेस्ट',
@@ -171,17 +176,18 @@ export const roCopyHi: RoCopy = {
   scaleKicker: 'बढ़ती टीम के लिए',
   scaleCopy: 'Scale में Growth की सभी सुविधाएँ, ज़्यादा इंजीनियर लॉगिन और रिमाइंडर की ज़्यादा सीमा मिलती है।',
   scalePoints: [
-    `हर महीने सर्विस और AMC के कुल ${counts.scale} ऑटोमैटिक रिमाइंडर`,
-    'Buddie पेमेंट रिमाइंडर के ड्राफ़्ट बनाता है, जिन्हें आपकी टीम मंज़ूर कर सकती है',
+    `हर महीने सर्विस और AMC के कुल ${counts.scale} रिमाइंडर। WhatsApp पर भरा हुआ मैसेज खुलता है, Send मालिक दबाता है`,
+    'पेमेंट रिमाइंडर भी भरा हुआ खुलता है। Send मालिक दबाता है',
     'प्राथमिकता वाला सपोर्ट',
   ],
   scaleCta: 'Scale के लिए साइन अप करें',
-  starterNote: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह है। इसमें हर महीने सर्विस और AMC के कुल ${counts.starter} रिमाइंडर ड्राफ़्ट मिलते हैं।`,
+  starterNote: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह है। इसमें हर महीने सर्विस और AMC के कुल ${counts.starter} रिमाइंडर मिलते हैं। भरा हुआ मैसेज खुलता है, Send मालिक दबाता है।`,
   pricingNote:
     'WhatsApp बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है। WhatsApp जोड़े बिना भी LeadBuddie RO पूरा चलता है।',
   guidesEyebrow: 'गाइड',
   guidesTitle: 'जहाँ अटकते हैं, वही पढ़ें।',
-  guidesLede: 'RO ऑफिस पहले तीन कामों के बारे में पूछते हैं। गाइड अंग्रेज़ी में हैं। न केस स्टडी, न बनाई हुई संख्या।',
+  guidesLede:
+    'AMC, सर्विस ड्यू और Excel की गाइड अंग्रेज़ी में हैं। RO AMC सॉफ़्टवेयर, वॉटर प्यूरीफ़ायर सर्विस सॉफ़्टवेयर और तुलना वाले पेज भी अंग्रेज़ी में हैं। न केस स्टडी, न बनाई हुई संख्या।',
   guidesCta: 'गाइड पढ़ें',
   guides: [
     {
@@ -202,6 +208,36 @@ export const roCopyHi: RoCopy = {
       title: 'Excel से RO ग्राहक',
       copy: 'नमूना ग्राहक शीट डाउनलोड करें और जो फ़ाइल आप रखते हैं, वही अपलोड करें।',
     },
+    {
+      href: RO_AMC_SOFTWARE_PATH,
+      label: 'AMC सॉफ़्टवेयर',
+      title: 'RO AMC software',
+      copy: 'किसका कॉन्ट्रैक्ट खत्म हो रहा है, किस प्यूरीफ़ायर पर, कितनी रकम। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_WATER_SOFTWARE_PATH,
+      label: 'सर्विस सॉफ़्टवेयर',
+      title: 'Water purifier service software',
+      copy: 'कॉल आने पर यूनिट, ड्यू, इंजीनियर और AMC एक रिकॉर्ड पर। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_VS_SERVEWELL_PATH,
+      label: 'तुलना',
+      title: 'LeadBuddie vs ServeWell',
+      copy: 'सार्वजनिक फ़ीचर और कीमत। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_VS_AMCFLOW_PATH,
+      label: 'तुलना',
+      title: 'LeadBuddie vs AMCFlow',
+      copy: 'AMCFlow के सार्वजनिक प्लान और LeadBuddie RO। पेज अंग्रेज़ी में है।',
+    },
+    {
+      href: RO_VS_VYAPAR_PATH,
+      label: 'तुलना',
+      title: 'LeadBuddie vs Vyapar',
+      copy: 'GST बिल एक तरफ़, सर्विस लिस्ट दूसरी तरफ़। पेज अंग्रेज़ी में है।',
+    },
   ],
   faqTitle: 'RO डीलर पहले ये पूछते हैं',
   faqLede: `सपोर्ट एक असली व्यक्ति है। ${SUPPORT_EMAIL}.`,
@@ -209,7 +245,7 @@ export const roCopyHi: RoCopy = {
     {
       question: 'क्या WhatsApp ज़रूरी है?',
       answer:
-        'नहीं। WhatsApp के बिना पूरा काम हाथ से चलता है: ग्राहक, सर्विस ड्यू, बुकिंग, इंजीनियर असाइनमेंट, जॉब कार्ड, पेमेंट और AMC रिन्यूअल। WhatsApp जोड़ने पर रिमाइंडर, फॉलो-अप और आगे का काम अपने आप होता है। बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है।',
+        'नहीं। WhatsApp के बिना पूरा काम हाथ से चलता है: ग्राहक, सर्विस ड्यू, बुकिंग, इंजीनियर असाइनमेंट, जॉब कार्ड, पेमेंट और AMC रिन्यूअल। WhatsApp जोड़ने पर LeadBuddie रिमाइंडर और फॉलो-अप का मैसेज भरा हुआ खोलता है। मालिक Send दबाने तक कुछ नहीं जाता। बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है।',
     },
     {
       question: 'क्या मैं अपनी Excel इम्पोर्ट कर सकता हूँ?',
@@ -232,12 +268,12 @@ export const roCopyHi: RoCopy = {
     {
       question: 'Scale क्या जोड़ता है?',
       answer:
-        `Scale में ज़्यादा इंजीनियर लॉगिन और हर महीने सर्विस और AMC के कुल ${counts.scale} ऑटोमैटिक रिमाइंडर मिलते हैं। Buddie आपकी टीम की मंज़ूरी के लिए पेमेंट रिमाइंडर के ड्राफ़्ट भी बनाता है।`,
+        `Scale में ज़्यादा इंजीनियर लॉगिन और हर महीने सर्विस और AMC के कुल ${counts.scale} रिमाइंडर मिलते हैं। भरा हुआ WhatsApp मैसेज खुलता है। मालिक Send दबाने तक कुछ नहीं जाता। पेमेंट रिमाइंडर भी इसी तरह खुलता है।`,
     },
   ],
   supportLabel: 'सपोर्ट ईमेल',
   finalEyebrow: 'जो फ़ाइल आपके पास है, उसी से शुरू करें',
   finalTitle: 'ग्राहक Excel अपलोड करें और सर्विस लिस्ट खोलें।',
-  finalLede: 'हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है। रिमाइंडर भेजने के लिए तैयार होने पर WhatsApp जोड़ें।',
+  finalLede: 'हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है। WhatsApp जोड़ें तो LeadBuddie भरा हुआ मैसेज खोलता है। Send दबाने तक कुछ नहीं जाता।',
   finalCta: 'साइन अप करें और Excel अपलोड करें',
 }

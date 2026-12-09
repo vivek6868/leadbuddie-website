@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 
 interface MobileMenuProps {
   darkTrigger?: boolean
@@ -72,7 +73,7 @@ export function MobileMenu({ darkTrigger = false, onRequestDemo }: MobileMenuPro
             role="dialog"
             aria-modal="true"
             aria-label="Main navigation"
-            className="absolute right-0 top-0 flex h-full w-[82%] max-w-xs flex-col border-l border-border bg-bg-card shadow-[0_0_60px_rgba(15,23,42,0.25)]"
+            className="absolute right-0 top-0 flex h-full w-[82%] max-w-xs flex-col overflow-hidden border-l border-border bg-bg-card shadow-[0_0_60px_rgba(15,23,42,0.25)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-border p-4">
@@ -99,6 +100,25 @@ export function MobileMenu({ darkTrigger = false, onRequestDemo }: MobileMenuPro
               </button>
             </div>
 
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            <div className="space-y-3 border-b border-border p-4">
+              {onRequestDemo && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onRequestDemo()
+                    setIsOpen(false)
+                  }}
+                  className="w-full rounded-xl border border-border-light bg-bg-card px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-brand hover:bg-brand-subtle"
+                >
+                  Book Demo
+                </button>
+              )}
+              <Button variant="primary" className="w-full" href="https://app.leadbuddie.com" onClick={() => setIsOpen(false)}>
+                Get Started
+              </Button>
+              <CustomerDataTrust layout="stack" />
+            </div>
             <nav className="flex flex-col p-3">
               <p className="px-3 pb-2 pt-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">Industries</p>
               {[
@@ -136,23 +156,6 @@ export function MobileMenu({ darkTrigger = false, onRequestDemo }: MobileMenuPro
                 </Link>
               ))}
             </nav>
-
-            <div className="mt-auto space-y-3 border-t border-border p-4">
-              {onRequestDemo && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onRequestDemo()
-                    setIsOpen(false)
-                  }}
-                  className="w-full rounded-xl border border-border-light bg-bg-card px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-brand hover:bg-brand-subtle"
-                >
-                  Book Demo
-                </button>
-              )}
-              <Button variant="primary" className="w-full" href="https://app.leadbuddie.com" onClick={() => setIsOpen(false)}>
-                Get Started
-              </Button>
             </div>
           </div>
         </div>,

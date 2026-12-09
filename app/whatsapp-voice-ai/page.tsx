@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import { BuddieVoice } from '@/components/home/BuddieVoice'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { VOICE_FAQ } from '@/lib/faq'
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema, softwareApplicationSchema, SITE_URL } from '@/lib/seo'
@@ -122,6 +123,7 @@ export default function WhatsAppVoiceAiPage() {
               Compare plans
             </Link>
           </div>
+          <CustomerDataTrust className="mt-6" />
           <p className="mt-6 text-center text-sm text-slate-500">
             Related: <Link href="/ai-employee" className="font-semibold text-[#168a42] hover:underline">AI employee for WhatsApp</Link> ·{' '}
             <Link href="/features" className="font-semibold text-[#168a42] hover:underline">All features</Link>

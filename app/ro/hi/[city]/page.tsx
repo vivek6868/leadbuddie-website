@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { RoIndiaLanding } from '@/components/ro/RoIndiaLanding'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { indiaCopyHi } from '@/lib/ro/india-copy-hi'
-import { cityHreflang, cityPath, getIndiaCity, indiaCitiesWithHindi } from '@/lib/ro/india-cities'
+import { hindiCityParams } from '@/lib/ro/city-routes'
+import { cityHreflang, cityPath, getIndiaCity } from '@/lib/ro/india-cities'
 import { RO_ENGINEER_IMAGE, roMetadata } from '@/lib/ro/metadata'
 import { RO_HI_PATH, RO_PATH } from '@/lib/ro/paths'
 import { visualsHi } from '@/lib/ro/visuals'
@@ -12,7 +13,7 @@ import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/l
 type Props = { params: Promise<{ city: string }> }
 
 export function generateStaticParams() {
-  return indiaCitiesWithHindi().map((city) => ({ city: city.slug }))
+  return hindiCityParams()
 }
 
 export const dynamicParams = false

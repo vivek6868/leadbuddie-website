@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import { CheckCircle2, PlayCircle, Quote } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { TESTIMONIALS } from '@/lib/constants'
 
 export const metadata: Metadata = pageMetadata({
@@ -38,7 +39,7 @@ export default function DemoPage() {
 
       {testimonial && <section className="px-4 py-20 sm:px-6 lg:px-8"><figure className="mx-auto max-w-3xl rounded-[30px] border border-[#ccebd5] bg-white p-7 shadow-sm sm:p-10"><Quote className="h-9 w-9 text-[#168a42]" /><blockquote className="mt-6 font-heading text-2xl font-bold leading-snug tracking-[-0.035em] text-slate-950">“{testimonial.quote}”</blockquote><figcaption className="mt-6 text-sm font-semibold text-slate-600">{testimonial.author}</figcaption></figure></section>}
 
-      <section className="px-4 pb-20 sm:px-6 lg:px-8"><div className="mx-auto max-w-6xl rounded-[34px] bg-[#07111f] px-6 py-14 text-center text-white sm:py-18"><h2 className="font-heading text-4xl font-extrabold tracking-[-0.05em]">Try the journey with your own business.</h2><p className="mx-auto mt-4 max-w-xl text-slate-300">Every new signup gets 1 month of Growth free. No card required.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Button href="https://app.leadbuddie.com" size="lg">Start free</Button><Button href="/contact" variant="outline" size="lg" className="border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.12] hover:text-white">Talk to the team</Button></div></div></section>
+      <section className="px-4 pb-20 sm:px-6 lg:px-8"><div className="mx-auto max-w-6xl rounded-[34px] bg-[#07111f] px-6 py-14 text-center text-white sm:py-18"><h2 className="font-heading text-4xl font-extrabold tracking-[-0.05em]">Try the journey with your own business.</h2><p className="mx-auto mt-4 max-w-xl text-slate-300">Every new signup gets 1 month of Growth free. No card required.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Button href="https://app.leadbuddie.com" size="lg">Start free</Button><Button href="/contact" variant="outline" size="lg" className="border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.12] hover:text-white">Talk to the team</Button></div><CustomerDataTrust tone="dark" className="mx-auto mt-8 max-w-5xl" /></div></section>
     </>
   )
 }

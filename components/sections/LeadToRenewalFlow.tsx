@@ -68,7 +68,7 @@ const STEPS: Step[] = [
     iconTone: 'text-emerald-300',
     iconBg: 'bg-emerald-400/15 border-emerald-400/30',
     title: 'You call back. AMC renewed.',
-    caption: 'Renewal closed for ₹2,800. Activity logged on the customer record. Next renewal reminder set automatically a year out.',
+    caption: 'Renewal closed for ₹2,800. Activity logged on the customer record. The next reminder date is saved for you to send.',
     annotation: 'AMC renewed',
     annotationDot: 'bg-emerald-400',
   },

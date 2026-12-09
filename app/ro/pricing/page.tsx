@@ -4,11 +4,12 @@ import { ArrowRight, Check } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
+import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { roMetadata } from '@/lib/ro/metadata'
 import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
 import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
-import { formatRoPrice, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
+import { formatRoPrice, RO_EXCEL_IMPORT_FEATURE, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
 import { SITE_URL } from '@/lib/seo'
 
 const TITLE = `LeadBuddie RO pricing | ${PUBLIC_PRICE_LINE}`
@@ -26,7 +27,7 @@ const FAQ = [
   {
     question: 'What do the reminder limits cover?',
     answer:
-      'Service-due and AMC reminders share one allowance each calendar month. Connect WhatsApp to send reminders from LeadBuddie RO. Starter drafts are ready for you to review and send.',
+      'Service Due and AMC Renewals reminders share one allowance each calendar month. A WhatsApp reminder opens pre-filled, and the owner taps send.',
   },
   {
     question: 'Does Growth include the Engineer app?',
@@ -36,7 +37,7 @@ const FAQ = [
   {
     question: 'Do I need WhatsApp?',
     answer:
-      'You can manage customers, book visits, assign engineers, record payments and track AMC renewals without WhatsApp. Connect WhatsApp to send reminders and follow-ups. WhatsApp charges may apply separately through your Meta account.',
+      'You can manage customers, book visits, assign engineers, record payments and track the AMC Renewals list without WhatsApp. Connect WhatsApp when you want a reminder to open pre-filled so you can tap send. WhatsApp charges may apply separately through your Meta account.',
   },
 ]
 
@@ -92,6 +93,7 @@ export default function LeadbuddieRoPricingPage() {
             Sign up and upload your Excel
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
+          <CustomerDataTrust tone="dark" className="mt-6" />
         </div>
       </section>
 
@@ -107,6 +109,9 @@ export default function LeadbuddieRoPricingPage() {
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-700">
             {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
+          </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
+            Included on every plan, including Free: {RO_EXCEL_IMPORT_FEATURE}
           </p>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -152,8 +157,10 @@ export default function LeadbuddieRoPricingPage() {
             })}
           </div>
 
+          <CustomerDataTrust className="mt-6" />
+
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">
-            Service and AMC reminders share a monthly allowance. WhatsApp message charges may apply separately through your Meta account.
+            Service Due and AMC Renewals reminders share a monthly allowance. Each WhatsApp reminder opens pre-filled, and the owner taps send. WhatsApp message charges may apply separately through your Meta account.
           </p>
           <p className="mt-6 text-sm text-slate-600">
             Support: <a className="font-bold text-[#087c5a]" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>

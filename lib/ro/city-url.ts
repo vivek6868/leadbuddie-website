@@ -1,6 +1,9 @@
 const APP_ORIGIN = 'https://app.leadbuddie.com'
 
-/** The app stores `src`. utm_* stays on the link for the website. */
+/**
+ * Signup link for a city page.
+ * The app stores `src` only. utm_* stays on the link for website analytics.
+ */
 export function citySignupUrl(slug: string) {
   const params = new URLSearchParams({
     src: `city_${slug}`,

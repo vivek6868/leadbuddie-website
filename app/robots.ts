@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { INDIA_CITIES, cityPath, indiaCitiesWithHindi } from '@/lib/ro/india-cities'
+import { publishedCityPaths } from '@/lib/ro/city-routes'
 import { SITE_URL } from '@/lib/seo'
 
 export default function robots(): MetadataRoute.Robots {
@@ -15,8 +15,14 @@ export default function robots(): MetadataRoute.Robots {
         '/ro/amc-renewal-tracking',
         '/ro/service-due-reminders',
         '/ro/excel-customers',
-        ...INDIA_CITIES.map((city) => cityPath(city.slug, 'en')),
-        ...indiaCitiesWithHindi().map((city) => cityPath(city.slug, 'hi')),
+        ...publishedCityPaths(),
+        '/ro/amc-software',
+        '/ro/ta/amc-software',
+        '/ro/water-purifier-service-software',
+        '/ro/ta/water-purifier-service-software',
+        '/ro/leadbuddie-vs-servewell',
+        '/ro/leadbuddie-vs-amcflow',
+        '/ro/leadbuddie-vs-vyapar',
         '/downloads/leadbuddie-ro-customer-template.csv',
         '/downloads/leadbuddie-ro-customer-template.xlsx',
       ],

@@ -46,7 +46,7 @@ Before you fix the leak you need to know exactly where it is happening. Across t
 | :-: | --- | --- | --- |
 | 1 | The "I'll call later" customer | "Send me the plan details, I will let you know." You send. They go quiet. Two months later their AMC has expired and they are on a cheaper local technician. | Every "let me know" needs a hard scheduled callback with the customer's note attached — *"wife to approve"*, *"call after salary on 20th"*. |
 | 2 | The expiring AMC nobody noticed | AMC quietly expired three weeks ago. Customer calls in with a filter complaint and now you are negotiating from weakness. | Every AMC surfaces on someone's screen **30 days before expiry** — not after. |
-| 3 | The 11 PM WhatsApp | Customer messages at 10:47 PM. You see it next morning. By then they have two competing quotes. | After-hours messages get an automatic, on-brand reply — acknowledge, attach the right plan PDF, book a callback. |
+| 3 | The 11 PM WhatsApp | Customer messages at 10:47 PM. You see it next morning. By then they have two competing quotes. | When you're free, reply from the same WhatsApp chat. |
 | 4 | The service-complaint renewal | Customer messages about strange-tasting water. Technician fixes it. Nobody marks the customer for a renewal touchpoint. | Add a renewal touchpoint after every service visit. |
 | 5 | The lost callback | You called last Tuesday. They asked for a Monday callback. Monday came. You forgot. Three weeks later, they have moved on. | Every promised callback lands on a real list on the real day — not a notebook, not a phone reminder. |
 
@@ -94,7 +94,7 @@ After every renewal call, log the outcome. Four options:
 
 | Outcome | What gets recorded | What happens next |
 | --- | --- | --- |
-| **Renewed** | Payment captured, plan + amount logged | Next year's reminder set automatically |
+| **Renewed** | Payment captured, plan + amount logged | Next year's reminder date is saved on the customer |
 | **Call back** | Date + customer's note | Surfaces on that date's callback list |
 | **No answer** | Attempt counted | Next touch scheduled (12–24 hrs) |
 | **Not interested** | Reason recorded | Stays in win-back queue for next quarter |
@@ -131,7 +131,7 @@ If you run a water purifier dealership and you want to fix your AMC renewal leak
 
 | Days | Focus | The single concrete action |
 | :-: | --- | --- |
-| 1–3 | **Centralise** | Export customers from wherever they live — Excel, WhatsApp Business, brand portal, technician's notebook — and import into one system with products + AMCs attached. |
+| 1–3 | **See one renewal** | Add one customer's AMC end date and see them on the AMC Renewals list. Call that home before you move the rest of the book. |
 | 4–7 | **Measure the leak** | Pull every AMC that expired in the last 12 months. How many renewed? That is your baseline renewal rate. |
 | 8–14 | **Build the morning ritual** | One 10-minute slot every morning. Open the renewals page. Call in order of urgency. Log every outcome — no skipping. |
 | 15–21 | **Turn on after-hours** | Configure your AI sales agent to handle after-hours renewal queries. Approve templates and assets. Watch overnight conversations move themselves forward. |

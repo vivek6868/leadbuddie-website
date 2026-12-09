@@ -27,7 +27,7 @@ Before looking at the workflow, calculate your own baseline: active AMCs × aver
 
 ---
 
-## The Automated WhatsApp Reminder Sequence
+## A WhatsApp reminder sequence you send yourself
 
 Do not rely on a single message sent on the expiry date. A multi-step sequence gives customers time to ask questions, compare options and book service.
 
@@ -35,7 +35,7 @@ Here is an example four-part reminder sequence. Adapt its timing, wording and of
 
 ```mermaid
 sequenceDiagram
-    participant D as Dealer (LeadBuddie)
+    participant D as Dealer
     participant C as Customer
     D->>C: T-60 Days: Early Bird Inspection Offer
     Note over C: Customer reviews the reminder
@@ -62,7 +62,7 @@ sequenceDiagram
     > *"Hi [Customer Name], just a quick reminder that your RO AMC expires in 15 days. Renew today to avoid losing your free emergency breakdown visits and spare parts warranty. Tap here to renew: [Payment Link]"*
 
 ### 4. The T-7 Day Alert: Final Expiry Warning
-*   **Goal**: The final automated nudge before expiry.
+*   **Goal**: The final nudge before expiry.
 *   **Message**: 
     > *"Hi [Customer Name], your AMC expires in 7 days. After this date, standard service charges of ₹499 per visit will apply. Keep your family safe and save on maintenance by renewing now: [Link]"*
 
@@ -75,16 +75,16 @@ Meta has strict rules regarding outbound messages. If you send unsolicited bulk 
 1.  **Use Official Cloud API Templates**: Never send templates that have not been pre-approved by Meta.
 2.  **Keep Content Utility-Focused**: Frame reminders as utility messages ("your contract is expiring") rather than spammy sales pitches ("BUY NOW 50% OFF!").
 3.  **Include an Easy Opt-Out**: Always give them an option to stop receiving alerts (e.g., *"Reply STOP to unsubscribe"*).
-4.  **Enforce Watch & Approval Modes**: Before moving to full automation, use an **Approval Desk** where you can review drafted reminders before they go out. This ensures that you never send a reminder to a customer who has already paid cash or called to cancel.
+4.  **Tap Send yourself**: LeadBuddie opens a pre-filled WhatsApp message. Nothing goes out until you tap Send. Read the name, the date and the words first, so a customer who already paid or called to cancel does not get the reminder.
 
 ---
 
 ## How to Get Started with Zero Effort
 
-If you keep customer records in physical paper notebooks, importing them is the biggest barrier to starting. 
+If the dates still live in a notebook, you do not have to copy the whole book before you can see one renewal. 
 
-With [LeadBuddie](/ro), you can import customer records and AMC dates from a prepared spreadsheet, then organise renewal follow-ups in one workflow.
+With [LeadBuddie](/ro), try one thing in the app: add one customer's AMC end date and see them on the AMC Renewals list.
 
-Once your list is in, LeadBuddie watches the expiry dates for you and gets the WhatsApp reminders ready on your own number — for you to approve, or to send on their own once you are comfortable.
+From that list, LeadBuddie opens a pre-filled WhatsApp message on your number. Nothing goes out until you tap Send.
 
-[Start your free 1-month trial of the Growth Plan](https://app.leadbuddie.com) today and see how many lapsed AMCs you can win back this week.
+[Sign up at app.leadbuddie.com](https://app.leadbuddie.com). Every new signup gets 1 month of Growth free.

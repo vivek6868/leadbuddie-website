@@ -23,6 +23,7 @@ export function roMetadata(opts: {
   locale?: 'en_IN' | 'hi_IN' | 'ta_IN'
   languages?: Record<string, string>
   image?: { url: string; width: number; height: number; alt: string }
+  /** Guides stay articles. City and product pages are websites. */
   pageType?: 'website' | 'article'
 }): Metadata {
   const image = opts.image ?? RO_OG_IMAGE

@@ -1,18 +1,50 @@
 import { MetadataRoute } from 'next'
 import { blogLanguageAlternates, getAllPosts, getCategories, categoryPath } from '@/lib/blog'
-import { INDIA_CITIES, cityHreflang, cityPath } from '@/lib/ro/india-cities'
-import { RO_HI_PATH, RO_PATH, RO_TA_PATH } from '@/lib/ro/paths'
+import { RO_CITIES, cityPath as tnCityPath } from '@/lib/ro/cities'
+import { INDIA_CITIES, cityHreflang, cityPath as indiaCityPath } from '@/lib/ro/india-cities'
+import {
+  AMC_SOFTWARE_HREFLANG,
+  RO_AMC_SOFTWARE_PATH,
+  RO_AMC_SOFTWARE_TA_PATH,
+  RO_HI_PATH,
+  RO_PATH,
+  RO_TA_PATH,
+  RO_VS_AMCFLOW_PATH,
+  RO_VS_SERVEWELL_PATH,
+  RO_VS_VYAPAR_PATH,
+  RO_WATER_SOFTWARE_PATH,
+  RO_WATER_SOFTWARE_TA_PATH,
+  WATER_SOFTWARE_HREFLANG,
+} from '@/lib/ro/paths'
 import { SITE_URL } from '@/lib/seo'
 
 const CONTENT_UPDATED = new Date('2026-12-03T00:00:00.000Z')
 const CITY_UPDATED = new Date('2026-12-08T00:00:00.000Z')
 const PRIOR_CONTENT = new Date('2026-11-29T00:00:00.000Z')
+const CALCULATOR_UPDATED = new Date('2026-12-07T00:00:00.000Z')
 
 const RO_LANGUAGES = {
   'en-IN': `${SITE_URL}${RO_PATH}`,
   'ta-IN': `${SITE_URL}${RO_TA_PATH}`,
   'hi-IN': `${SITE_URL}${RO_HI_PATH}`,
   'x-default': `${SITE_URL}${RO_PATH}`,
+}
+
+const SEO_UPDATED = new Date('2026-12-07T00:00:00.000Z')
+
+function withLanguages(
+  path: string,
+  priority: number,
+  languages: Record<string, string>,
+): MetadataRoute.Sitemap[number] {
+  return {
+    ...entry(path, priority, 'monthly', SEO_UPDATED),
+    alternates: {
+      languages: Object.fromEntries(
+        Object.entries(languages).map(([code, href]) => [code, href.startsWith('http') ? href : `${SITE_URL}${href}`]),
+      ),
+    },
+  }
 }
 
 function entry(
@@ -68,18 +100,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/ro/amc-renewal-tracking', 0.85, 'monthly'),
     entry('/ro/service-due-reminders', 0.85, 'monthly'),
     entry('/ro/excel-customers', 0.85, 'monthly'),
+    ...RO_CITIES.flatMap((city) => {
+      const languages = {
+        'en-IN': `${SITE_URL}${tnCityPath(city.slug, 'en')}`,
+        'ta-IN': `${SITE_URL}${tnCityPath(city.slug, 'ta')}`,
+        'x-default': `${SITE_URL}${tnCityPath(city.slug, 'en')}`,
+      }
+      const alternates = { alternates: { languages } }
+      return [
+        { ...entry(tnCityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
+        { ...entry(tnCityPath(city.slug, 'ta'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates },
+      ]
+    }),
     ...INDIA_CITIES.flatMap((city) => {
       const languages = Object.fromEntries(
         Object.entries(cityHreflang(city)).map(([code, href]) => [code, `${SITE_URL}${href}`]),
       )
       const alternates = { alternates: { languages } }
-      const pages = [{ ...entry(cityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates }]
-      if (city.nameHi) pages.push({ ...entry(cityPath(city.slug, 'hi'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates })
+      const pages = [{ ...entry(indiaCityPath(city.slug, 'en'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates }]
+      if (city.nameHi) pages.push({ ...entry(indiaCityPath(city.slug, 'hi'), 0.8, 'monthly' as const, CITY_UPDATED), ...alternates })
       return pages
     }),
+    withLanguages(RO_AMC_SOFTWARE_PATH, 0.9, AMC_SOFTWARE_HREFLANG),
+    withLanguages(RO_AMC_SOFTWARE_TA_PATH, 0.85, AMC_SOFTWARE_HREFLANG),
+    withLanguages(RO_WATER_SOFTWARE_PATH, 0.9, WATER_SOFTWARE_HREFLANG),
+    withLanguages(RO_WATER_SOFTWARE_TA_PATH, 0.85, WATER_SOFTWARE_HREFLANG),
+    entry(RO_VS_SERVEWELL_PATH, 0.8, 'monthly', SEO_UPDATED),
+    entry(RO_VS_AMCFLOW_PATH, 0.8, 'monthly', SEO_UPDATED),
+    entry(RO_VS_VYAPAR_PATH, 0.8, 'monthly', SEO_UPDATED),
     entry('/travel-agencies', 0.9, 'monthly', PRIOR_CONTENT),
     entry('/retail-businesses', 0.9, 'monthly', PRIOR_CONTENT),
-    entry('/amc-revenue-calculator', 0.85, 'monthly', PRIOR_CONTENT),
+    entry('/amc-revenue-calculator', 0.85, 'monthly', CALCULATOR_UPDATED),
     entry('/case-study', 0.8, 'monthly', PRIOR_CONTENT),
     entry('/product', 0.8, 'monthly', PRIOR_CONTENT),
     entry('/pricing', 0.9, 'monthly'),
