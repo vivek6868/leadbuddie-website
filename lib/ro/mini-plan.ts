@@ -39,7 +39,7 @@ export const MINI_PLAN_COPY = {
   },
   ta: {
     name: 'Mini',
-    tagline: 'சின்ன RO ஬ிஸினஸுக்கு',
+    tagline: 'சின்ன RO பிஸினஸுக்கு',
     priceLabel: '₹499/மாசம்',
     line: 'சர்வீஸ் ட்யூ மிஸ் ஆகாம, உங்க RO கஸ்டமர்களை மேனேஜ் பண்ணுங்க.',
     features: [
