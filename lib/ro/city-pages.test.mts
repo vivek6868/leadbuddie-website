@@ -94,7 +94,7 @@ test('city pages use the public prices and the required calls to action', () => 
   assert.match(CITY_CHROME.ta.priceLine, /₹1,999/)
   assert.match(CITY_CHROME.ta.priceLine, /₹3,999\/month/)
   assert.match(CITY_CHROME.ta.priceLine, /Growth திட்டம் 1 மாதம் இலவசம்/)
-  assert.match(CITY_CHROME.en.excelNote, /every plan/i)
+  assert.match(CITY_CHROME.en.excelNote, /every paid plan/i)
   assert.match(CITY_CHROME.en.productNote, /Service Due/)
   assert.match(CITY_CHROME.en.productNote, /AMC Renewals/)
   assert.match(CITY_CHROME.en.productNote, /Cover from/)
@@ -103,7 +103,7 @@ test('city pages use the public prices and the required calls to action', () => 
   assert.match(CITY_CHROME.en.whatsappBody, /opens pre-filled/)
   assert.match(CITY_CHROME.en.whatsappBody, /owner taps send/)
   assert.match(CITY_CHROME.ta.whatsappBody, /தட்டுவார்/)
-  assert.match(CITY_CHROME.ta.excelNote, /ஒவ்வொரு திட்டத்திலும்/)
+  assert.match(CITY_CHROME.ta.excelNote, /பணம் கட்டுற எல்லா பிளான்லயும்/)
   assert.doesNotMatch(CITY_CHROME.en.excelNote, /upload your/i)
 })
 

@@ -167,7 +167,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         question: 'Do I have to bring my whole customer list before the first job?',
         answer:
-          'No. Add the first job — the customer, the area and the visit — when you sign up. Excel import is included on every plan if you already keep a sheet. You are not asked to load the whole list before you can work.',
+          'No. Add the first job — the customer, the area and the visit — when you sign up. Excel import is included on every paid plan if you already keep a sheet. You are not asked to load the whole list before you can work.',
       },
     ],
     nearbyTitle: 'RO service software in nearby cities',
@@ -334,7 +334,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         question: 'Must we load every Chennai customer before the first job?',
         answer:
-          'No. Sign up and add the first job. Excel import is included on every plan if a sheet is already in the office. The product does not ask you to load the full list first.',
+          'No. Sign up and add the first job. Excel import is included on every paid plan if a sheet is already in the office. The product does not ask you to load the full list first.',
       },
     ],
     nearbyTitle: 'RO service software in other Tamil Nadu cities',
