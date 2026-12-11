@@ -43,7 +43,10 @@ export default function RefundPolicyPage() {
               <div>
                 <h2 className="text-xl font-bold text-text-primary mb-3">Refunds</h2>
                 <ul className="list-disc list-inside space-y-2.5 text-text-secondary mb-4 ml-4 leading-relaxed font-medium">
-                  <li>We do not offer refunds for subscription payments after successful activation.</li>
+                  <li>
+                    We do not offer refunds for subscription payments after successful activation, except as stated
+                    below for LeadBuddie Mini.
+                  </li>
                   <li>Refunds are only applicable in case of duplicate payments or billing errors.</li>
                   <li>All refund requests must be emailed to{' '}
                     <a href={`mailto:${CONTACT.support}`} className="text-brand-hover hover:text-brand font-semibold underline underline-offset-2">
@@ -53,6 +56,14 @@ export default function RefundPolicyPage() {
                   </li>
                   <li>Refunds will be processed back to the original payment method within 5–7 business days.</li>
                 </ul>
+                <h3 className="text-lg font-bold text-text-primary mb-2">
+                  LeadBuddie Mini 7-day setup-or-refund guarantee
+                </h3>
+                <p className="text-text-secondary leading-relaxed">
+                  If your LeadBuddie Mini (₹499/month) account is not set up and working within 7 days of your first
+                  payment, we refund that ₹499 payment in full. To claim it, contact us within those 7 days. This
+                  applies to the first Mini payment only.
+                </p>
               </div>
             </div>
           </div>

@@ -34,7 +34,7 @@ export const MINI_PLAN_COPY = {
     primaryCta: 'Get Started — ₹499/month',
     secondaryCta: 'Request a Free Demo',
     guarantee:
-      "7-day setup-or-refund guarantee: We'll set up your customer list and show your service dues within 7 days, or refund your payment.",
+      '7-day setup-or-refund guarantee: Not set up and working within 7 days of paying? We refund your ₹499.',
     whatsAppNote: 'WhatsApp messaging charges are separate.',
   },
   ta: {
@@ -54,7 +54,7 @@ export const MINI_PLAN_COPY = {
     primaryCta: 'ஆரம்பிக்கலாம் — ₹499/மாசம்',
     secondaryCta: 'இலவச டெமோ கேளுங்க',
     guarantee:
-      '7 நாள் செட்டப் இல்லனா ரீஃபண்ட்: 7 நாளுக்குள்ள உங்க கஸ்டமர் லிஸ்ட்டை செட் பண்ணி, சர்வீஸ் ட்யூவை காட்டலனா, உங்க பணத்தை திரும்ப தரோம்.',
+      '7 நாள் செட்டப் இல்லனா ரீஃபண்ட்: பணம் கட்டி 7 நாளுக்குள்ள செட் ஆகி வேலை செய்யலனா, உங்க ₹499-ஐ திரும்ப தரோம்.',
     whatsAppNote: 'WhatsApp மெஸேஜ் சார்ஜ் தனி.',
   },
 } as const
