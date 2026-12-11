@@ -13,7 +13,7 @@ import {
   RO_WATER_SOFTWARE_PATH,
   RO_WATER_SOFTWARE_TA_PATH,
 } from '@/lib/ro/paths'
-import { leadbuddiePriceTamil } from '@/lib/seo-pages/facts'
+import { gstInvoiceFaqTamil, leadbuddiePriceTamil } from '@/lib/seo-pages/facts'
 import type { SeoPageContent } from '@/lib/seo-pages/types'
 
 const priceFaq = {
@@ -295,5 +295,6 @@ export const waterSoftwareTa: SeoPageContent = {
         'வேண்டாம். கஸ்டமர், சர்வீஸ் due, புக்கிங், இன்ஜினியர் நியமனம், ஜாப் கார்டு, பணம், AMC renewal கையால நடக்கும். ரிமைண்டர் அனுப்பணும்னா WhatsApp இணைங்க. நிரப்பிய மெசேஜ் திறக்கும். Send-ஐ நீங்க தட்டணும். உரையாடல் கட்டணம் Meta கணக்குல தனியா வரலாம்.',
     },
     priceFaq,
+    gstInvoiceFaqTamil,
   ],
 }

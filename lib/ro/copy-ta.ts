@@ -1,4 +1,5 @@
 import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
+import { quotationsGstLineTamil } from '@/lib/seo-pages/facts'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -152,7 +153,7 @@ export const roCopyTa: RoCopy = {
   jobCardItems: ['வாடிக்கையாளரும் முகவரியும்', 'ஏரியாவும் போனும்', 'பியூரிஃபையர் மாடல்', 'வருகை எதற்கு'],
   pricingEyebrow: 'LeadBuddie RO விலை',
   pricingTitle: 'LeadBuddie RO திட்டங்களை ஒப்பிடுங்கள்',
-  pricingLede: `Starter (LeadBuddie Lite) மாதம் ${starterPrice}. Growth மாதம் ${growthPrice}. Scale மாதம் ${scalePrice}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம்.`,
+  pricingLede: `Starter (LeadBuddie Lite) மாதம் ${starterPrice}. Growth மாதம் ${growthPrice}. Scale மாதம் ${scalePrice}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம். ${quotationsGstLineTamil}`,
   priceListLabel: 'மாத விலைகளையும் நினைவூட்டல் வரம்புகளையும் பாருங்கள்',
   growthName: 'Growth',
   growthKicker: 'RO சேவை மையத்துக்கான திட்டம்',

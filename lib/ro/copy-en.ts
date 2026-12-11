@@ -1,5 +1,6 @@
 import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
 import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
+import { quotationsGstLine } from '@/lib/seo-pages/facts'
 import type { RoCopy } from '@/lib/ro/types'
 import {
   RO_AMC_PATH,
@@ -153,7 +154,7 @@ export const roCopyEn: RoCopy = {
   jobCardItems: ['Customer and address', 'Area and phone', 'Purifier model', 'What the visit is for'],
   pricingEyebrow: 'LeadBuddie RO pricing',
   pricingTitle: 'Compare LeadBuddie RO plans',
-  pricingLede: `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${starterPrice} a month, Growth is ${growthPrice} a month, and Scale is ${scalePrice} a month.`,
+  pricingLede: `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${starterPrice} a month, Growth is ${growthPrice} a month, and Scale is ${scalePrice} a month. ${quotationsGstLine}`,
   priceListLabel: 'See monthly prices and reminder limits',
   growthName: 'Growth',
   growthKicker: 'The plan for an RO service centre',
