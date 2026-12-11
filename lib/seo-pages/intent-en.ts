@@ -13,7 +13,7 @@ import {
   RO_WATER_SOFTWARE_PATH,
   RO_WATER_SOFTWARE_TA_PATH,
 } from '@/lib/ro/paths'
-import { leadbuddiePriceParagraph } from '@/lib/seo-pages/facts'
+import { gstInvoiceFaq, leadbuddiePriceParagraph } from '@/lib/seo-pages/facts'
 import type { SeoPageContent } from '@/lib/seo-pages/types'
 
 const priceFaq = {
@@ -293,5 +293,6 @@ export const waterSoftwareEn: SeoPageContent = {
         'No. Customers, service due, booking, engineer assignment, job cards, payments and AMC renewals work manually. Connect WhatsApp when you want a reminder or a follow-up to open as a pre-filled message. The owner taps Send. WhatsApp conversation charges may apply separately via your Meta account.',
     },
     priceFaq,
+    gstInvoiceFaq,
   ],
 }

@@ -10,6 +10,7 @@ import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
 import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
 import { formatRoPrice, RO_EXCEL_IMPORT_FEATURE, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
+import { quotationsGstLine } from '@/lib/seo-pages/facts'
 import { SITE_URL } from '@/lib/seo'
 
 const TITLE = `LeadBuddie RO pricing | ${PUBLIC_PRICE_LINE}`
@@ -113,6 +114,7 @@ export default function LeadbuddieRoPricingPage() {
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
             Included on every plan, including Free: {RO_EXCEL_IMPORT_FEATURE}
           </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">{quotationsGstLine}</p>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {RO_PLAN_LIST.map((plan) => {

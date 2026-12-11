@@ -25,6 +25,7 @@ import {
   leadbuddieJobCell,
   leadbuddiePriceParagraph,
   leadbuddiePurifierCell,
+  gstInvoiceFaq,
   leadbuddieWhatsappCell,
 } from '@/lib/seo-pages/facts'
 import type { SeoPageContent } from '@/lib/seo-pages/types'
@@ -175,6 +176,7 @@ export const servewellComparison: SeoPageContent = {
       answer:
         'On LeadBuddie, no. Customers, service due, booking, engineer assignment, job cards, payments and AMC renewals work without WhatsApp. Connecting it opens a pre-filled message for a reminder or a follow-up. The owner taps Send. WhatsApp conversation charges may apply separately via your Meta account. ServeWell lists SMS and email inside the service flow, and sells WhatsApp as message packs from the business’s own mobile number.',
     },
+    gstInvoiceFaq,
   ],
 }
 
@@ -344,6 +346,7 @@ export const amcflowComparison: SeoPageContent = {
       answer:
         'On LeadBuddie Growth, the LeadBuddie Engineer app shows assigned jobs and a digital job card, and the engineer marks the job complete on the phone. On AMCFlow Growth, the technician uses a browser login, with nothing to install, and receives the job on WhatsApp when it is assigned. A separate AMCFlow engineer app is not listed publicly.',
     },
+    gstInvoiceFaq,
   ],
 }
 
@@ -507,5 +510,6 @@ export const vyaparComparison: SeoPageContent = {
       answer:
         'The retail billing page lists desktop Silver at ₹3,799 a year, Gold at ₹4,099 a year and Retail Pro at ₹8,999 a year, and calls the free mobile plan limited access. The accounting-pricing page says the Android app’s functionalities are free with no limitations, and it does not print those rupee prices. This comparison uses the yearly labels from the retail billing page.',
     },
+    gstInvoiceFaq,
   ],
 }
