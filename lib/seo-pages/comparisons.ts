@@ -154,7 +154,7 @@ export const servewellComparison: SeoPageContent = {
     {
       question: 'Is LeadBuddie the same kind of product as ServeWell?',
       answer:
-        'They overlap on customers, AMC dates, service visits and technician work. ServeWell’s public pages also list GST invoices, SMS and a yearly licence. LeadBuddie’s public pages list an Excel upload, a manual service flow without WhatsApp, and optional WhatsApp reminders on your Meta account. GST invoices are not listed publicly for LeadBuddie.',
+        'They overlap on customers, AMC dates, service visits and technician work. ServeWell’s public pages also list GST invoices, SMS and a yearly licence. LeadBuddie’s public pages list an Excel upload, a manual service flow without WhatsApp, and optional WhatsApp reminders on your Meta account.',
     },
     {
       question: 'Does ServeWell include a technician app?',
@@ -491,7 +491,7 @@ export const vyaparComparison: SeoPageContent = {
     {
       question: 'Can Vyapar replace RO service software?',
       answer:
-        'Vyapar’s public pages describe GST billing, inventory, payment reminders and, in an AMC glossary, AMC invoices plus an alert for a service or a renewal. They do not describe an RO customer record with the purifier, the filter due date, the AMC amount and an engineer job card together. For that service list, Vyapar is not a like-for-like substitute on the pages checked. For the tax invoice, LeadBuddie does not list GST billing.',
+        'Vyapar’s public pages describe GST billing, inventory, payment reminders and, in an AMC glossary, AMC invoices plus an alert for a service or a renewal. They do not describe an RO customer record with the purifier, the filter due date, the AMC amount and an engineer job card together. For that service list, Vyapar is not a like-for-like substitute on the pages checked.',
     },
     {
       question: 'Can an RO dealer use both?',
@@ -506,11 +506,6 @@ export const vyaparComparison: SeoPageContent = {
       question: 'Why do Vyapar’s pages disagree on the free mobile plan?',
       answer:
         'The retail billing page lists desktop Silver at ₹3,799 a year, Gold at ₹4,099 a year and Retail Pro at ₹8,999 a year, and calls the free mobile plan limited access. The accounting-pricing page says the Android app’s functionalities are free with no limitations, and it does not print those rupee prices. This comparison uses the yearly labels from the retail billing page.',
-    },
-    {
-      question: 'Does LeadBuddie make GST invoices?',
-      answer:
-        'GST invoices, e-invoices and e-way bills are not listed publicly for LeadBuddie. LeadBuddie records the payment against the visit. If the office needs a GST invoice, that remains a billing tool’s job on the pages checked here.',
     },
   ],
 }
