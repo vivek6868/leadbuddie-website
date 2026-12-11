@@ -193,7 +193,7 @@ export const PLAN_VISIBLE_FEATURES: Record<string, string[]> = {
   ],
 } as const
 
-// Public monthly prices. Same ladder for every business: Starter (LeadBuddie Lite),
+// Public monthly prices. Same ladder for every business: Starter,
 // Growth and Scale. Growth is highlighted as recommended. No yearly total and no
 // later-year rate — those were not confirmed.
 export const PRICING_PLANS = [

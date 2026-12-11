@@ -96,7 +96,7 @@ When you want WhatsApp, open the customer on Service Due or on AMC Renewals. Lea
 
 Nothing goes to the customer until you tap send. LeadBuddie does not send that message for you. It is not sent on its own. The same is true on both lists. The list shows who is due, the filled-in message saves you retyping the name and the date, and your tap is what sends it. If you would rather call, call.
 
-Plans start from ₹999 a month. Starter (LeadBuddie Lite) is ₹999 a month, Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
+Plans start from ₹999 a month. Starter is ₹999 a month, Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
 ## Frequently asked questions
 

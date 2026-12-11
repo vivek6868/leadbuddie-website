@@ -80,7 +80,7 @@ export interface GateRow {
   values: string[]
 }
 
-export const WT_GATE_COLUMNS = ['Starter (Lite)', 'Growth', 'Scale']
+export const WT_GATE_COLUMNS = ['Starter', 'Growth', 'Scale']
 
 export const WT_GATE_ROWS: GateRow[] = [
   { label: 'Office logins', values: ['1', '5', '10'] },
@@ -98,7 +98,7 @@ export const WT_GATE_ROWS: GateRow[] = [
   { label: 'Priority support', values: ['—', '—', '✓'] },
 ]
 
-export const OTHER_GATE_COLUMNS = ['Free', 'Starter (Lite)', 'Growth', 'Scale']
+export const OTHER_GATE_COLUMNS = ['Free', 'Starter', 'Growth', 'Scale']
 
 export const OTHER_GATE_ROWS: GateRow[] = [
   { label: 'Leads', values: ['10', 'Unlimited', 'Unlimited', 'Unlimited'] },

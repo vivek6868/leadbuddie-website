@@ -73,7 +73,7 @@ export const restCityCopyEn = {
       {
         id: 'customers',
         title: 'Every ward on one customer record',
-        copy: 'A Sellur house and a Mattuthavani colony can share one database. Excel import is included on every plan. You can also type the first Madurai job without a full sheet.',
+        copy: 'A Sellur house and a Mattuthavani colony can share one database. Excel import is included on every paid plan. You can also type the first Madurai job without a full sheet.',
       },
       {
         id: 'installations',
@@ -162,7 +162,7 @@ export const restCityCopyEn = {
       {
         question: 'Must the whole Madurai list be loaded before one job?',
         answer:
-          'No. Add the first job when you sign up. Excel import is included on every plan if a sheet already exists. You are not asked to load everyone first.',
+          'No. Add the first job when you sign up. Excel import is included on every paid plan if a sheet already exists. You are not asked to load everyone first.',
       },
     ],
     nearbyTitle: 'RO service software in nearby cities',
@@ -240,7 +240,7 @@ export const restCityCopyEn = {
       {
         id: 'customers',
         title: 'City customers and town customers together',
-        copy: 'Hasthampatti and Attur can live in one database without looking like the same trip. Excel import is included on every plan. The first job can be typed in on its own.',
+        copy: 'Hasthampatti and Attur can live in one database without looking like the same trip. Excel import is included on every paid plan. The first job can be typed in on its own.',
       },
       {
         id: 'installations',
@@ -329,7 +329,7 @@ export const restCityCopyEn = {
       {
         question: 'Do we have to bring every Salem customer on day one?',
         answer:
-          'No. Add the first job. Excel import is included on every plan when you already have a sheet. The shop is not asked to load the full list before it can work.',
+          'No. Add the first job. Excel import is included on every paid plan when you already have a sheet. The shop is not asked to load the full list before it can work.',
       },
     ],
     nearbyTitle: 'RO service software in nearby cities',
@@ -407,7 +407,7 @@ export const restCityCopyEn = {
       {
         id: 'customers',
         title: 'City and town customers in one place',
-        copy: 'An Erode house and a Gobi house can share the database and still show different areas. Excel import is included on every plan. One job can be added without a full file.',
+        copy: 'An Erode house and a Gobi house can share the database and still show different areas. Excel import is included on every paid plan. One job can be added without a full file.',
       },
       {
         id: 'installations',
@@ -496,7 +496,7 @@ export const restCityCopyEn = {
       {
         question: 'Is a full customer file required before the first Erode job?',
         answer:
-          'No. Add the job. Excel import is included on every plan if you already keep a sheet. Loading everyone is not the starting step.',
+          'No. Add the job. Excel import is included on every paid plan if you already keep a sheet. Loading everyone is not the starting step.',
       },
     ],
     nearbyTitle: 'RO service software in nearby cities',
@@ -574,7 +574,7 @@ export const restCityCopyEn = {
       {
         id: 'customers',
         title: 'Every side of Trichy on one database',
-        copy: 'Srirangam and BHEL can be in the same list and still show as different places. Excel import is included on every plan. You may add a single job first.',
+        copy: 'Srirangam and BHEL can be in the same list and still show as different places. Excel import is included on every paid plan. You may add a single job first.',
       },
       {
         id: 'installations',
@@ -663,7 +663,7 @@ export const restCityCopyEn = {
       {
         question: 'Do we upload every Trichy customer before the first job?',
         answer:
-          'No. Add the first job after signup. Excel import is included on every plan if a sheet is already there. A full load is not required to begin.',
+          'No. Add the first job after signup. Excel import is included on every paid plan if a sheet is already there. A full load is not required to begin.',
       },
     ],
     nearbyTitle: 'RO service software in nearby cities',
@@ -741,7 +741,7 @@ export const restCityCopyEn = {
       {
         id: 'customers',
         title: 'Homes and units in one database',
-        copy: 'A colony house and a unit on Kangeyam Road can both be customers. Excel import is included on every plan. You can add the first Tiruppur job without a complete file.',
+        copy: 'A colony house and a unit on Kangeyam Road can both be customers. Excel import is included on every paid plan. You can add the first Tiruppur job without a complete file.',
       },
       {
         id: 'installations',
@@ -830,7 +830,7 @@ export const restCityCopyEn = {
       {
         question: 'Do we have to load every Tiruppur name before the first job?',
         answer:
-          'No. Sign up and add the first job. Excel import is included on every plan if you already have a sheet. You are not asked to load the full list in order to start.',
+          'No. Sign up and add the first job. Excel import is included on every paid plan if you already have a sheet. You are not asked to load the full list in order to start.',
       },
     ],
     nearbyTitle: 'RO service software in nearby cities',

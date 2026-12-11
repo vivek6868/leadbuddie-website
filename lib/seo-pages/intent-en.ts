@@ -146,7 +146,7 @@ export const amcSoftwareEn: SeoPageContent = {
     {
       question: 'Can I import the Excel I already have?',
       answer:
-        'Yes. Excel import is on every plan, including Free. Sign up at app.leadbuddie.com and upload the customer Excel you already use. A sample file, with the columns LeadBuddie expects, is on the Excel guide.',
+        'Yes. Excel import is included in Mini, Starter, Growth and Scale. If you do not upgrade after the trial, your data stays viewable and exportable. Sign up at app.leadbuddie.com and upload the customer Excel you already use. A sample file, with the columns LeadBuddie expects, is on the Excel guide.',
     },
     {
       question: 'Is this only for Tamil Nadu?',
@@ -214,7 +214,7 @@ export const waterSoftwareEn: SeoPageContent = {
     {
       type: 'ul',
       items: [
-        'A customer database, filled by uploading the Excel the office already uses. Excel import is on every plan, including Free. The [sample sheet](/ro/excel-customers) shows the columns.',
+        'A customer database, filled by uploading the Excel the office already uses. Excel import is included in Mini, Starter, Growth and Scale. If you do not upgrade after the trial, your data stays viewable and exportable. The [sample sheet](/ro/excel-customers) shows the columns.',
         'Purifier model, installation date and address on that customer.',
         'Service schedules and upcoming dues, including filter changes, so Monday is a list. See [service due reminders](/ro/service-due-reminders).',
         'A service request on the customer when they ask for a visit.',
@@ -280,7 +280,7 @@ export const waterSoftwareEn: SeoPageContent = {
     {
       question: 'Can I start from my existing customer Excel?',
       answer:
-        'Yes. Excel import is on every plan, including Free. Sign up at app.leadbuddie.com and upload the file your office already uses. A sample file, with the expected columns, is on the Excel guide.',
+        'Yes. Excel import is included in Mini, Starter, Growth and Scale. If you do not upgrade after the trial, your data stays viewable and exportable. Sign up at app.leadbuddie.com and upload the file your office already uses. A sample file, with the expected columns, is on the Excel guide.',
     },
     {
       question: 'Does the engineer need a separate login?',

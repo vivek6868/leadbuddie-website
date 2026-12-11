@@ -80,7 +80,7 @@ Unlike traditional CRMs that treat WhatsApp as an integration, LeadBuddie is bui
 ### LeadBuddie pricing
 
 - **Free:** ₹0/month to add and organise up to 10 leads manually; no connected WhatsApp number or Buddie AI
-- **Starter (LeadBuddie Lite):** ₹999/month for Buddie auto-replies, up to 100 AI replies a day
+- **Starter:** ₹999/month for Buddie auto-replies, up to 100 AI replies a day
 - **Growth:** ₹1,999/month for product awareness, booking requests, follow-up nudges and campaigns
 - **Scale:** ₹3,999/month for larger teams, more numbers and higher campaign limits
 

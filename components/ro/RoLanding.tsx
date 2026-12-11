@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
+import { RoPricingPlanGrid } from '@/components/ro/RoPricingPlanGrid'
 import {
   AmcListMock,
   CustomerListMock,
@@ -314,63 +315,17 @@ export function RoLanding({
           <Link href={RO_PRICING_PATH} className="mt-4 inline-flex text-sm font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
             {copy.priceListLabel}
           </Link>
-          <div className="mt-10 grid gap-4 lg:grid-cols-[1.25fr_0.75fr]">
-            <article className="rounded-[28px] border border-[#087c5a] bg-[#06271f] p-6 text-white sm:p-8">
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{copy.growthName}</h3>
-                <span className="rounded-full bg-[#67f3bd] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#06271f]">
-                  {copy.growthKicker}
-                </span>
-              </div>
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.12em] text-[#9af3c1]">Monthly</p>
-              <p className="mt-2 font-heading text-4xl font-extrabold tracking-[-0.04em]">
-                {copy.growthPrice}
-                <span className="ml-2 text-lg font-semibold text-slate-300">/ month</span>
-              </p>
-              <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.14em] text-[#9af3c1]">{copy.growthIncludes}</p>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {copy.growthPoints.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-slate-200">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#67f3bd]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-7">
-                <SignupLink>{copy.growthCta}</SignupLink>
-              </div>
-            </article>
-
-            <article className="flex flex-col rounded-[28px] border border-slate-200 bg-white p-6 sm:p-8">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#087c5a]">{copy.scaleKicker}</p>
-              <h3 className="mt-3 font-heading text-3xl font-extrabold tracking-[-0.04em] text-slate-950">{copy.scaleName}</h3>
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.12em] text-[#087c5a]">Monthly</p>
-              <p className="mt-2 font-heading text-4xl font-extrabold tracking-[-0.04em] text-slate-950">
-                {copy.scalePrice}
-                <span className="ml-2 text-lg font-semibold text-slate-500">/ month</span>
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">{copy.scaleCopy}</p>
-              <ul className="mt-5 space-y-2">
-                {copy.scalePoints.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm font-semibold text-slate-800">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#087c5a]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-7">
-                <a
-                  href={APP_URL}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 px-5 py-3.5 text-sm font-extrabold text-slate-900 transition hover:border-[#087c5a] hover:text-[#087c5a]"
-                >
-                  {copy.scaleCta}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
+          <div className="mt-10">
+            <RoPricingPlanGrid
+              locale={localePath === RO_TA_PATH ? 'ta' : 'en'}
+              getStartedLabel={
+                localePath === RO_TA_PATH
+                  ? (name) => `${name}-ஐத் தொடங்குங்கள்`
+                  : undefined
+              }
+            />
           </div>
           <CustomerDataTrust className="mt-6" />
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">{copy.starterNote}</p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-500">{copy.pricingNote}</p>
         </div>
       </section>

@@ -66,7 +66,7 @@ All new reusable components created in `components/ui/`:
 ### 4. Pricing Page (`/pricing`) - Updated
 - New plan structure:
   - **Free**: manual inbox
-  - **Starter (LeadBuddie Lite)**: ₹999/month
+  - **Starter**: ₹999/month
   - **Growth**: ₹1,999/month
   - **Scale**: ₹3,999/month
 - FAQ accordion

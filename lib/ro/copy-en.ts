@@ -1,4 +1,5 @@
-import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { GROWTH_FREE_LINE, RO_PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { RO_EXCEL_IMPORT_PUBLIC_EN } from '@/lib/ro/excel-import-copy'
 import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import { quotationsGstLine } from '@/lib/seo-pages/facts'
 import type { RoCopy } from '@/lib/ro/types'
@@ -31,7 +32,7 @@ export const roCopyEn: RoCopy = {
     'Keep customers, AMC renewals, filter-change and service-due reminders, and technician jobs in one place. Send WhatsApp reminders when you are ready.',
   intro:
     'LeadBuddie RO is for owners who service RO and water purifiers anywhere in India. Tamil Nadu shops have their own city pages, linked below. Start from the customer list you already keep. WhatsApp is optional.',
-  priceLine: `${PUBLIC_PRICE_LINE}. ${GROWTH_FREE_LINE}`,
+  priceLine: `${RO_PUBLIC_PRICE_LINE}. ${GROWTH_FREE_LINE}`,
   plansLink: 'See plans',
   primaryCta: 'Sign up and upload your Excel',
   secondaryCta: 'See the customer Excel template',
@@ -154,7 +155,7 @@ export const roCopyEn: RoCopy = {
   jobCardItems: ['Customer and address', 'Area and phone', 'Purifier model', 'What the visit is for'],
   pricingEyebrow: 'LeadBuddie RO pricing',
   pricingTitle: 'Compare LeadBuddie RO plans',
-  pricingLede: `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${starterPrice} a month, Growth is ${growthPrice} a month, and Scale is ${scalePrice} a month. ${quotationsGstLine}`,
+  pricingLede: `${RO_PUBLIC_PRICE_LINE}. ${RO_EXCEL_IMPORT_PUBLIC_EN} ${RO_PLANS.starter.name} is ${starterPrice} a month, Growth is ${growthPrice} a month, and Scale is ${scalePrice} a month. ${quotationsGstLine}`,
   priceListLabel: 'See monthly prices and reminder limits',
   growthName: 'Growth',
   growthKicker: 'The plan for an RO service centre',
@@ -162,7 +163,7 @@ export const roCopyEn: RoCopy = {
   growthIncludes: 'What you run on Growth',
   growthPoints: [
     `${counts.growth} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send`,
-    'Customer database (Excel import on every plan)',
+    'Customer database with Excel import',
     'RO purifier and installation records',
     'Service Due list',
     'Customer service requests',

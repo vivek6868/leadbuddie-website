@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { PRICING_PLANS } from '@/lib/constants'
-import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE, RO_PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
 import { Check } from 'lucide-react'
 import { PlanGateTable } from './PlanGateTable'
 import { WtPlanCards } from './WtPlanCards'
@@ -68,7 +68,7 @@ export function PricingGrid() {
         </div>
 
         <p className="mb-8 text-center text-sm font-semibold text-text-secondary">
-          {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
+          {isWt ? RO_PUBLIC_PRICE_LINE : PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
         </p>
 
         {isWt ? (

@@ -38,7 +38,7 @@ export const CITY_CHROME = {
     growthBlurb: `Growth is ${growth} a month and includes the LeadBuddie Engineer app. Field engineers see assigned jobs, open a digital job card and mark the job complete on the phone.`,
     scaleBlurb: `Scale is ${scale} a month. It includes everything in Growth, with more engineer logins, and support is priority.`,
     excelNote:
-      'Excel import is included on every plan. You can add the first job without uploading a customer list.',
+      'Excel import is included on every paid plan. You can add the first job without uploading a customer list.',
     amcGuide: 'RO AMC renewal tracking',
     dueGuide: 'RO service due reminders',
   },
@@ -66,11 +66,11 @@ export const CITY_CHROME = {
     productNote:
       'Service Due பட்டியலில் சேவை இடைவெளி 4, 6, 8 அல்லது 12 மாதம், அல்லது Custom. AMC Renewals பட்டியலில் Cover from மற்றும் Cover to.',
     priceLine: `₹999 முதல். Starter ${starter}, Growth ${growth}, Scale ${scale}/month. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம்.`,
-    starterBlurb: `Starter (LeadBuddie Lite) மாதம் ${starter}. வாடிக்கையாளர், பியூரிஃபையர், சேவை வரலாறு, AMC இருக்கும். Service Due பட்டியலும் AMC Renewals பட்டியலும் உண்டு.`,
+    starterBlurb: `Starter மாதம் ${starter}. வாடிக்கையாளர், பியூரிஃபையர், சேவை வரலாறு, AMC இருக்கும். Service Due பட்டியலும் AMC Renewals பட்டியலும் உண்டு.`,
     growthBlurb: `Growth மாதம் ${growth}. LeadBuddie Engineer ஆப் சேர்க்கப்பட்டுள்ளது. நியமித்த வேலை, டிஜிட்டல் ஜாப் கார்டு, போனில் வேலை முடிப்பு.`,
     scaleBlurb: `Scale மாதம் ${scale}. Growth-ல் உள்ளதெல்லாம் உண்டு. இன்ஜினியர் உள்நுழைவு அதிகம். முன்னுரிமை ஆதரவு உண்டு.`,
     excelNote:
-      'Excel இறக்குமதி ஒவ்வொரு திட்டத்திலும் உண்டு. வாடிக்கையாளர் பட்டியல் முழுவதையும் போடாமல் முதல் வேலையைச் சேர்க்கலாம்.',
+      'Excel இறக்குமதி பணம் கட்டுற எல்லா பிளான்லயும் உண்டு. வாடிக்கையாளர் பட்டியல் முழுவதையும் போடாமல் முதல் வேலையைச் சேர்க்கலாம்.',
     amcGuide: 'RO AMC renewal கண்காணிப்பு',
     dueGuide: 'RO சேவை நிலுவை நினைவூட்டல்',
   },

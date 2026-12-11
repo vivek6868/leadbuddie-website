@@ -1,10 +1,12 @@
 import { SITE_URL } from '@/lib/seo'
 import { RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
+import { MINI_MONTHLY } from '@/lib/ro/mini-plan'
 import { formatRoPrice, RO_PLAN_LIST } from '@/lib/ro/pricing'
 import type { RoFaq } from '@/lib/ro/types'
 
 export function roPriceOffers(url: string) {
-  return RO_PLAN_LIST.map((plan) => ({
+  const plans = [{ name: 'Mini', monthly: MINI_MONTHLY }, ...RO_PLAN_LIST]
+  return plans.map((plan) => ({
     '@type': 'Offer',
     name: `${plan.name} monthly plan`,
     price: String(plan.monthly),
@@ -30,7 +32,7 @@ const CITY_FEATURES = [
 ]
 
 const FEATURES = [
-  'Customer database (Excel import on every plan)',
+  'Customer database with Excel import',
   'RO purifier and installation records',
   'Service Due list, with a service interval of 4, 6, 8 or 12 months, or Custom',
   'Customer service requests',

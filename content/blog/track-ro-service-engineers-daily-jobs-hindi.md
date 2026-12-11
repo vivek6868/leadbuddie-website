@@ -84,13 +84,13 @@ Group सिर्फ़ उसी वक्त के लिए रखें: "
 
 ग्राहक पूछे कि engineer कब आएगा, तो job खोलें। Visit पूरी न हो पाई हो तो शाम से पहले job पर लिख दें, ताकि वह pending list पर रहे।
 
-Starter (LeadBuddie Lite) पर मालिक खुद job चलाता है। कभी-कभार helper को पता और purifier देना हो तो job card link से share हो सकता है। Engineer app Growth और Scale में शामिल है।
+Starter पर मालिक खुद job चलाता है। कभी-कभार helper को पता और purifier देना हो तो job card link से share हो सकता है। Engineer app Growth और Scale में शामिल है।
 
 Service Due आने वाली service की list है। AMC Renewals खत्म हो रहे contract की list है। एक घर एक पर हो सकता है, दूसरी पर, या दोनों पर, उसी ग्राहक के record में।
 
 LeadBuddie due date खुद नहीं बनाता। जो तारीख आप डालें, या Excel से आए, वही रहती है।
 
-Plans ₹999 से शुरू। Starter (LeadBuddie Lite) ₹999 प्रति माह, Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
+Plans ₹999 से शुरू। Starter ₹999 प्रति माह, Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
 
 ## अक्सर पूछे जाने वाले सवाल
 

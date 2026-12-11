@@ -10,7 +10,7 @@ import { PRICING_PLANS } from '@/lib/constants'
 export const metadata: Metadata = pageMetadata({
   title: 'Pricing — Starts from ₹999 | LeadBuddie',
   description:
-    'Starts from ₹999 a month. Starter (LeadBuddie Lite) ₹999, Growth ₹1,999, Scale ₹3,999. Every new signup gets 1 month of Growth free.',
+    'Starts from ₹999 a month. Starter ₹999, Growth ₹1,999, Scale ₹3,999. Every new signup gets 1 month of Growth free.',
   path: '/pricing',
   keywords:
     'LeadBuddie pricing, WhatsApp CRM pricing India, WhatsApp automation price, AI sales employee cost, WhatsApp Business API pricing India',
@@ -55,7 +55,7 @@ export default function PricingPage() {
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8bf0aa]">Pricing built around the work Buddie can do</p>
           <h1 className="mt-5 font-heading text-5xl font-extrabold leading-[0.94] tracking-[-0.065em] sm:text-6xl">Start with the whole system. <span className="text-[#79eea0]">Pay when it proves useful.</span></h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE} Starter (LeadBuddie Lite), Growth and Scale use the same monthly prices for every business. Features follow the work you do.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE} Starter, Growth and Scale use the same monthly prices for every business. Features follow the work you do.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-2 text-xs font-semibold text-slate-300">
             {['No card to start', 'Exact limits shown below', 'Cancel future renewals from Billing'].map((item) => <span key={item} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-2">{item}</span>)}
           </div>

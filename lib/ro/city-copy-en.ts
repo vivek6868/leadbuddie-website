@@ -78,7 +78,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         id: 'customers',
         title: 'One customer database for the city',
-        copy: 'Houses, flats and the occasional Tiruppur address sit in one database. Excel import is on every plan if the office already has a sheet. You can also add a customer when the first job comes in.',
+        copy: 'Houses, flats and the occasional Tiruppur address sit in one database. Excel import is included in Mini, Starter, Growth and Scale if the office already has a sheet. You can also add a customer when the first job comes in.',
       },
       {
         id: 'installations',
@@ -167,7 +167,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         question: 'Do I have to bring my whole customer list before the first job?',
         answer:
-          'No. Add the first job — the customer, the area and the visit — when you sign up. Excel import is included on every plan if you already keep a sheet. You are not asked to load the whole list before you can work.',
+          'No. Add the first job — the customer, the area and the visit — when you sign up. Excel import is included on every paid plan if you already keep a sheet. You are not asked to load the whole list before you can work.',
       },
     ],
     nearbyTitle: 'RO service software in nearby cities',
@@ -245,7 +245,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         id: 'customers',
         title: 'Customers across a large city',
-        copy: 'Velachery towers and Mylapore houses can sit in one database. Excel import is on every plan when a sheet already exists. The first Chennai job can also be added on its own.',
+        copy: 'Velachery towers and Mylapore houses can sit in one database. Excel import is included in Mini, Starter, Growth and Scale when a sheet already exists. The first Chennai job can also be added on its own.',
       },
       {
         id: 'installations',
@@ -334,7 +334,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         question: 'Must we load every Chennai customer before the first job?',
         answer:
-          'No. Sign up and add the first job. Excel import is included on every plan if a sheet is already in the office. The product does not ask you to load the full list first.',
+          'No. Sign up and add the first job. Excel import is included on every paid plan if a sheet is already in the office. The product does not ask you to load the full list first.',
       },
     ],
     nearbyTitle: 'RO service software in other Tamil Nadu cities',

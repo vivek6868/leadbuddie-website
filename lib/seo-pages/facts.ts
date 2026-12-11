@@ -1,4 +1,5 @@
 import { GROWTH_FREE_LINE, PUBLIC_MONTHLY, PUBLIC_PRICE_LINE, STARTER_NAME } from '@/lib/public-pricing'
+import { RO_EXCEL_IMPORT_PUBLIC_EN } from '@/lib/ro/excel-import-copy'
 import { formatRoPrice, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
 
 /** Public competitor pages were read on this date. */
@@ -16,10 +17,9 @@ export const quotationsGstLineTamil =
 
 export const leadbuddiePriceParagraph = `${PUBLIC_PRICE_LINE}. ${STARTER_NAME} is ${starter} a month and includes ${roReminderAllowance(RO_PLANS.starter.reminders)} Growth is ${growth} a month and includes ${roReminderAllowance(RO_PLANS.growth.reminders)} Scale is ${scale} a month and includes ${roReminderAllowance(RO_PLANS.scale.reminders)} ${GROWTH_FREE_LINE} WhatsApp conversation charges may apply separately via your Meta account. ${quotationsGstLine}`
 
-export const leadbuddiePriceTamil = `₹999 முதல். Starter (LeadBuddie Lite) மாதம் ${starter}. சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${RO_PLANS.starter.reminders.count.toLocaleString('en-IN')} நினைவூட்டல்கள். திறந்தால் செய்தி நிரப்பியிருக்கும். அனுப்பும் பொத்தானை கடை உரிமையாளர் தட்டுவார். Growth மாதம் ${growth}. இதுல சர்வீஸ், AMC சேர்த்து ரிமைண்டர் ${RO_PLANS.growth.reminders.count.toLocaleString('en-IN')}. Scale மாதம் ${scale}. இதுல ரிமைண்டர் ${RO_PLANS.scale.reminders.count.toLocaleString('en-IN')}. ஒவ்வொன்றும் நிரப்பிய WhatsApp மெசேஜா திறக்கும். அனுப்ப Send-ஐ நீங்க தட்டணும். புதுசா சைன் அப் பண்ற எல்லாருக்கும் Growth ஒரு மாசம் இலவசம். WhatsApp உரையாடல் கட்டணம் உங்க Meta கணக்குல தனியா வரலாம். ${quotationsGstLineTamil}`
+export const leadbuddiePriceTamil = `₹999 முதல். Starter மாதம் ${starter}. சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${RO_PLANS.starter.reminders.count.toLocaleString('en-IN')} நினைவூட்டல்கள். திறந்தால் செய்தி நிரப்பியிருக்கும். அனுப்பும் பொத்தானை கடை உரிமையாளர் தட்டுவார். Growth மாதம் ${growth}. இதுல சர்வீஸ், AMC சேர்த்து ரிமைண்டர் ${RO_PLANS.growth.reminders.count.toLocaleString('en-IN')}. Scale மாதம் ${scale}. இதுல ரிமைண்டர் ${RO_PLANS.scale.reminders.count.toLocaleString('en-IN')}. ஒவ்வொன்றும் நிரப்பிய WhatsApp மெசேஜா திறக்கும். அனுப்ப Send-ஐ நீங்க தட்டணும். புதுசா சைன் அப் பண்ற எல்லாருக்கும் Growth ஒரு மாசம் இலவசம். WhatsApp உரையாடல் கட்டணம் உங்க Meta கணக்குல தனியா வரலாம். ${quotationsGstLineTamil}`
 
-export const leadbuddieCustomerCell =
-  'Customer database. Excel import is on every plan, including Free. Sign up and upload the Excel the office already uses. A sample sheet, with the columns LeadBuddie expects, is on the [Excel guide](/ro/excel-customers).'
+export const leadbuddieCustomerCell = `Customer database with Excel import. ${RO_EXCEL_IMPORT_PUBLIC_EN} Sign up and upload the Excel the office already uses. A sample sheet, with the columns LeadBuddie expects, is on the [Excel guide](/ro/excel-customers).`
 
 export const leadbuddiePurifierCell =
   'Purifier model, installation date and address stay on the customer record.'

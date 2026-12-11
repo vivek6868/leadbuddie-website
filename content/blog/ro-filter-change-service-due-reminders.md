@@ -141,6 +141,6 @@ Yes, in a small form. One list, one due date on each unit, and a habit of writin
 
 Reaching a customer before they notice the water is the service. You do not need a new shop for that. The Excel or register you already keep, a due list you can explain, and a note written the same day — that is the start.
 
-[LeadBuddie RO](/ro) keeps the customer, the visit, the filter due date and the AMC date in one place. WhatsApp can come later. Plans start from ₹999 a month for Starter (LeadBuddie Lite). Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
+[LeadBuddie RO](/ro) keeps the customer, the visit, the filter due date and the AMC date in one place. WhatsApp can come later. Plans start from ₹999 a month for Starter. Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
 [Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and try one thing in the app: add one customer's service date and see them on the Service Due list. You can [book a demo](/demo) first. You can also [compare plans](/ro/pricing).

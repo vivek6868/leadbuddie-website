@@ -152,7 +152,7 @@ export const roCopyHi: RoCopy = {
   jobCardItems: ['ग्राहक और पता', 'एरिया और फ़ोन', 'प्यूरीफायर मॉडल', 'विज़िट किस लिए है'],
   pricingEyebrow: 'LeadBuddie RO कीमत',
   pricingTitle: 'LeadBuddie RO के प्लान देखें',
-  pricingLede: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह। Growth ${growthPrice} प्रति माह। Scale ${scalePrice} प्रति माह। हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।`,
+  pricingLede: `Starter ${starterPrice} प्रति माह। Growth ${growthPrice} प्रति माह। Scale ${scalePrice} प्रति माह। हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।`,
   priceListLabel: 'मासिक कीमतें और रिमाइंडर की सीमा देखें',
   growthName: 'Growth',
   growthKicker: 'RO सर्विस सेंटर के लिए प्लान',
@@ -181,7 +181,7 @@ export const roCopyHi: RoCopy = {
     'प्राथमिकता वाला सपोर्ट',
   ],
   scaleCta: 'Scale के लिए साइन अप करें',
-  starterNote: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह है। इसमें हर महीने सर्विस और AMC के कुल ${counts.starter} रिमाइंडर मिलते हैं। भरा हुआ मैसेज खुलता है, Send मालिक दबाता है।`,
+  starterNote: `Starter ${starterPrice} प्रति माह है। इसमें हर महीने सर्विस और AMC के कुल ${counts.starter} रिमाइंडर मिलते हैं। भरा हुआ मैसेज खुलता है, Send मालिक दबाता है।`,
   pricingNote:
     'WhatsApp बातचीत का शुल्क आपके Meta अकाउंट पर अलग से लग सकता है। WhatsApp जोड़े बिना भी LeadBuddie RO पूरा चलता है।',
   guidesEyebrow: 'गाइड',
