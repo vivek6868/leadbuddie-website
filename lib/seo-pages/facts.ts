@@ -34,7 +34,7 @@ export const leadbuddieWhatsappCell =
   'WhatsApp is optional. Without it, customers, service due, booking, engineer assignment, job cards, payments and AMC renewals still run by hand. Connecting WhatsApp opens a pre-filled message for a service or AMC reminder or a follow-up. The owner taps Send. Those reminders sit inside the monthly allowance above.'
 
 export const leadbuddieBillingCell =
-  'The payment on a visit is recorded with the job. GST invoices, e-invoices and e-way bills are not listed publicly.'
+  'The payment on a visit is recorded with the job.'
 
 export const leadbuddieFit =
   'The work you need is the customer, the purifier, the next service, the engineer’s job and the AMC end date, starting from the Excel you already have. You can run that list without WhatsApp, and turn on reminders when you are ready. Published prices are monthly, and every new signup gets 1 month of Growth free.'

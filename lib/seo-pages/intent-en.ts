@@ -293,10 +293,5 @@ export const waterSoftwareEn: SeoPageContent = {
         'No. Customers, service due, booking, engineer assignment, job cards, payments and AMC renewals work manually. Connect WhatsApp when you want a reminder or a follow-up to open as a pre-filled message. The owner taps Send. WhatsApp conversation charges may apply separately via your Meta account.',
     },
     priceFaq,
-    {
-      question: 'Does it raise a GST invoice?',
-      answer:
-        'GST invoices, e-invoices and e-way bills are not listed publicly. LeadBuddie records the payment against the visit. If the counter needs a tax invoice, that is a billing tool’s job.',
-    },
   ],
 }
