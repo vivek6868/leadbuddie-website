@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { RoPricingPlanGrid } from '@/components/ro/RoPricingPlanGrid'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
@@ -8,13 +9,14 @@ import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { roMetadata } from '@/lib/ro/metadata'
 import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
-import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
-import { formatRoPrice, RO_EXCEL_IMPORT_FEATURE, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
+import { GROWTH_FREE_LINE, PUBLIC_MONTHLY, RO_PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
+import { RO_EXCEL_IMPORT_PUBLIC_EN } from '@/lib/ro/excel-import-copy'
 import { quotationsGstLine } from '@/lib/seo-pages/facts'
 import { SITE_URL } from '@/lib/seo'
 
-const TITLE = `LeadBuddie RO pricing | ${PUBLIC_PRICE_LINE}`
-const DESCRIPTION = `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${formatRoPrice(RO_PLANS.starter.monthly)} a month, Growth is ${formatRoPrice(RO_PLANS.growth.monthly)} a month, and Scale is ${formatRoPrice(RO_PLANS.scale.monthly)} a month. ${GROWTH_FREE_LINE}`
+const TITLE = `LeadBuddie RO pricing | ${RO_PUBLIC_PRICE_LINE}`
+const DESCRIPTION = `${RO_PUBLIC_PRICE_LINE}. Mini is ${formatRoPrice(PUBLIC_MONTHLY.mini)} a month. ${RO_PLANS.starter.name} is ${formatRoPrice(RO_PLANS.starter.monthly)} a month, Growth is ${formatRoPrice(RO_PLANS.growth.monthly)} a month, and Scale is ${formatRoPrice(RO_PLANS.scale.monthly)} a month. ${GROWTH_FREE_LINE}`
 
 const FAQ = [
   {
@@ -109,54 +111,13 @@ export default function LeadbuddieRoPricingPage() {
           />
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-700">
-            {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
+            {RO_PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
           </p>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
-            Included on every plan, including Free: {RO_EXCEL_IMPORT_FEATURE}
-          </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">{RO_EXCEL_IMPORT_PUBLIC_EN}</p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">{quotationsGstLine}</p>
 
-          <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            {RO_PLAN_LIST.map((plan) => {
-              const isGrowth = plan.name === 'Growth'
-
-              return (
-                <article
-                  key={plan.name}
-                  className={`flex flex-col rounded-[28px] border p-6 sm:p-8 ${isGrowth ? 'border-[#087c5a] bg-[#06271f] text-white' : 'border-slate-200 bg-white text-slate-950'}`}
-                >
-                  <h2 className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{plan.name}</h2>
-                  <dl className="mt-5 space-y-4 text-sm">
-                    <div>
-                      <dt className="font-semibold">Monthly billing</dt>
-                      <dd className="mt-1">
-                        <strong className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{formatRoPrice(plan.monthly)}</strong> / month
-                      </dd>
-                    </div>
-                  </dl>
-                  <p className={`mt-5 border-t pt-5 text-sm font-bold ${isGrowth ? 'border-white/20 text-[#9af3c1]' : 'border-slate-200 text-[#087c5a]'}`}>
-                    {roReminderAllowance(plan.reminders)}
-                  </p>
-                  <ul className="mt-4 space-y-2 text-sm">
-                    {plan.features.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isGrowth ? 'text-[#67f3bd]' : 'text-[#087c5a]'}`} aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-7">
-                    <a
-                      href={APP_URL}
-                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-extrabold ${isGrowth ? 'bg-[#67f3bd] text-[#06271f]' : 'border border-slate-300 text-slate-900'}`}
-                    >
-                      Get started with {plan.name}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-              )
-            })}
+          <div className="mt-6">
+            <RoPricingPlanGrid locale="en" />
           </div>
 
           <CustomerDataTrust className="mt-6" />

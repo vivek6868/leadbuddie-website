@@ -169,7 +169,7 @@ export const servewellComparison: SeoPageContent = {
     {
       question: 'Can I move my existing customer Excel?',
       answer:
-        'On LeadBuddie, yes. Excel import is on every plan, including Free. Sign up and upload the Excel you already use. A sample file is on the Excel guide. On ServeWell, the pricing page’s add-on list prices an Excel upload of existing customers at ₹1,035, once, outside the base CRM price. A later answer on that page, about help uploading existing data, prices that help at ₹810.',
+        'On LeadBuddie, yes. Excel import is included in Mini, Starter, Growth and Scale. If you do not upgrade after the trial, your data stays viewable and exportable. Sign up and upload the Excel you already use. A sample file is on the Excel guide. On ServeWell, the pricing page’s add-on list prices an Excel upload of existing customers at ₹1,035, once, outside the base CRM price. A later answer on that page, about help uploading existing data, prices that help at ₹810.',
     },
     {
       question: 'Do I have to use WhatsApp?',

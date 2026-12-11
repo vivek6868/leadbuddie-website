@@ -78,7 +78,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         id: 'customers',
         title: 'One customer database for the city',
-        copy: 'Houses, flats and the occasional Tiruppur address sit in one database. Excel import is on every plan if the office already has a sheet. You can also add a customer when the first job comes in.',
+        copy: 'Houses, flats and the occasional Tiruppur address sit in one database. Excel import is included in Mini, Starter, Growth and Scale if the office already has a sheet. You can also add a customer when the first job comes in.',
       },
       {
         id: 'installations',
@@ -245,7 +245,7 @@ export const cityCopyEn: Record<RoCitySlug, RoCityCopy> = {
       {
         id: 'customers',
         title: 'Customers across a large city',
-        copy: 'Velachery towers and Mylapore houses can sit in one database. Excel import is on every plan when a sheet already exists. The first Chennai job can also be added on its own.',
+        copy: 'Velachery towers and Mylapore houses can sit in one database. Excel import is included in Mini, Starter, Growth and Scale when a sheet already exists. The first Chennai job can also be added on its own.',
       },
       {
         id: 'installations',

@@ -1,3 +1,5 @@
+import { RO_PUBLIC_PRICE_LINE_TA } from '@/lib/public-pricing'
+import { RO_EXCEL_IMPORT_PUBLIC_TA } from '@/lib/ro/excel-import-copy'
 import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import { quotationsGstLineTamil } from '@/lib/seo-pages/facts'
 import type { RoCopy } from '@/lib/ro/types'
@@ -30,7 +32,7 @@ export const roCopyTa: RoCopy = {
     'வாடிக்கையாளர்கள், AMC புதுப்பிப்பு, வடிகட்டி மாற்றம் மற்றும் சேவை நிலுவை நினைவூட்டல்கள், தொழில்நுட்ப வல்லுநர் வேலைகள் — ஒரே இடத்தில். தயாரானதும் WhatsApp நினைவூட்டல் அனுப்பலாம்.',
   intro:
     'இந்தியாவில் எங்கே வேண்டுமானாலும் RO மற்றும் நீர் சுத்திகரிப்பு சேவை செய்யும் உரிமையாளர்களுக்கான LeadBuddie RO. தமிழ்நாடு ஒரு பகுதி, வரம்பு அல்ல. இருக்கும் வாடிக்கையாளர் பட்டியலிலிருந்து தொடங்குங்கள். WhatsApp கட்டாயம் அல்ல.',
-  priceLine: `₹999 முதல். ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம்.`,
+  priceLine: `${RO_PUBLIC_PRICE_LINE_TA}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம்.`,
   plansLink: 'திட்டங்களைப் பாருங்கள்',
   primaryCta: 'பதிவு செய்து Excel பதிவேற்றுங்கள்',
   secondaryCta: 'வாடிக்கையாளர் Excel மாதிரியைப் பாருங்கள்',
@@ -153,7 +155,7 @@ export const roCopyTa: RoCopy = {
   jobCardItems: ['வாடிக்கையாளரும் முகவரியும்', 'ஏரியாவும் போனும்', 'பியூரிஃபையர் மாடல்', 'வருகை எதற்கு'],
   pricingEyebrow: 'LeadBuddie RO விலை',
   pricingTitle: 'LeadBuddie RO திட்டங்களை ஒப்பிடுங்கள்',
-  pricingLede: `Starter (LeadBuddie Lite) மாதம் ${starterPrice}. Growth மாதம் ${growthPrice}. Scale மாதம் ${scalePrice}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம். ${quotationsGstLineTamil}`,
+  pricingLede: `${RO_PUBLIC_PRICE_LINE_TA}. ${RO_EXCEL_IMPORT_PUBLIC_TA} Starter (LeadBuddie Lite) மாதம் ${starterPrice}. Growth மாதம் ${growthPrice}. Scale மாதம் ${scalePrice}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம். ${quotationsGstLineTamil}`,
   priceListLabel: 'மாத விலைகளையும் நினைவூட்டல் வரம்புகளையும் பாருங்கள்',
   growthName: 'Growth',
   growthKicker: 'RO சேவை மையத்துக்கான திட்டம்',
@@ -161,7 +163,7 @@ export const roCopyTa: RoCopy = {
   growthIncludes: 'Growth-ல் நீங்கள் நடத்துவது',
   growthPoints: [
     `சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${counts.growth} நினைவூட்டல்கள். WhatsApp-ல் திறந்தால் செய்தி நிரப்பியிருக்கும். அனுப்பும் பொத்தானை கடை உரிமையாளர் தட்டுவார்`,
-    'வாடிக்கையாளர் தரவுத்தளம் (Excel இறக்குமதி ஒவ்வொரு திட்டத்திலும்)',
+    'வாடிக்கையாளர் தரவுத்தளம் — Excel இறக்குமதி உடன்',
     'RO பியூரிஃபையர் மற்றும் நிறுவல் பதிவுகள்',
     'Service Due பட்டியல்',
     'வாடிக்கையாளர் சேவை கோரிக்கைகள்',

@@ -2,13 +2,15 @@ import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { Check } from 'lucide-react'
+import { MiniPlanCard } from '@/components/ro/MiniPlanCard'
 import { WT_PLANS } from '@/lib/pricing-verticals'
 
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
 export function WtPlanCards() {
   return (
-    <div className="mx-auto mb-10 grid max-w-6xl gap-6 md:grid-cols-3">
+    <div className="mx-auto mb-10 grid max-w-7xl gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <MiniPlanCard locale="en" />
       {WT_PLANS.map((plan) => {
         return (
           <Card

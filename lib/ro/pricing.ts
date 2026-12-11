@@ -1,6 +1,6 @@
 // Feature lists follow the RO product. Prices are the confirmed public monthly rates
 // in lib/public-pricing.ts. No later-year or yearly rate is published.
-// Customer Excel/CSV import is live on every plan, including Free. Pasting
+// Customer Excel/CSV import is on Mini, Starter, Growth and Scale. Pasting
 // installation orders for review stays on Growth, and on Scale through
 // "Everything in Growth".
 import { PUBLIC_MONTHLY, STARTER_NAME } from '@/lib/public-pricing'
