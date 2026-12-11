@@ -155,7 +155,7 @@ export const roCopyTa: RoCopy = {
   jobCardItems: ['வாடிக்கையாளரும் முகவரியும்', 'ஏரியாவும் போனும்', 'பியூரிஃபையர் மாடல்', 'வருகை எதற்கு'],
   pricingEyebrow: 'LeadBuddie RO விலை',
   pricingTitle: 'LeadBuddie RO திட்டங்களை ஒப்பிடுங்கள்',
-  pricingLede: `${RO_PUBLIC_PRICE_LINE_TA}. ${RO_EXCEL_IMPORT_PUBLIC_TA} Starter (LeadBuddie Lite) மாதம் ${starterPrice}. Growth மாதம் ${growthPrice}. Scale மாதம் ${scalePrice}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம். ${quotationsGstLineTamil}`,
+  pricingLede: `${RO_PUBLIC_PRICE_LINE_TA}. ${RO_EXCEL_IMPORT_PUBLIC_TA} Starter மாதம் ${starterPrice}. Growth மாதம் ${growthPrice}. Scale மாதம் ${scalePrice}. ஒவ்வொரு புதிய பதிவுக்கும் Growth திட்டம் 1 மாதம் இலவசம். ${quotationsGstLineTamil}`,
   priceListLabel: 'மாத விலைகளையும் நினைவூட்டல் வரம்புகளையும் பாருங்கள்',
   growthName: 'Growth',
   growthKicker: 'RO சேவை மையத்துக்கான திட்டம்',
@@ -184,7 +184,7 @@ export const roCopyTa: RoCopy = {
     'முன்னுரிமை ஆதரவு',
   ],
   scaleCta: 'Scale-க்குப் பதிவு செய்யுங்கள்',
-  starterNote: `Starter (LeadBuddie Lite) மாதம் ${starterPrice}. சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${counts.starter} நினைவூட்டல்கள். திறந்தால் செய்தி நிரப்பியிருக்கும். அனுப்பும் பொத்தானை கடை உரிமையாளர் தட்டுவார்.`,
+  starterNote: `Starter மாதம் ${starterPrice}. சேவை மற்றும் AMC-க்கு சேர்த்து மாதம் ${counts.starter} நினைவூட்டல்கள். திறந்தால் செய்தி நிரப்பியிருக்கும். அனுப்பும் பொத்தானை கடை உரிமையாளர் தட்டுவார்.`,
   pricingNote:
     'WhatsApp உரையாடல் கட்டணம் உங்கள் Meta கணக்கில் தனியாக வரலாம். WhatsApp-ஐ இணைக்காமலே LeadBuddie RO-வை முழுமையாகப் பயன்படுத்தலாம்.',
   guidesEyebrow: 'வழிகாட்டிகள்',

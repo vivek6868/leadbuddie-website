@@ -144,6 +144,6 @@ File पहले से Excel है तो अपने कॉलम sample sh
 
 ग्राहक के पानी बदलने से पहले उन तक पहुँचना ही service है। इसके लिए नई दुकान नहीं चाहिए। जो Excel या रजिस्टर आपके पास है, एक due list जिसे आप समझा सकें, और उसी दिन लिखा नोट। शुरुआत यही है।
 
-[LeadBuddie RO](/ro/hi) ग्राहक, visit, filter की due date और AMC की तारीख एक जगह रखता है। WhatsApp बाद में आ सकता है। Starter (LeadBuddie Lite) ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
+[LeadBuddie RO](/ro/hi) ग्राहक, visit, filter की due date और AMC की तारीख एक जगह रखता है। WhatsApp बाद में आ सकता है। Starter ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
 
 [app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com) और app में एक काम करके देखें: एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। पहले [demo बुक करें](/demo)। [प्लान तुलना करें](/ro/pricing)।

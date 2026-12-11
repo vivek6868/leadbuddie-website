@@ -121,6 +121,6 @@ Service due reminder purifier पर होने वाले planned काम
 
 Sheet अभी भी दिन का काम बता रही है या नहीं, यह अलग सवाल है: [RO सर्विस में Excel या app](/blog/excel-vs-app-ro-service-businesses-hindi)।
 
-[LeadBuddie RO](/ro/hi) ग्राहक, visit और AMC की तारीख एक जगह रखता है। [जो Excel आपके पास है](/ro/excel-customers), उसी से शुरू करें। Starter (LeadBuddie Lite) ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
+[LeadBuddie RO](/ro/hi) ग्राहक, visit और AMC की तारीख एक जगह रखता है। [जो Excel आपके पास है](/ro/excel-customers), उसी से शुरू करें। Starter ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
 
 [app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com) और app में एक काम करके देखें: एक ग्राहक की AMC खत्म होने की तारीख डालें, और AMC Renewals की list पर उस ग्राहक को देखें। पहले [demo बुक करें](/demo)।

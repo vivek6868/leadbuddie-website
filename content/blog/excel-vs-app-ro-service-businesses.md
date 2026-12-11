@@ -94,6 +94,6 @@ Line up the useful columns, leave unknowns blank, and import what you have. Mess
 
 Excel got many RO shops this far. It does not have to be the place the next missed service or missed renewal comes from.
 
-If this week's due work is already hard to see, [start with the customer file you have](/ro/excel-customers). [LeadBuddie RO](/ro) starts from ₹999 a month for Starter (LeadBuddie Lite). Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
+If this week's due work is already hard to see, [start with the customer file you have](/ro/excel-customers). [LeadBuddie RO](/ro) starts from ₹999 a month for Starter. Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
 [Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and try one thing in the app: add one customer's service date and see them on the Service Due list. You can [book a demo](/demo) first. You can also [compare plans](/ro/pricing).

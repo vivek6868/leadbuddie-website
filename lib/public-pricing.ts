@@ -3,7 +3,7 @@
  * A price after the first year and a yearly total are not published.
  * those were not confirmed.
  */
-export const STARTER_NAME = 'Starter (LeadBuddie Lite)'
+export const STARTER_NAME = 'Starter'
 
 export const PUBLIC_MONTHLY = {
   mini: 499,

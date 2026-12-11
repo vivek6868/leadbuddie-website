@@ -120,6 +120,6 @@ A renewal you follow up on time is work you already earned: the customer knows y
 
 If that record still lives in Excel, [Excel vs an app for RO service businesses: when to switch](/blog/excel-vs-app-ro-service-businesses) is about when the sheet stops being the system.
 
-[LeadBuddie RO](/ro) keeps customers, visits and AMC dates in one place. Start from [the Excel you already keep](/ro/excel-customers). Plans start from ₹999 a month for Starter (LeadBuddie Lite). Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
+[LeadBuddie RO](/ro) keeps customers, visits and AMC dates in one place. Start from [the Excel you already keep](/ro/excel-customers). Plans start from ₹999 a month for Starter. Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
 [Sign up at app.leadbuddie.com](https://app.leadbuddie.com) and try one thing in the app: add one customer's AMC end date and see them on the AMC Renewals list. You can [book a demo](/demo) first.

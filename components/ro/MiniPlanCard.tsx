@@ -43,7 +43,8 @@ export function MiniPlanCard({ locale, className = '' }: Props) {
           {copy.secondaryCta}
         </a>
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-slate-600">{copy.guarantee}</p>
+      <p className="mt-4 text-xs font-bold leading-relaxed text-slate-800">{copy.guaranteeHeading}</p>
+      <p className="mt-1 text-xs leading-relaxed text-slate-600">{copy.guaranteeBody}</p>
       <p className="mt-2 text-[11px] text-slate-500">{copy.whatsAppNote}</p>
     </article>
   )

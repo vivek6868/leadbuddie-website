@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import { Section } from '@/components/ui/Section'
 import { BRAND, CONTACT } from '@/lib/constants'
+import { MINI_REFUND_GUARANTEE_EN } from '@/lib/ro/mini-plan'
 import { FileText, XCircle, CreditCard, Calendar } from 'lucide-react'
 
 export const metadata: Metadata = pageMetadata({
@@ -59,10 +60,9 @@ export default function RefundPolicyPage() {
                 <h3 className="text-lg font-bold text-text-primary mb-2">
                   LeadBuddie Mini 7-day setup-or-refund guarantee
                 </h3>
-                <p className="text-text-secondary leading-relaxed">
-                  If your LeadBuddie Mini (₹499/month) account is not set up and working within 7 days of your first
-                  payment, we refund that ₹499 payment in full. To claim it, contact us within those 7 days. This
-                  applies to the first Mini payment only.
+                <p className="text-text-secondary leading-relaxed">{MINI_REFUND_GUARANTEE_EN}</p>
+                <p className="mt-3 text-text-secondary leading-relaxed">
+                  This applies to the first Mini payment only.
                 </p>
               </div>
             </div>

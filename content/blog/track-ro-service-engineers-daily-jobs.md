@@ -81,13 +81,13 @@ In the morning you assign an engineer. The digital job card carries the customer
 
 When a customer asks when the engineer will come, you open the job. If the visit could not be finished, write that on the job before evening so it sits on the pending list.
 
-On Starter (LeadBuddie Lite), the owner runs the jobs and can share a job card by link when a helper needs the address and the purifier. The Engineer app is included with Growth and Scale.
+On Starter, the owner runs the jobs and can share a job card by link when a helper needs the address and the purifier. The Engineer app is included with Growth and Scale.
 
 Service Due is upcoming service. AMC Renewals is contracts that are ending. A home can be on one list, the other, or both, on the same customer.
 
 LeadBuddie does not invent a due date. It keeps the date you enter, or the date from the Excel you upload.
 
-Plans start from ₹999 a month. Starter (LeadBuddie Lite) is ₹999 a month, Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
+Plans start from ₹999 a month. Starter is ₹999 a month, Growth is ₹1,999 a month, and Scale is ₹3,999 a month. Every new signup gets 1 month of Growth free.
 
 ## Frequently asked questions
 

@@ -97,6 +97,6 @@ Service app क्या track करे, यह English गाइड में 
 
 Excel ने कई RO दुकानों को यहाँ तक पहुँचाया। अगली छूटी service या छूटा renewal उसी जगह से आना ज़रूरी नहीं।
 
-इस हफ़्ते का due काम पहले से मुश्किल से दिख रहा हो, तो [जो customer file आपके पास है](/ro/excel-customers) उसी से शुरू करें। [LeadBuddie RO](/ro/hi) में Starter (LeadBuddie Lite) ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
+इस हफ़्ते का due काम पहले से मुश्किल से दिख रहा हो, तो [जो customer file आपके पास है](/ro/excel-customers) उसी से शुरू करें। [LeadBuddie RO](/ro/hi) में Starter ₹999 प्रति माह। Growth ₹1,999 प्रति माह, Scale ₹3,999 प्रति माह। ₹999 से शुरू। हर नए साइनअप को Growth का 1 महीना मुफ़्त मिलता है।
 
 [app.leadbuddie.com पर साइन अप करें](https://app.leadbuddie.com) और app में एक काम करके देखें: एक ग्राहक की service की तारीख डालें, और Service Due की list पर उस ग्राहक को देखें। पहले [demo बुक करें](/demo)। [प्लान तुलना करें](/ro/pricing)।

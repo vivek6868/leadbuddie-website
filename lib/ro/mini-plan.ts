@@ -6,6 +6,15 @@ export const MINI_SIGNUP_EN =
 export const MINI_SIGNUP_TA =
   'https://app.leadbuddie.com/signup?plan=wt_mini&src=pricing_mini_ta'
 
+export const MINI_GUARANTEE_HEADING_EN = '7-day setup-or-refund guarantee'
+export const MINI_GUARANTEE_HEADING_TA = '7 நாள் செட்டப் இல்லனா ரீஃபண்ட்'
+
+export const MINI_REFUND_GUARANTEE_EN =
+  "Send us your customer list in any form (Excel, WhatsApp or register photos) within 5 days of paying. If we haven't set you up with your real service dues showing within 7 days of paying, we refund your ₹499. If you send your data later, we'll still set you up free, but the refund offer ends on day 7."
+
+export const MINI_REFUND_GUARANTEE_TA =
+  'பணம் கட்டி 5 நாளுக்குள்ள உங்க கஸ்டமர் லிஸ்ட்டை எப்படி வேணாமானாலும் (Excel, WhatsApp, ரிஜிஸ்டர் ஃபோட்டோ) அனுப்புங்க. பணம் கட்டி 7 நாளுக்குள்ள உங்க உண்மையான சர்வீஸ் ட்யூ காட்டுற மாதிரி செட் பண்ணலனா, உங்க ₹499-ஐ திரும்ப தரோம். டேட்டாவை லேட்டா அனுப்பினாலும் இலவசமா செட் பண்ணி தரோம், ஆனா ரீஃபண்ட் ஆஃபர் 7-வது நாளோட முடிஞ்சிடும்.'
+
 const DEMO_PREFILL_EN =
   "Hi LeadBuddie, I'd like a free demo of LeadBuddie Mini for my RO business."
 const DEMO_PREFILL_TA =
@@ -33,8 +42,8 @@ export const MINI_PLAN_COPY = {
     ],
     primaryCta: 'Get Started — ₹499/month',
     secondaryCta: 'Request a Free Demo',
-    guarantee:
-      '7-day setup-or-refund guarantee: Not set up and working within 7 days of paying? We refund your ₹499.',
+    guaranteeHeading: MINI_GUARANTEE_HEADING_EN,
+    guaranteeBody: MINI_REFUND_GUARANTEE_EN,
     whatsAppNote: 'WhatsApp messaging charges are separate.',
   },
   ta: {
@@ -53,8 +62,8 @@ export const MINI_PLAN_COPY = {
     ],
     primaryCta: 'ஆரம்பிக்கலாம் — ₹499/மாசம்',
     secondaryCta: 'இலவச டெமோ கேளுங்க',
-    guarantee:
-      '7 நாள் செட்டப் இல்லனா ரீஃபண்ட்: பணம் கட்டி 7 நாளுக்குள்ள செட் ஆகி வேலை செய்யலனா, உங்க ₹499-ஐ திரும்ப தரோம்.',
+    guaranteeHeading: MINI_GUARANTEE_HEADING_TA,
+    guaranteeBody: MINI_REFUND_GUARANTEE_TA,
     whatsAppNote: 'WhatsApp மெஸேஜ் சார்ஜ் தனி.',
   },
 } as const
