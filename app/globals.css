@@ -522,10 +522,9 @@ html.js-reveal [data-reveal]:not([data-reveal="visible"]) {
 
 .skip-link:focus { transform: translateY(0); }
 
-/* Hide floating CTAs (our WhatsApp button + the embedded chat widget) while the
-   mobile menu drawer is open, so nothing floats over the modal. */
+/* Hide the WhatsApp launcher while the mobile menu is open. */
 .lb-drawer-open [data-lb-fab],
-.lb-drawer-open [aria-label="Open chat"] {
+body:has(.sky header.expanded) [data-lb-fab] {
   display: none !important;
 }
 

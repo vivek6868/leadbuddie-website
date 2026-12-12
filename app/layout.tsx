@@ -198,14 +198,6 @@ export default async function RootLayout({
             <WhatsAppFloatingButton />
           </DemoModalProvider>
         </ThemeProvider>
-        {pathname !== '/amc-revenue-calculator' ? (
-          <script
-            src="https://app.leadbuddie.com/widget.js"
-            data-lb-key="HutlivTech123nologies"
-            data-lb-theme="light"
-            async
-          />
-        ) : null}
       </body>
     </html>
   )
