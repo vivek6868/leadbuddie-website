@@ -1,3 +1,4 @@
+import { cleanTouch } from '@/lib/analytics/signup-touch'
 import { Resend } from 'resend'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -142,6 +143,8 @@ export async function POST(request: NextRequest) {
       ? "We've received your demo request and our team will reach out to schedule a call shortly."
       : "We've received your message and our team will get back to you shortly."
 
+    const campaign = isDemoRequest ? Object.entries(cleanTouch(body.attribution))
+      .map(([key,value]) => escapeHtml(key + '=' + value)).join(' · ') : ''
     const safeMessageHtml = escapeHtml(messageText).replace(/\n/g, '<br>')
 
     // Send both emails in parallel
@@ -156,6 +159,7 @@ export async function POST(request: NextRequest) {
           <h2>${internalTitle}</h2>
           <p><strong>Name:</strong> ${escapeHtml(safeName)}</p>
           <p><strong>Email:</strong> ${escapeHtml(safeEmail)}</p>
+          ${campaign ? '<p><strong>Campaign</strong> ' + campaign + '</p>' : ''}
           <p><strong>Mobile:</strong> ${escapeHtml(safePhone)}</p>
           <p><strong>Message:</strong></p>
           <p>${safeMessageHtml}</p>
