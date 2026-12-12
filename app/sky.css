@@ -260,9 +260,14 @@
   letter-spacing: -0.059em;
 }
 .sky h1 {
-  font-size: clamp(52px, 5.25vw, 77px);
-  line-height: 1.065;
-  margin: 23px 0;
+  font-size: clamp(32px, 4.2vw, 64px);
+  line-height: 1.07;
+  margin: 20px 0;
+  text-wrap: balance;
+}
+.sky h1 em {
+  display: block;
+  text-wrap: balance;
 }
 .sky em {
   color: var(--blue);
@@ -279,6 +284,39 @@
   max-width: 25em;
   color: #354966;
   line-height: 1.57;
+}
+.sky .intro .hero-benefits {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 540px;
+  gap: 8px 12px;
+  padding: 0;
+  margin-top: 18px;
+  border: 0;
+  text-align: left;
+  font-size: clamp(13px, 1.04vw, 15px);
+  font-weight: 560;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.sky .hero-benefits li {
+  align-items: baseline;
+}
+.sky .hero-benefits svg {
+  translate: 0 3px;
+}
+.sky .intro .hero-audience {
+  max-width: 55ch;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.sky .intro .buttons {
+  margin-top: 22px;
+}
+.sky .workflow-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 28px;
 }
 .sky .buttons {
   gap: 14px;
@@ -870,9 +908,6 @@ body:has(.sky dialog[open]) {
   .sky .stage {
     min-height: 625px;
   }
-  .sky h1 {
-    font-size: 5.45vw;
-  }
   .sky .art {
     width: 100%;
     font-size: 1.18vw;
@@ -1068,7 +1103,7 @@ body:has(.sky dialog[open]) {
     padding: 7px 12px;
   }
   .sky h1 {
-    font-size: clamp(36px, 10.3vw, 60px);
+    font-size: clamp(28px, 8.1vw, 50px);
     margin: 17px 0;
   }
   .sky .intro p {
@@ -1283,9 +1318,6 @@ body:has(.sky dialog[open]) {
   .sky .perks {
     font-size: 11px;
   }
-  .sky h1 {
-    font-size: 10.3vw;
-  }
   .sky .art {
     font-size: 2.8vw;
   }
@@ -1318,6 +1350,9 @@ body:has(.sky dialog[open]) {
   text-wrap: balance;
 }
 @media (max-width: 740px) {
+  .sky .intro .hero-benefits {
+    margin-inline: auto;
+  }
   .sky .hero:before {
     background: linear-gradient(165deg, #f9fcff, #bbdeff 62%, #99cfff);
   }

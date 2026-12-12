@@ -237,30 +237,45 @@ export function SkyHome() {
         <div className="wrap stage">
           <div className="intro">
             <div className="badge">
-              <Droplets aria-hidden="true" /> For water treatment businesses
+              <Droplets aria-hidden="true" /> LeadBuddie RO
             </div>
             <h1>
-              Keep RO service
-              <br />
-              <em>on schedule.</em>
+              You take care of water.
+              <em>We take care of your business.</em>
             </h1>
             <p>
-              Track your purifiers, assign service visits to technicians, and see which filter changes and
-              AMC renewals are due. Send reminders on WhatsApp.
+              Manage your RO and water treatment business in one place, from customer enquiries and
+              installations to engineer jobs, billing and AMC renewals.
             </p>
+            <ul className="hero-benefits" role="list">
+              <li>
+                <Check aria-hidden="true" /> Stay on top of service dates
+              </li>
+              <li>
+                <Check aria-hidden="true" /> Follow up on AMC renewals
+              </li>
+              <li>
+                <Check aria-hidden="true" /> Assign and track engineer jobs
+              </li>
+              <li>
+                <Check aria-hidden="true" /> Send pre-filled WhatsApp reminders
+              </li>
+            </ul>
             <div className="buttons">
               <a className="btn primary" href="https://app.leadbuddie.com">
-                Get started free <ArrowRight />
+                Start Free Trial <ArrowRight />
               </a>
-              <button className="btn light" id="tour" onClick={() => setTour(true)}>
-                <Play />
-                See the RO demo
-              </button>
+              <Link className="btn light" href="/demo">
+                Book a Free Demo
+              </Link>
             </div>
             <div className="perks">
               <Check /> 1 month free
               <Check /> No credit card required
             </div>
+            <p className="hero-audience">
+              Built for RO dealers, water purifier service centres and water treatment businesses.
+            </p>
           </div>
           <div className="art" aria-hidden="true">
             <svg className="trails" viewBox="0 0 600 540" fill="none">
@@ -363,10 +378,13 @@ export function SkyHome() {
             <Chat key={sector + '-' + step} step={industry.steps[step]} />
           </div>
         </div>
-        <div className="center">
+        <div className="workflow-links center">
           <Link id="explore" className="link" href={'/' + industry.slug}>
             Explore LeadBuddie for {industry.name.toLowerCase()} <ArrowUpRight />
           </Link>
+          <button className="link" onClick={() => setTour(true)}>
+            <Play /> See the RO walkthrough
+          </button>
         </div>
       </section>
       <section className="tint" id="voice">
