@@ -13,7 +13,7 @@ import {
   Mic,
   ClipboardCheck,
   CalendarCheck,
-  UserRoundPlus,
+  Droplets,
 } from 'lucide-react'
 import { HOMEPAGE_FAQ } from '@/lib/faq'
 
@@ -237,16 +237,16 @@ export function SkyHome() {
         <div className="wrap stage">
           <div className="intro">
             <div className="badge">
-              <span></span> Buddie is online
+              <Droplets aria-hidden="true" /> For water treatment businesses
             </div>
             <h1>
-              Meet Buddie,
+              Keep RO service
               <br />
-              <em>your AI employee.</em>
+              <em>on schedule.</em>
             </h1>
             <p>
-              LeadBuddie captures leads, follows up on WhatsApp, and helps your team stay on top of service
-              visits and renewals.
+              Track your purifiers, assign service visits to technicians, and see which filter changes and
+              AMC renewals are due. Send reminders on WhatsApp.
             </p>
             <div className="buttons">
               <a className="btn primary" href="https://app.leadbuddie.com">
@@ -254,7 +254,7 @@ export function SkyHome() {
               </a>
               <button className="btn light" id="tour" onClick={() => setTour(true)}>
                 <Play />
-                See how it works
+                See the RO demo
               </button>
             </div>
             <div className="perks">
@@ -284,9 +284,9 @@ export function SkyHome() {
             </div>
             <div className="notice lead">
               <b>
-                <UserRoundPlus />
+                <Droplets />
               </b>
-              Lead captured
+              Filter change due
             </div>
             <div className="notice follow">
               <b>
@@ -303,13 +303,13 @@ export function SkyHome() {
                   />
                 </svg>
               </b>
-              Follow-up sent
+              AMC reminder
             </div>
             <div className="notice booking">
               <b>
                 <CalendarCheck />
               </b>
-              Visit scheduled
+              Visit assigned
             </div>
             <span className="spark s1"></span>
             <span className="spark s2"></span>

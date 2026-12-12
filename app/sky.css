@@ -250,13 +250,8 @@
   gap: 10px;
   box-shadow: 0 3px 10px #295f9510;
 }
-.sky .badge span {
-  width: 9px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #13c77d;
-  box-shadow: 0 0 0 4px #13c77d1c;
-  animation: sky-pulse 2.8s infinite;
+.sky .badge svg {
+  color: var(--blue);
 }
 .sky h1,
 .sky h2,
@@ -421,11 +416,6 @@
   bottom: 12%;
   right: 17%;
   animation-delay: -1.6s;
-}
-@keyframes sky-pulse {
-  50% {
-    box-shadow: 0 0 0 6px #13c77d06;
-  }
 }
 @keyframes sky-float {
   0%,
