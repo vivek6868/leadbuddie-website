@@ -35,7 +35,7 @@ export default function TravelAgenciesPage() {
       ]} />
       <AgentVerticalPage
         eyebrow="For travel agencies & tour operators"
-        h1={<>Every enquiry arrives <span className="text-[#7cf4c5]">quote-ready.</span></>}
+        h1={<>Every enquiry arrives <span className="text-[#1258f6]">quote-ready.</span></>}
         intro="Buddie asks the traveller what you need to know — where, when, how many, what budget — and hands your team a clear request instead of another half-finished chat."
         image="/images/stories/travel-owner-ready-lead.webp"
         imageAlt="A travel agency owner reading a complete trip enquiry"

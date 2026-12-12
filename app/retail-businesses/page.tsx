@@ -35,7 +35,7 @@ export default function RetailBusinessesPage() {
       ]} />
       <AgentVerticalPage
         eyebrow="For shops, distributors & product businesses"
-        h1={<>“Do you have this?” <span className="text-[#7cf4c5]">answered properly.</span></>}
+        h1={<>“Do you have this?” <span className="text-[#1258f6]">answered properly.</span></>}
         intro="Buddie works out what the customer is actually after, finds it in your own catalogue, asks for what is missing and puts an order or quote on your team’s list."
         image="/images/stories/retail-owner-order-request.webp"
         imageAlt="A shop owner reading a complete customer order request"

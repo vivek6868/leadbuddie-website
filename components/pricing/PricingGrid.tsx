@@ -59,7 +59,7 @@ export function PricingGrid() {
                 role="tab"
                 aria-selected={vertical === id}
                 onClick={() => setVertical(id)}
-                className={`rounded-full px-5 py-2 transition-all ${vertical === id ? 'bg-brand text-white shadow-[0_8px_24px_rgba(37,211,102,0.35)]' : 'text-text-secondary'}`}
+                className={`rounded-full px-5 py-2 transition-all ${vertical === id ? 'bg-brand text-white shadow-[0_8px_24px_rgba(18,88,246,0.35)]' : 'text-text-secondary'}`}
               >
                 {label}
               </button>
@@ -87,7 +87,7 @@ export function PricingGrid() {
                 <Card
                   key={plan.id}
                   className={`relative ${
-                    plan.highlighted ? 'border-brand border-2 shadow-[0_22px_80px_rgba(37,211,102,0.22)]' : ''
+                    plan.highlighted ? 'border-brand border-2 shadow-[0_22px_80px_rgba(18,88,246,0.22)]' : ''
                   }`}
                   hover
                 >

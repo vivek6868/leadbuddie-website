@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function NotFound() {
   return (
-    <Section className="pt-40 pb-32">
+    <Section className="cloud-hero pt-40 pb-32">
       <div className="mx-auto max-w-xl text-center">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary-400">
           404 — page not found

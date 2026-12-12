@@ -65,8 +65,8 @@ function cityVisuals(lang: 'en' | 'ta', place: string): RoVisualCopy {
 function SignupLink({ href, children, tone = 'solid' }: { href: string; children: React.ReactNode; tone?: 'solid' | 'dark' }) {
   const className =
     tone === 'solid'
-      ? 'inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] shadow-[0_18px_46px_rgba(71,235,173,0.24)] transition hover:-translate-y-0.5 hover:bg-[#8af7cd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#67f3bd] sm:w-auto'
-      : 'inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-sm font-extrabold text-[#06271f] transition hover:bg-[#e7fff5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto'
+      ? 'inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_18px_46px_rgba(18,88,246,0.24)] transition hover:-translate-y-0.5 hover:bg-[#1048de] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#86caff] sm:w-auto'
+      : 'inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-sm font-extrabold text-[#0b2046] transition hover:bg-[#e7fff5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto'
   return (
     <a href={href} className={className}>
       {children}
@@ -106,26 +106,16 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#061722] px-4 pb-16 pt-28 text-white sm:px-6 md:pb-24 md:pt-36 lg:px-8">
-        <Image
-          src="/images/brand/water-operations-hero-v1.jpg"
-          alt="An RO service team reviewing customer work in the office"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[70%_center]"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#061722_0%,rgba(6,23,34,0.96)_38%,rgba(6,23,34,0.72)_68%,rgba(6,23,34,0.45)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,23,34,0.2)_0%,#061722_92%)]" />
+      <section className="cloud-hero ro-hero relative isolate overflow-hidden bg-white px-4 pb-16 pt-28 text-text-primary sm:px-6 md:pb-24 md:pt-36 lg:px-8">
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm font-extrabold tracking-[0.04em] text-[#9af3c1]">LeadBuddie RO</p>
+              <p className="text-sm font-extrabold tracking-[0.04em] text-brand">LeadBuddie RO</p>
               <nav aria-label={chrome.language} className="flex flex-wrap gap-2">
                 {locales.map((locale) => {
                   const className = locale.current
-                    ? 'rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#06271f]'
-                    : 'rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-slate-200 transition hover:border-white/40 hover:text-white'
+                    ? 'rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#0b2046]'
+                    : 'rounded-full border border-blue-100 px-3 py-1 text-xs font-bold text-slate-600 transition hover:border-blue-100 hover:text-brand'
                   return locale.current ? (
                     <span key={locale.href} lang={locale.hrefLang} aria-current="page" className={className}>
                       {locale.label}
@@ -138,44 +128,44 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
                 })}
               </nav>
             </div>
-            <p className="mt-4 text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{copy.eyebrow}</p>
-            <h1 className="mt-4 font-heading text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.4rem]">
+            <p className="mt-4 text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-600">{copy.eyebrow}</p>
+            <h1 className="mt-4 font-heading text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-text-primary sm:text-5xl lg:text-[3.4rem]">
               {copy.h1}
             </h1>
-            <p className="mt-4 text-sm font-extrabold text-[#9af3c1]">{chrome.priceLine}</p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">{copy.lede}</p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400">{copy.intro}</p>
+            <p className="mt-4 text-sm font-extrabold text-brand">{chrome.priceLine}</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">{copy.lede}</p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">{copy.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <SignupLink href={signupHref}>{chrome.cta}</SignupLink>
               <Link
                 href={RO_PRICING_PATH}
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/[0.07] px-5 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/[0.13] sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full border border-blue-100 bg-white/80 px-5 py-3.5 text-sm font-bold text-text-primary backdrop-blur sm:w-auto transition hover:bg-white/80 sm:w-auto"
               >
                 {chrome.plans}
               </Link>
               <Link
                 href={parentPath}
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/[0.07] px-5 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/[0.13] sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full border border-blue-100 bg-white/80 px-5 py-3.5 text-sm font-bold text-text-primary backdrop-blur sm:w-auto transition hover:bg-white/80 sm:w-auto"
               >
                 {chrome.parent}
               </Link>
             </div>
-            <ul className="mt-6 space-y-2 text-sm font-semibold text-slate-300">
+            <ul className="mt-6 space-y-2 text-sm font-semibold text-slate-600">
               {copy.trust.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#67f3bd]" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <CustomerListMock copy={visuals} tone="dark" people={people} />
+          <CustomerListMock copy={visuals} tone="light" people={people} />
         </div>
       </section>
 
       <section id="local" className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">{copy.localEyebrow}</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1258f6]">{copy.localEyebrow}</p>
           <h2 className="mt-4 max-w-3xl font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-5xl">
             {copy.localTitle}
           </h2>
@@ -195,9 +185,9 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
         </div>
       </section>
 
-      <section className="bg-[#eaf3f0] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="bg-[#eef6ff] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">{copy.audienceEyebrow}</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1258f6]">{copy.audienceEyebrow}</p>
           <div className="mt-4 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <h2 className="font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-5xl">
               {copy.audienceTitle}
@@ -217,7 +207,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
 
       <section id="capabilities" className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">{copy.capabilityEyebrow}</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1258f6]">{copy.capabilityEyebrow}</p>
           <h2 className="mt-4 max-w-3xl font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-5xl">
             {copy.capabilityTitle}
           </h2>
@@ -228,7 +218,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
               const Icon = ICONS[item.id]
               return (
                 <article key={item.id} className="rounded-[24px] border border-slate-200 bg-white p-5">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#e9faf3] text-[#087c5a]">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#e9f3ff] text-[#1258f6]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 text-base font-extrabold leading-snug text-slate-950">{item.title}</h3>
@@ -244,15 +234,15 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
         </div>
       </section>
 
-      <section id="engineer-app" className="scroll-mt-24 bg-[#06271f] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24">
+      <section id="engineer-app" className="scroll-mt-24 bg-[#0b2046] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9af3c1]">LeadBuddie Engineer</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#a6cfff]">LeadBuddie Engineer</p>
             <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
               {copy.engineerTitle}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">{copy.engineerLede}</p>
-            <p className="mt-4 text-sm font-semibold text-[#9af3c1]">{chrome.engineerFoot}</p>
+            <p className="mt-4 text-sm font-semibold text-[#a6cfff]">{chrome.engineerFoot}</p>
           </div>
           <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <figure className="min-w-0">
@@ -274,7 +264,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
                   const Icon = [Smartphone, ClipboardCheck, Check][index] ?? Smartphone
                   return (
                     <li key={point.title} className="flex gap-4 rounded-[24px] border border-white/10 bg-white/[0.05] p-5">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#67f3bd] text-[#06271f]">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
@@ -301,12 +291,12 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">{copy.manualLede}</p>
           <div className="mt-10 grid gap-4 lg:grid-cols-2">
-            <article className="rounded-[28px] border border-[#bcebd8] bg-[#e9faf3] p-6 sm:p-8">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#087c5a]">{chrome.manualKicker}</p>
+            <article className="rounded-[28px] border border-[#c8dfff] bg-[#e9f3ff] p-6 sm:p-8">
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#1258f6]">{chrome.manualKicker}</p>
               <ul className="mt-6 space-y-3 text-sm font-semibold text-slate-700">
                 {chrome.manualPoints.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#087c5a]" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1258f6]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -323,17 +313,17 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
         </div>
       </section>
 
-      <section className="bg-[#061722] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24">
+      <section className="bg-[#091b3e] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9af3c1]">{copy.dayEyebrow}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#a6cfff]">{copy.dayEyebrow}</p>
             <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">{copy.dayTitle}</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300">{copy.dayLede}</p>
           </div>
           <ol className="space-y-3">
             {copy.day.map((step, index) => (
               <li key={step.title} className="flex gap-4 rounded-[22px] border border-white/10 bg-white/[0.05] p-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#67f3bd] text-xs font-extrabold text-[#06271f]">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-xs font-extrabold text-white">
                   {index + 1}
                 </span>
                 <div>
@@ -348,7 +338,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
 
       <section id="pricing" className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#087c5a]">LeadBuddie RO</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#1258f6]">LeadBuddie RO</p>
           <h2 className="mt-4 max-w-3xl font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-5xl">
             {copy.pricingTitle}
           </h2>
@@ -364,34 +354,34 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">{chrome.excelNote}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <SignupLink href={signupHref}>{chrome.cta}</SignupLink>
-            <Link href={RO_PRICING_PATH} className="inline-flex items-center text-sm font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
+            <Link href={RO_PRICING_PATH} className="inline-flex items-center text-sm font-extrabold text-[#1258f6] underline-offset-2 hover:underline">
               {chrome.pricing}
             </Link>
           </div>
         </div>
       </section>
 
-      <section id="cities" className="scroll-mt-24 bg-[#eaf3f0] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section id="cities" className="scroll-mt-24 bg-[#eef6ff] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="font-heading text-3xl font-extrabold tracking-[-0.04em] text-slate-950 sm:text-4xl">{alsoLabel}</h2>
           <ul className="mt-6 flex flex-wrap gap-3">
             <li>
-              <Link href={parentPath} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#087c5a] hover:text-[#087c5a]">
+              <Link href={parentPath} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#1258f6] hover:text-[#1258f6]">
                 {chrome.parent}
               </Link>
             </li>
             <li>
-              <Link href={RO_PRICING_PATH} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#087c5a] hover:text-[#087c5a]">
+              <Link href={RO_PRICING_PATH} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#1258f6] hover:text-[#1258f6]">
                 {chrome.pricing}
               </Link>
             </li>
             <li>
-              <Link href={RO_AMC_PATH} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#087c5a] hover:text-[#087c5a]">
+              <Link href={RO_AMC_PATH} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#1258f6] hover:text-[#1258f6]">
                 {chrome.amcGuide}
               </Link>
             </li>
             <li>
-              <Link href={RO_DUE_PATH} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#087c5a] hover:text-[#087c5a]">
+              <Link href={RO_DUE_PATH} className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#1258f6] hover:text-[#1258f6]">
                 {chrome.dueGuide}
               </Link>
             </li>
@@ -403,7 +393,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
               <ul className="mt-5 flex flex-wrap gap-3">
                 {nearby.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="inline-flex rounded-full bg-[#06271f] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#087c5a]">
+                    <Link href={link.href} className="inline-flex rounded-full bg-[#0b2046] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#1258f6]">
                       {link.label}
                     </Link>
                   </li>
@@ -421,7 +411,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
           </h2>
           <p className="mt-3 text-center text-sm text-slate-600">
             {copy.faqLede}{' '}
-            <a className="font-bold text-[#087c5a] underline-offset-2 hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>
+            <a className="font-bold text-[#1258f6] underline-offset-2 hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>
               {chrome.support}
             </a>
           </p>
@@ -432,7 +422,7 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
       </section>
 
       <section className="px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#092331] px-6 py-14 text-center text-white sm:px-12 sm:py-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#0a214b] px-6 py-14 text-center text-white sm:px-12 sm:py-16">
           <h2 className="mx-auto max-w-3xl font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
             {copy.finalTitle}
           </h2>

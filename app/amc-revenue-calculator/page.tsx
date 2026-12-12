@@ -61,22 +61,22 @@ export default function AmcRevenueCalculatorPage() {
         ]}
       />
 
-      <section className="relative overflow-hidden bg-[#061722] px-4 pb-14 pt-28 text-white sm:px-6 md:pb-20 md:pt-36 lg:px-8">
+      <section className="cloud-hero relative overflow-hidden bg-white px-4 pb-14 pt-28 text-text-primary sm:px-6 md:pb-20 md:pt-36 lg:px-8">
         <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:54px_54px]" />
-        <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#25d366]/20 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#1258f6]/20 blur-[100px]" />
         <div className="relative mx-auto max-w-3xl text-center">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8bf0aa]">Free tool for RO owners</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand">Free tool for RO owners</p>
           <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-6xl">
             See what missed AMC renewals cost
           </h1>
           {/* Tamil label for Vivek to check. English is the page copy. */}
-          <p lang="ta" className="mt-4 text-sm font-semibold text-[#9af3c1]">
+          <p lang="ta" className="mt-4 text-sm font-semibold text-brand">
             AMC வருவாய் கணிப்பான்
           </p>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Enter how many AMC customers you have, what one AMC is worth, and how many renewals you miss in a month. The result is the revenue those misses cost, and the revenue a reminder is aimed at.
           </p>
-          <p className="mx-auto mt-4 max-w-2xl text-sm font-semibold text-slate-400">
+          <p className="mx-auto mt-4 max-w-2xl text-sm font-semibold text-slate-600">
             Every figure is an estimate from the numbers you enter. This page does not use an industry average.
           </p>
         </div>

@@ -44,7 +44,7 @@ export function DemoModalProvider({ children }: { children: ReactNode }) {
       if (!target) return
 
       const anchor = target.closest('a')
-      if (!anchor) return
+      if (!anchor || anchor.hasAttribute('data-video-guide')) return
       if (anchor.target === '_blank') return
 
       const href = anchor.getAttribute('href') || ''

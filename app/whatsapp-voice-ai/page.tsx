@@ -73,14 +73,14 @@ export default function WhatsAppVoiceAiPage() {
 
       <section className="px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#168a42]">How it works</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1258f6]">How it works</p>
           <h2 className="mt-4 max-w-2xl font-heading text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] text-slate-950 sm:text-5xl">
             From voice note to a request your team can act on.
           </h2>
           <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, i) => (
               <li key={step.title} className="rounded-[24px] border border-slate-200 bg-white p-5">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#25d366] text-sm font-extrabold text-[#082315]">{i + 1}</span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-sm font-extrabold text-white">{i + 1}</span>
                 <h3 className="mt-6 text-base font-bold tracking-[-0.025em] text-slate-950">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.copy}</p>
               </li>
@@ -89,10 +89,10 @@ export default function WhatsAppVoiceAiPage() {
         </div>
       </section>
 
-      <section className="bg-[#eef4ef] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section className="bg-[#f1f7ff] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#168a42]">Who it’s for</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1258f6]">Who it’s for</p>
             <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] text-slate-950 sm:text-5xl">
               Built for customers who would rather talk than type.
             </h2>
@@ -103,7 +103,7 @@ export default function WhatsAppVoiceAiPage() {
           <ul className="space-y-3">
             {FOR_WHO.map((line) => (
               <li key={line} className="flex items-start gap-3 rounded-2xl bg-white px-4 py-3.5 text-sm font-semibold text-slate-800 shadow-sm">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#25d366] text-[#092015]"><Check className="h-3 w-3 stroke-[3]" /></span>
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><Check className="h-3 w-3 stroke-[3]" /></span>
                 {line}
               </li>
             ))}
@@ -116,7 +116,7 @@ export default function WhatsAppVoiceAiPage() {
           <h2 className="text-center font-heading text-4xl font-extrabold tracking-[-0.05em] text-slate-950">Buddie Voice questions</h2>
           <div className="mt-10"><FAQAccordion items={VOICE_FAQ} /></div>
           <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="https://app.leadbuddie.com" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-bold text-[#082315] shadow-[0_14px_34px_rgba(37,211,102,0.24)] transition hover:-translate-y-0.5 hover:bg-[#65ed94]">
+            <a href="https://app.leadbuddie.com" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-bold text-white shadow-[0_14px_34px_rgba(18,88,246,0.24)] transition hover:-translate-y-0.5 hover:bg-[#1048de]">
               Start free <ArrowRight className="h-4 w-4" />
             </a>
             <Link href="/pricing" className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-100">
@@ -125,8 +125,8 @@ export default function WhatsAppVoiceAiPage() {
           </div>
           <CustomerDataTrust className="mt-6" />
           <p className="mt-6 text-center text-sm text-slate-500">
-            Related: <Link href="/ai-employee" className="font-semibold text-[#168a42] hover:underline">AI employee for WhatsApp</Link> ·{' '}
-            <Link href="/features" className="font-semibold text-[#168a42] hover:underline">All features</Link>
+            Related: <Link href="/ai-employee" className="font-semibold text-[#1258f6] hover:underline">AI employee for WhatsApp</Link> ·{' '}
+            <Link href="/features" className="font-semibold text-[#1258f6] hover:underline">All features</Link>
           </p>
         </div>
       </section>

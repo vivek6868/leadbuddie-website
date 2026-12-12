@@ -20,24 +20,24 @@ function formatUpdated(iso: string) {
 export function RoGuide({ guide }: { guide: RoGuideContent }) {
   return (
     <>
-      <section className="bg-[#061722] px-4 pb-14 pt-28 text-white sm:px-6 md:pt-36 lg:px-8">
+      <section className="cloud-hero ro-hero bg-white px-4 pb-14 pt-28 text-text-primary sm:px-6 md:pt-36 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9af3c1]">{guide.eyebrow}</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand">{guide.eyebrow}</p>
           <h1 className="mt-4 font-heading text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
             {guide.title}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">{guide.description}</p>
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{guide.description}</p>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
             LeadBuddie · {formatUpdated(guide.updated || RO_UPDATED)}
           </p>
           <a
             href={APP_URL}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] sm:w-auto"
+            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white sm:w-auto"
           >
             Sign up and upload your Excel
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <CustomerDataTrust tone="dark" className="mt-6" />
+          <CustomerDataTrust compact className="mt-6" />
         </div>
       </section>
 
@@ -61,7 +61,7 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
             {guide.path === RO_EXCEL_PATH ? (
               <>
                 <CustomerListMock copy={visualsEn} />
-                <div className="rounded-[24px] bg-[#06271f] p-4 sm:p-5">
+                <div className="rounded-[24px] bg-[#0b2046] p-4 sm:p-5">
                   <ExcelUploadMock copy={visualsEn} />
                 </div>
               </>
@@ -94,7 +94,7 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
               }
               if (block.type === 'callout') {
                 return (
-                  <aside key={index} className="rounded-[24px] border border-[#bcebd8] bg-[#e9faf3] p-5">
+                  <aside key={index} className="rounded-[24px] border border-[#c8dfff] bg-[#e9f3ff] p-5">
                     <p className="text-sm font-extrabold text-[#0b3c31]">{block.title}</p>
                     <p className="mt-2 text-sm leading-relaxed text-[#24584a]">{block.text}</p>
                   </aside>
@@ -106,7 +106,7 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
                     <a
                       href={RO_TEMPLATE_XLSX}
                       download
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#06271f] px-5 py-3 text-sm font-extrabold text-white"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0b2046] px-5 py-3 text-sm font-extrabold text-white"
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
                       Download Excel
@@ -159,18 +159,18 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
             <FAQAccordion items={guide.faq} reveal={false} />
           </div>
 
-          <div className="mt-12 rounded-[28px] bg-[#06271f] p-6 text-white sm:p-8">
+          <div className="mt-12 rounded-[28px] bg-[#0b2046] p-6 text-white sm:p-8">
             <h2 className="font-heading text-2xl font-extrabold tracking-[-0.04em]">Start with the customer file you have.</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               Every new signup gets 1 month of Growth free. Starts from ₹999.{' '}
-              <Link href={RO_PRICING_PATH} className="font-bold text-[#9af3c1] underline underline-offset-2">
+              <Link href={RO_PRICING_PATH} className="font-bold text-[#a6cfff] underline underline-offset-2">
                 Compare monthly prices
               </Link>
               .
             </p>
             <a
               href={APP_URL}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] sm:w-auto"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white sm:w-auto"
             >
               Sign up and upload your Excel
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#087c5a] hover:text-[#087c5a]"
+                    className="inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#1258f6] hover:text-[#1258f6]"
                   >
                     {item.label}
                   </Link>

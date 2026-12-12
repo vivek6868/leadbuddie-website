@@ -19,7 +19,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
-      <Section className="bg-bg-primary pb-16 pt-24 md:pb-24 md:pt-32">
+      <Section className="cloud-page bg-bg-primary pb-16 pt-24 md:pb-24 md:pt-32">
         <div className="mx-auto max-w-4xl">
           <header className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-hover">Built in India</p><h1 className="mt-4 font-heading text-4xl font-bold text-text-primary md:text-5xl">About LeadBuddie</h1><p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">Software for Indian teams that run sales, service and customer follow-ups on WhatsApp.</p></header>
           <div className="mt-12 space-y-6">

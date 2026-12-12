@@ -80,21 +80,21 @@ export default function LeadbuddieRoPricingPage() {
         ]}
       />
 
-      <section className="bg-[#061722] px-4 pb-14 pt-28 text-white sm:px-6 md:pt-36 lg:px-8">
+      <section className="cloud-hero bg-white px-4 pb-14 pt-28 text-text-primary sm:px-6 md:pt-36 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <p className="text-sm font-extrabold text-[#9af3c1]">LeadBuddie RO</p>
+          <p className="text-sm font-extrabold text-brand">LeadBuddie RO</p>
           <h1 className="mt-4 font-heading text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
             LeadBuddie RO pricing
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">{DESCRIPTION}</p>
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{DESCRIPTION}</p>
           <a
             href={APP_URL}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] sm:w-auto"
+            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white sm:w-auto"
           >
             Sign up and upload your Excel
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <CustomerDataTrust tone="dark" className="mt-6" />
+          <CustomerDataTrust compact className="mt-6" />
         </div>
       </section>
 
@@ -123,7 +123,7 @@ export default function LeadbuddieRoPricingPage() {
               return (
                 <article
                   key={plan.name}
-                  className={`flex flex-col rounded-[28px] border p-6 sm:p-8 ${isGrowth ? 'border-[#087c5a] bg-[#06271f] text-white' : 'border-slate-200 bg-white text-slate-950'}`}
+                  className={`flex flex-col rounded-[28px] border p-6 sm:p-8 ${isGrowth ? 'border-[#1258f6] bg-[#0b2046] text-white' : 'border-slate-200 bg-white text-slate-950'}`}
                 >
                   <h2 className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{plan.name}</h2>
                   <dl className="mt-5 space-y-4 text-sm">
@@ -134,13 +134,13 @@ export default function LeadbuddieRoPricingPage() {
                       </dd>
                     </div>
                   </dl>
-                  <p className={`mt-5 border-t pt-5 text-sm font-bold ${isGrowth ? 'border-white/20 text-[#9af3c1]' : 'border-slate-200 text-[#087c5a]'}`}>
+                  <p className={`mt-5 border-t pt-5 text-sm font-bold ${isGrowth ? 'border-white/20 text-[#a6cfff]' : 'border-slate-200 text-[#1258f6]'}`}>
                     {roReminderAllowance(plan.reminders)}
                   </p>
                   <ul className="mt-4 space-y-2 text-sm">
                     {plan.features.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isGrowth ? 'text-[#67f3bd]' : 'text-[#087c5a]'}`} aria-hidden="true" />
+                        <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isGrowth ? 'text-[#86caff]' : 'text-[#1258f6]'}`} aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -148,7 +148,7 @@ export default function LeadbuddieRoPricingPage() {
                   <div className="mt-auto pt-7">
                     <a
                       href={APP_URL}
-                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-extrabold ${isGrowth ? 'bg-[#67f3bd] text-[#06271f]' : 'border border-slate-300 text-slate-900'}`}
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-extrabold ${isGrowth ? 'bg-brand text-white' : 'border border-slate-300 text-slate-900'}`}
                     >
                       Get started with {plan.name}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -165,7 +165,7 @@ export default function LeadbuddieRoPricingPage() {
             Service Due and AMC Renewals reminders share a monthly allowance. Each WhatsApp reminder opens pre-filled, and the owner taps send. WhatsApp message charges may apply separately through your Meta account.
           </p>
           <p className="mt-6 text-sm text-slate-600">
-            Support: <a className="font-bold text-[#087c5a]" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+            Support: <a className="font-bold text-[#1258f6]" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           </p>
 
           <h2 className="mt-14 font-heading text-2xl font-extrabold tracking-[-0.04em] text-slate-950">Questions</h2>
@@ -174,7 +174,7 @@ export default function LeadbuddieRoPricingPage() {
           </div>
 
           <p className="mt-10 text-sm text-slate-600">
-            <Link href={RO_PATH} className="font-extrabold text-[#087c5a] underline-offset-2 hover:underline">
+            <Link href={RO_PATH} className="font-extrabold text-[#1258f6] underline-offset-2 hover:underline">
               Back to LeadBuddie RO
             </Link>
           </p>

@@ -42,7 +42,7 @@ function Chrome({ title, sample, children }: { title: string; sample: string; ch
     <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)]">
       <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
         <p className="text-sm font-extrabold text-slate-950">{title}</p>
-        <span className="shrink-0 rounded-full bg-[#e9faf3] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#087c5a]">
+        <span className="shrink-0 rounded-full bg-[#e9f3ff] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1258f6]">
           {sample}
         </span>
       </div>
@@ -69,7 +69,7 @@ export function CustomerListMock({
             <li key={person.name} className="border-t border-slate-100 px-4 py-3 first:border-t-0">
               <p className="text-sm font-extrabold text-slate-950">{person.name}</p>
               <p className="mt-0.5 text-xs text-slate-500">{person.area} · {person.model}</p>
-              <p className="mt-1 text-xs font-semibold text-[#087c5a]">{v.due} · {person.due}</p>
+              <p className="mt-1 text-xs font-semibold text-[#1258f6]">{v.due} · {person.due}</p>
             </li>
           ))}
         </ul>
@@ -93,7 +93,7 @@ export function ServiceDueMock({ copy, people }: { copy: RoVisualCopy; people?: 
                   <p className="mt-0.5 text-xs text-slate-500">{person.area}</p>
                   <p className="mt-1 text-xs font-semibold text-slate-700">{person.due}</p>
                 </div>
-                <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-extrabold ${open ? 'bg-amber-50 text-amber-800' : 'bg-[#e9faf3] text-[#087c5a]'}`}>
+                <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-extrabold ${open ? 'bg-amber-50 text-amber-800' : 'bg-[#e9f3ff] text-[#1258f6]'}`}>
                   {open ? v.request : v.upcoming}
                 </span>
               </li>
@@ -120,7 +120,7 @@ export function JobCardMock({
     <Figure caption={v.caption} alt={v.alt} tone={tone}>
       <Chrome title={v.title} sample={copy.sample}>
         <div className="space-y-3 px-4 py-4">
-          <p className="text-xs font-extrabold text-[#087c5a]">{v.assigned}</p>
+          <p className="text-xs font-extrabold text-[#1258f6]">{v.assigned}</p>
           <div>
             <p className="text-base font-extrabold text-slate-950">{person.name}</p>
             <p className="mt-1 text-xs text-slate-500">{person.address ?? `${v.address}, Coimbatore`}</p>
@@ -148,7 +148,7 @@ export function AmcListMock({ copy, people }: { copy: RoVisualCopy; people?: rea
                 <p className="mt-0.5 text-xs text-slate-500">{person.area}</p>
                 <p className="mt-1 text-xs font-semibold text-slate-700">{v.ends} {person.amcEnd} · {person.amount}</p>
               </div>
-              <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-extrabold ${person.renewal ? 'bg-amber-50 text-amber-800' : 'bg-[#e9faf3] text-[#087c5a]'}`}>
+              <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-extrabold ${person.renewal ? 'bg-amber-50 text-amber-800' : 'bg-[#e9f3ff] text-[#1258f6]'}`}>
                 {person.renewal ? v.renewal : v.active}
               </span>
             </li>
@@ -174,7 +174,7 @@ export function EngineerPhoneMock({
     <Figure caption={v.caption} alt={v.alt} tone={tone}>
       <div className="mx-auto w-full max-w-[280px] rounded-[36px] border-[8px] border-[#0b3c31] bg-[#071d2a] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
         <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-white/15" />
-        <p className="px-1 text-[11px] font-extrabold text-[#9af3c1]">LeadBuddie Engineer</p>
+        <p className="px-1 text-[11px] font-extrabold text-[#a6cfff]">LeadBuddie Engineer</p>
         <p className="mt-3 px-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">{v.jobs}</p>
         <ul className="mt-2 space-y-2">
           {list.slice(0, 2).map((person) => (
@@ -184,11 +184,11 @@ export function EngineerPhoneMock({
             </li>
           ))}
         </ul>
-        <div className="mt-3 rounded-2xl border border-[#67f3bd]/30 bg-[#0d3029] p-3">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#9af3c1]">{v.card}</p>
+        <div className="mt-3 rounded-2xl border border-[#86caff]/30 bg-[#0d3029] p-3">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#a6cfff]">{v.card}</p>
           <p className="mt-1 text-xs font-extrabold text-white">{list[0].name}</p>
           <p className="mt-0.5 text-[10px] text-slate-300">{list[0].model}</p>
-          <p className="mt-2 rounded-full bg-[#67f3bd] py-2 text-center text-[11px] font-extrabold text-[#06271f]">{v.complete}</p>
+          <p className="mt-2 rounded-full bg-brand py-2 text-center text-[11px] font-extrabold text-white">{v.complete}</p>
         </div>
       </div>
     </Figure>
@@ -204,11 +204,11 @@ export function ExcelUploadMock({ copy }: { copy: RoVisualCopy }) {
         {steps.map((step, index) => (
           <div key={step} className="contents">
             <div className="rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-4 text-center">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#9af3c1]">0{index + 1}</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#a6cfff]">0{index + 1}</p>
               <p className="mt-1 text-sm font-extrabold text-white">{step}</p>
             </div>
             {index < steps.length - 1 ? (
-              <span className="hidden text-center text-lg font-bold text-[#67f3bd] sm:block" aria-hidden="true">→</span>
+              <span className="hidden text-center text-lg font-bold text-[#86caff] sm:block" aria-hidden="true">→</span>
             ) : null}
           </div>
         ))}

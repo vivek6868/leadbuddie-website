@@ -184,7 +184,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <div lang={hi ? 'hi' : ta ? 'ta' : undefined} className={hi ? 'blog-hi' : ta ? `${tamilFont.className} blog-ta` : undefined}>
       {/* ============ ARTICLE HERO ============ */}
-      <header className="relative overflow-hidden bg-ink pt-24 pb-12 md:pt-32 md:pb-16">
+      <header className="cloud-hero relative overflow-hidden bg-ink pt-24 pb-12 md:pt-32 md:pb-16">
         <div className="pointer-events-none absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-ink via-ink-800 to-ink-900" />
           <div className="absolute -top-20 right-0 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
@@ -197,7 +197,7 @@ export default async function BlogPostPage({ params }: Props) {
 
             <Link
               href="/blog"
-              className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
+              className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-brand"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {hi ? 'ब्लॉग पर वापस' : ta ? 'வலைப்பதிவுக்குத் திரும்பு' : 'Back to blog'}

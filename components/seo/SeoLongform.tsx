@@ -16,7 +16,7 @@ function RichText({ text }: { text: string }) {
     if (index > last) parts.push(text.slice(last, index))
     const label = match[1]
     const href = match[2]
-    const className = 'font-bold text-[#087c5a] underline underline-offset-2'
+    const className = 'font-bold text-[#1258f6] underline underline-offset-2'
     if (href.startsWith('https://') || href.startsWith('http://')) {
       parts.push(
         <a key={key++} href={href} className={className} rel="noopener noreferrer" target="_blank">
@@ -69,7 +69,7 @@ function Block({ block }: { block: SeoBlock }) {
   }
   if (block.type === 'callout') {
     return (
-      <aside className="rounded-[24px] border border-[#bcebd8] bg-[#e9faf3] p-5">
+      <aside className="rounded-[24px] border border-[#c8dfff] bg-[#e9f3ff] p-5">
         <p className="text-sm font-extrabold text-[#0b3c31]">{block.title}</p>
         <p className="mt-2 text-sm leading-relaxed text-[#24584a]">
           <RichText text={block.text} />
@@ -129,7 +129,7 @@ function Block({ block }: { block: SeoBlock }) {
             {item.external ? (
               <a
                 href={item.href}
-                className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#087c5a]"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#1258f6]"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -137,7 +137,7 @@ function Block({ block }: { block: SeoBlock }) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : (
-              <Link href={item.href} className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#087c5a]">
+              <Link href={item.href} className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#1258f6]">
                 {item.label}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -153,7 +153,7 @@ function Block({ block }: { block: SeoBlock }) {
       <ul className="mt-3 list-disc space-y-2 pl-5">
         {block.items.map((item) => (
           <li key={item.href}>
-            <a href={item.href} className="font-semibold text-[#087c5a] underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+            <a href={item.href} className="font-semibold text-[#1258f6] underline underline-offset-2" rel="noopener noreferrer" target="_blank">
               {item.label}
             </a>
           </li>
@@ -166,15 +166,15 @@ function Block({ block }: { block: SeoBlock }) {
 export function SeoLongform({ page }: { page: SeoPageContent }) {
   return (
     <>
-      <section className="bg-[#061722] px-4 pb-14 pt-28 text-white sm:px-6 md:pt-36 lg:px-8">
+      <section className="cloud-hero bg-white px-4 pb-14 pt-28 text-text-primary sm:px-6 md:pt-36 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9af3c1]">{page.eyebrow}</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand">{page.eyebrow}</p>
           {page.alternate ? (
             <p className="mt-4">
               <Link
                 href={page.alternate.href}
                 hrefLang={page.alternate.hrefLang}
-                className="text-sm font-bold text-[#9af3c1] underline underline-offset-2"
+                className="text-sm font-bold text-brand underline underline-offset-2"
               >
                 {page.alternate.label}
               </Link>
@@ -183,10 +183,10 @@ export function SeoLongform({ page }: { page: SeoPageContent }) {
           <h1 className="mt-4 font-heading text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
             {page.h1}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">{page.lede}</p>
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{page.lede}</p>
           <a
             href={APP_URL}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
           >
             {page.cta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -214,18 +214,18 @@ export function SeoLongform({ page }: { page: SeoPageContent }) {
             <FAQAccordion items={page.faq} reveal={false} />
           </div>
 
-          <div className="mt-12 rounded-[28px] bg-[#06271f] p-6 text-white sm:p-8">
+          <div className="mt-12 rounded-[28px] bg-[#0b2046] p-6 text-white sm:p-8">
             <h2 className="font-heading text-2xl font-extrabold tracking-[-0.04em]">{page.ctaTitle}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               {page.ctaBody}{' '}
-              <Link href={RO_PRICING_PATH} className="font-bold text-[#9af3c1] underline underline-offset-2">
+              <Link href={RO_PRICING_PATH} className="font-bold text-[#a6cfff] underline underline-offset-2">
                 {page.pricingLabel}
               </Link>
               .
             </p>
             <a
               href={APP_URL}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#67f3bd] px-5 py-3.5 text-sm font-extrabold text-[#06271f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
             >
               {page.cta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -239,7 +239,7 @@ export function SeoLongform({ page }: { page: SeoPageContent }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#087c5a] hover:text-[#087c5a]"
+                    className="inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#1258f6] hover:text-[#1258f6]"
                   >
                     {item.label}
                   </Link>

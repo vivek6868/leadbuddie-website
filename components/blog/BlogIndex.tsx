@@ -28,7 +28,7 @@ export function BlogIndex({ category }: { category?: BlogCategory }) {
   return (
     <>
       {/* ============ HERO ============ */}
-      <section className="relative overflow-hidden bg-bg-primary px-4 pt-28 pb-16 sm:px-6 lg:px-8 md:pt-36 md:pb-24">
+      <section className="cloud-hero relative overflow-hidden bg-bg-primary px-4 pt-28 pb-16 sm:px-6 lg:px-8 md:pt-36 md:pb-24">
         <div className="pointer-events-none absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-bg-primary via-bg-secondary to-bg-primary" />
           <div className="absolute -top-20 right-0 h-80 w-80 rounded-full bg-brand/10 blur-3xl animate-pulse-slow" />
@@ -54,7 +54,7 @@ export function BlogIndex({ category }: { category?: BlogCategory }) {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm animate-fade-in-up delay-700">
             <Link
               href="/blog/rss.xml"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-card px-3 py-1.5 text-text-secondary transition-all hover:bg-bg-elevated hover:text-text-primary shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-card px-3 py-1.5 text-text-secondary transition-all hover:bg-bg-elevated hover:text-brand shadow-sm"
             >
               <Rss className="h-3.5 w-3.5 text-text-muted" />
               RSS feed

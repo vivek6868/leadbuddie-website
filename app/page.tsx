@@ -1,4 +1,4 @@
-import { PremiumHome } from '@/components/home/PremiumHome'
+import { SkyHome } from '@/components/home/SkyHome'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { softwareApplicationSchema, faqSchema, pageMetadata } from '@/lib/seo'
 import { HOMEPAGE_FAQ } from '@/lib/faq'
@@ -16,7 +16,7 @@ export default function HomePage() {
     <>
       <JsonLd data={[softwareApplicationSchema(), faqSchema(HOMEPAGE_FAQ)]} />
 
-      <PremiumHome />
+      <SkyHome />
     </>
   )
 }

@@ -43,7 +43,7 @@ export function NicheLanding({
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-36 lg:px-8 bg-bg-primary">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(37,211,102,0.05),transparent_45%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(18,88,246,0.05),transparent_45%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg-primary" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
@@ -78,20 +78,20 @@ export function NicheLanding({
           </ul>
           </div>
 
-          <div className="relative rounded-[30px] border border-slate-200 bg-[#092331] p-4 text-white shadow-[0_34px_90px_rgba(15,59,49,0.18)] sm:p-6">
+          <div className="relative rounded-[30px] border border-slate-200 bg-[#0a214b] p-4 text-white shadow-[0_34px_90px_rgba(15,59,49,0.18)] sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8af7cd]">With Buddie</p><p className="mt-1 text-base font-extrabold">How one enquiry goes</p></div>
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#67f3bd] text-[#06271f]">✦</span>
+              <div><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1048de]">With Buddie</p><p className="mt-1 text-base font-extrabold">How one enquiry goes</p></div>
+              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand text-white">✦</span>
             </div>
             <div className="mt-5 space-y-3">
               {loopItems.map((item, index) => (
                 <div key={item} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#67f3bd]/15 text-[10px] font-extrabold text-[#9af3c1]">0{index + 1}</span>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#86caff]/15 text-[10px] font-extrabold text-[#a6cfff]">0{index + 1}</span>
                   <p className="text-xs font-bold text-slate-100">{item}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-2xl border border-[#67f3bd]/20 bg-[#0d3029] p-4 text-xs font-semibold leading-relaxed text-[#b9e4d5]">Your team still makes every call that matters.</div>
+            <div className="mt-4 rounded-2xl border border-[#86caff]/20 bg-[#0d3029] p-4 text-xs font-semibold leading-relaxed text-[#b9e4d5]">Your team still makes every call that matters.</div>
           </div>
         </div>
       </section>
@@ -218,7 +218,7 @@ export function NicheLanding({
 
       {/* ---------- Final CTA ---------- */}
       <section className="relative overflow-hidden px-4 py-24 sm:px-6 md:py-32 lg:px-8 bg-bg-secondary border-t border-border">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(37,211,102,0.05),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(18,88,246,0.05),transparent_60%)]" />
         <div className="relative mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-3xl font-bold leading-[1.1] text-text-primary md:text-5xl font-heading">{ctaHeading}</h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-text-secondary md:text-lg">{ctaSub}</p>

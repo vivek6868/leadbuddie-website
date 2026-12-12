@@ -29,7 +29,7 @@ export function BlogCard({ post, compact = false, featured = false }: BlogCardPr
     return (
       <Link
         href={href}
-        className="group relative grid h-full overflow-hidden rounded-[28px] border border-border bg-bg-card/75 backdrop-blur-sm transition-all duration-500 hover:border-brand/40 hover:bg-bg-card hover:shadow-[0_20px_50px_rgba(15,23,42,0.08),0_0_30px_rgba(37,211,102,0.06)] md:grid-cols-2"
+        className="group relative grid h-full overflow-hidden rounded-[28px] border border-border bg-bg-card/75 backdrop-blur-sm transition-all duration-500 hover:border-brand/40 hover:bg-bg-card hover:shadow-[0_20px_50px_rgba(15,23,42,0.08),0_0_30px_rgba(18,88,246,0.06)] md:grid-cols-2"
       >
         <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[320px]">
           {post.image ? (
@@ -85,7 +85,7 @@ export function BlogCard({ post, compact = false, featured = false }: BlogCardPr
     return (
       <Link
         href={href}
-        className="group block h-full overflow-hidden rounded-2xl border border-border bg-bg-card/75 backdrop-blur-sm transition-all duration-500 hover:border-brand/40 hover:bg-bg-card hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,23,42,0.06),0_0_20px_rgba(37,211,102,0.05)]"
+        className="group block h-full overflow-hidden rounded-2xl border border-border bg-bg-card/75 backdrop-blur-sm transition-all duration-500 hover:border-brand/40 hover:bg-bg-card hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,23,42,0.06),0_0_20px_rgba(18,88,246,0.05)]"
       >
         <div className="relative aspect-video bg-bg-elevated">
           {post.image ? (
@@ -119,7 +119,7 @@ export function BlogCard({ post, compact = false, featured = false }: BlogCardPr
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-card/75 backdrop-blur-sm transition-all duration-500 hover:border-brand/40 hover:bg-bg-card hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,23,42,0.06),0_0_20px_rgba(37,211,102,0.05)]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-card/75 backdrop-blur-sm transition-all duration-500 hover:border-brand/40 hover:bg-bg-card hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,23,42,0.06),0_0_20px_rgba(18,88,246,0.05)]"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-bg-elevated">
         {post.image ? (

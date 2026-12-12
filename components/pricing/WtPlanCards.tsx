@@ -14,7 +14,7 @@ export function WtPlanCards() {
           <Card
             key={plan.id}
             hover
-            className={`relative ${plan.highlighted ? 'border-2 border-brand shadow-[0_22px_80px_rgba(37,211,102,0.22)]' : ''}`}
+            className={`relative ${plan.highlighted ? 'border-2 border-brand shadow-[0_22px_80px_rgba(18,88,246,0.22)]' : ''}`}
           >
             {plan.highlighted && (
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">

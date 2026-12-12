@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ShippingPolicyPage() {
   return (
-    <Section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-bg-secondary">
+    <Section className="cloud-page pt-24 pb-16 md:pt-32 md:pb-24 bg-bg-secondary">
       <div className="max-w-4xl mx-auto">
         <div className="mb-10 text-center">
           <h1 className="text-3xl md:text-4xl font-extrabold text-text-primary tracking-tight mb-4">Shipping & Delivery Policy</h1>

@@ -235,7 +235,7 @@ function PhoneScene({ scene }: { scene: Scene }) {
 
               <motion.div {...enter(1.5)} className="rounded-2xl border border-[#bfe8cc] bg-white p-3 shadow-[0_14px_30px_rgba(8,40,22,0.12)]">
                 <div className="flex items-center justify-between">
-                  <p className="flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#168a42]">
+                  <p className="flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#1258f6]">
                     <CheckCircle2 className="h-3.5 w-3.5" /> {scene.requestTitle}
                   </p>
                   <span className="rounded-full bg-[#eef1ff] px-2 py-0.5 text-[9px] font-bold text-[#5b44c9]">From voice</span>
@@ -266,18 +266,18 @@ export function BuddieVoice({ headingLevel = 'h2', className = 'py-20 lg:py-28' 
     <section
       id="buddie-voice"
       aria-labelledby="buddie-voice-heading"
-      className={`relative isolate scroll-mt-24 overflow-hidden bg-[#06101c] px-4 text-white sm:px-6 lg:px-8 ${className}`}
+      className={`cloud-hero relative isolate scroll-mt-24 overflow-hidden bg-white px-4 text-text-primary sm:px-6 lg:px-8 ${className}`}
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-[#7c4fe3]/20 blur-[120px]" />
-        <div className="absolute -right-32 bottom-0 h-[460px] w-[460px] rounded-full bg-[#25d366]/15 blur-[120px]" />
+        <div className="absolute -right-32 bottom-0 h-[460px] w-[460px] rounded-full bg-[#1258f6]/15 blur-[120px]" />
         <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       </div>
 
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-center lg:gap-16">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#25d366]/30 bg-[#25d366]/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8bf0aa]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#1258f6]/30 bg-[#1258f6]/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
               <AudioLines className="h-3.5 w-3.5" /> New · Buddie Voice
             </div>
             <Heading
@@ -285,11 +285,11 @@ export function BuddieVoice({ headingLevel = 'h2', className = 'py-20 lg:py-28' 
               className="mt-5 max-w-2xl font-heading text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-5xl lg:text-[3.6rem]"
             >
               Your customers talk.{' '}
-              <span className="bg-gradient-to-r from-[#77ec9e] via-[#b8f5c9] to-[#a98bff] bg-clip-text text-transparent">
+              <span className="text-brand">
                 Buddie talks back—and writes it up.
               </span>
             </Heading>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
               Most customers in India would rather send a WhatsApp voice note than type. Buddie understands what they said,
               replies with a natural voice note in their language, and turns the conversation into a complete request for your team.
             </p>
@@ -309,13 +309,13 @@ export function BuddieVoice({ headingLevel = 'h2', className = 'py-20 lg:py-28' 
                       onClick={() => setActive(i)}
                       className={`group inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition ${
                         selected
-                          ? 'border-[#25d366] bg-[#25d366] text-[#082315] shadow-[0_10px_30px_rgba(37,211,102,0.3)]'
-                          : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-white/30 hover:bg-white/[0.08]'
+                          ? 'border-[#1258f6] bg-brand text-white shadow-[0_10px_30px_rgba(18,88,246,0.3)]'
+                          : 'border-blue-100 bg-white/80 text-slate-600 hover:border-blue-100 hover:bg-white/80'
                       }`}
                     >
                       <span lang={s.id}>{s.native}</span>
                       {s.id !== 'en' && (
-                        <span className={`text-[11px] font-semibold ${selected ? 'text-[#0d4a26]' : 'text-slate-500'}`}>{s.label}</span>
+                        <span className={`text-[11px] font-semibold ${selected ? 'text-white' : 'text-slate-500'}`}>{s.label}</span>
                       )}
                     </button>
                   )
@@ -332,22 +332,22 @@ export function BuddieVoice({ headingLevel = 'h2', className = 'py-20 lg:py-28' 
 
         <div className="mt-14 grid gap-3 sm:grid-cols-3">
           {PILLARS.map(({ icon: Icon, kicker, title, copy }) => (
-            <div key={kicker} className="rounded-[22px] border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
+            <div key={kicker} className="rounded-[22px] border border-blue-100 bg-white/80 p-4 backdrop-blur-sm">
               <div className="flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#25d366]/15 text-[#77ec9e]">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#1258f6]/15 text-brand">
                   <Icon className="h-4 w-4" />
                 </span>
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">{kicker}</span>
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-600">{kicker}</span>
               </div>
-              <h3 className="mt-4 text-[15px] font-bold tracking-[-0.02em] text-white">{title}</h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-slate-400">{copy}</p>
+              <h3 className="mt-4 text-[15px] font-bold tracking-[-0.02em] text-text-primary">{title}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">{copy}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="rounded-[26px] border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-6 sm:p-7">
-            <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8bf0aa]">
+          <div className="rounded-[26px] border border-blue-100 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand">
               <SlidersHorizontal className="h-4 w-4" /> You decide when Buddie speaks
             </div>
             <div className="mt-5 grid gap-2.5 sm:grid-cols-3">
@@ -356,46 +356,46 @@ export function BuddieVoice({ headingLevel = 'h2', className = 'py-20 lg:py-28' 
                 { name: 'Customer asks', copy: 'Only when they tap 🔊 Explain by voice or ask for it.' },
                 { name: 'Off', copy: 'Buddie still understands voice notes and replies in text.' },
               ].map((m) => (
-                <div key={m.name} className={`rounded-2xl border p-3.5 ${m.tag ? 'border-[#25d366]/40 bg-[#25d366]/[0.08]' : 'border-white/10 bg-white/[0.03]'}`}>
-                  <p className="flex items-center justify-between text-sm font-bold text-white">
+                <div key={m.name} className={`rounded-2xl border p-3.5 ${m.tag ? 'border-[#1258f6]/40 bg-[#1258f6]/[0.08]' : 'border-blue-100 bg-white/80'}`}>
+                  <p className="flex items-center justify-between text-sm font-bold text-text-primary">
                     {m.name}
-                    {m.tag && <span className="rounded-full bg-[#25d366] px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-[#082315]">{m.tag}</span>}
+                    {m.tag && <span className="rounded-full bg-brand px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-white">{m.tag}</span>}
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-400">{m.copy}</p>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">{m.copy}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[12.5px] leading-relaxed text-slate-400">
+            <p className="mt-4 text-[12.5px] leading-relaxed text-slate-600">
               Buddie never reads out menus, links or hand-overs, and every spoken reply says exactly what the written answer says—nothing more.
             </p>
           </div>
 
-          <div className="rounded-[26px] border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-            <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#b9a4ff]">
+          <div className="rounded-[26px] border border-blue-100 bg-white/80 p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#4835ac]">
               <Languages className="h-4 w-4" /> By plan
             </div>
             <ul className="mt-5 divide-y divide-white/10 text-sm">
               <li className="flex items-start justify-between gap-4 pb-3">
-                <span className="font-bold text-white">Starter</span>
-                <span className="text-right text-slate-400">Understands customer voice notes</span>
+                <span className="font-bold text-text-primary">Starter</span>
+                <span className="text-right text-slate-600">Understands customer voice notes</span>
               </li>
               <li className="flex items-start justify-between gap-4 py-3">
-                <span className="font-bold text-white">Growth</span>
-                <span className="text-right text-slate-400">+ Voice replies · 60 min/month · Buddie’s default voice</span>
+                <span className="font-bold text-text-primary">Growth</span>
+                <span className="text-right text-slate-600">+ Voice replies · 60 min/month · Buddie’s default voice</span>
               </li>
               <li className="flex items-start justify-between gap-4 pt-3">
-                <span className="font-bold text-white">Scale</span>
-                <span className="text-right text-slate-400">
+                <span className="font-bold text-text-primary">Scale</span>
+                <span className="text-right text-slate-600">
                   200 min/month · choose a voice
                   <span className="mt-2 flex flex-wrap justify-end gap-1.5">
                     {VOICES.map((v) => (
-                      <span key={v} className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-slate-300">{v}</span>
+                      <span key={v} className="rounded-full border border-blue-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">{v}</span>
                     ))}
                   </span>
                 </span>
               </li>
             </ul>
-            {headingLevel === 'h2' && <Link href="/whatsapp-voice-ai" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#77ec9e] transition hover:gap-2.5">
+            {headingLevel === 'h2' && <Link href="/whatsapp-voice-ai" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand transition hover:gap-2.5">
               How Buddie Voice works <ChevronRight className="h-4 w-4" />
             </Link>}
           </div>

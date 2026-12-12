@@ -101,11 +101,11 @@ function NumberField({
           type="button"
           aria-label={`Decrease ${field.label}`}
           onClick={() => nudge(-1)}
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-white text-xl font-bold text-slate-700 transition hover:border-[#087c5a] hover:text-[#087c5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087c5a]"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-white text-xl font-bold text-slate-700 transition hover:border-[#1258f6] hover:text-[#1258f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1258f6]"
         >
           −
         </button>
-        <div className="flex h-12 min-w-0 flex-1 items-center rounded-2xl border border-slate-200 bg-white px-3 focus-within:border-[#087c5a] focus-within:ring-2 focus-within:ring-[#087c5a]/30">
+        <div className="flex h-12 min-w-0 flex-1 items-center rounded-2xl border border-slate-200 bg-white px-3 focus-within:border-[#1258f6] focus-within:ring-2 focus-within:ring-[#1258f6]/30">
           {field.prefix ? <span className="pr-1 text-base font-bold text-slate-500">{field.prefix}</span> : null}
           <input
             id={field.key}
@@ -124,7 +124,7 @@ function NumberField({
           type="button"
           aria-label={`Increase ${field.label}`}
           onClick={() => nudge(1)}
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-white text-xl font-bold text-slate-700 transition hover:border-[#087c5a] hover:text-[#087c5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087c5a]"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-white text-xl font-bold text-slate-700 transition hover:border-[#1258f6] hover:text-[#1258f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1258f6]"
         >
           +
         </button>
@@ -189,9 +189,9 @@ export function AmcCalculator({ faq }: { faq: { question: string; answer: string
               </div>
             </div>
 
-            <div className="rounded-3xl bg-[#e9faf3] p-5">
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#087c5a]">Could recover with reminders</p>
-              <p className="mt-3 font-heading text-4xl font-extrabold tracking-[-0.05em] text-[#06271f] sm:text-5xl">
+            <div className="rounded-3xl bg-[#e9f3ff] p-5">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1258f6]">Could recover with reminders</p>
+              <p className="mt-3 font-heading text-4xl font-extrabold tracking-[-0.05em] text-[#0b2046] sm:text-5xl">
                 {formatInr(estimate.recoverableWithReminders)}
               </p>
               <p className="mt-1 text-sm font-semibold text-slate-700">over 12 months, if each missed renewal is renewed</p>
@@ -217,7 +217,7 @@ export function AmcCalculator({ faq }: { faq: { question: string; answer: string
                     The 12-month loss is {listShare}% of that list. Estimate from your inputs.
                   </p>
                   <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200" aria-hidden>
-                    <div className="h-full rounded-full bg-[#087c5a]" style={{ width: `${listShare}%` }} />
+                    <div className="h-full rounded-full bg-[#1258f6]" style={{ width: `${listShare}%` }} />
                   </div>
                 </>
               ) : null}
@@ -262,24 +262,24 @@ export function AmcCalculator({ faq }: { faq: { question: string; answer: string
         <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-slate-500">Related</h2>
         <ul className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <li>
-            <Link href="/ro/amc-renewal-tracking" className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-[#087c5a] hover:text-[#087c5a]">
+            <Link href="/ro/amc-renewal-tracking" className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-[#1258f6] hover:text-[#1258f6]">
               RO AMC renewal tracking
             </Link>
           </li>
           <li>
-            <Link href="/ro" className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-[#087c5a] hover:text-[#087c5a]">
+            <Link href="/ro" className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-[#1258f6] hover:text-[#1258f6]">
               LeadBuddie RO
             </Link>
           </li>
           <li>
-            <Link href="/resources" className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-[#087c5a] hover:text-[#087c5a]">
+            <Link href="/resources" className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-[#1258f6] hover:text-[#1258f6]">
               Resources
             </Link>
           </li>
         </ul>
       </nav>
 
-      <section id="recovery-plan" className="rounded-[32px] bg-[#061722] px-5 py-8 text-white sm:px-8 sm:py-10">
+      <section id="recovery-plan" className="rounded-[32px] bg-[#091b3e] px-5 py-8 text-white sm:px-8 sm:py-10">
         <h2 className="font-heading text-3xl font-extrabold tracking-[-0.045em] sm:text-4xl">
           Send these numbers to the LeadBuddie team
         </h2>
@@ -304,7 +304,7 @@ export function AmcCalculator({ faq }: { faq: { question: string; answer: string
             rel="noopener noreferrer"
             data-cta="whatsapp"
             data-cta-location="recovery-plan"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-base font-extrabold text-[#082315] shadow-[0_12px_30px_rgba(37,211,102,0.28)] transition hover:bg-[#68eb95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-base font-extrabold text-[#082315] shadow-[0_12px_30px_rgba(18,88,246,0.28)] transition hover:bg-[#68eb95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
           >
             <WhatsAppIcon />
             Send my recovery plan
