@@ -16,6 +16,7 @@ import {
   Droplets,
 } from 'lucide-react'
 import { HOMEPAGE_FAQ } from '@/lib/faq'
+import { MINI_MONTHLY, MINI_SIGNUP_URL } from '@/lib/ro/mini-plan'
 
 const industries = [
   {
@@ -107,6 +108,7 @@ const languages = [
   ['മലയാളം', 'ml', 'വീട്ടിലെ എസി തണുക്കുന്നില്ല. നാളെ രാവിലെ ആരെങ്കിലും വരാമോ? ഞാൻ അണ്ണാ നഗറിലാണ്.'],
 ]
 const plans = [
+  ['Mini', String(MINI_MONTHLY), 'For solo RO shop owners', 'Up to 250 customers', 'Service and AMC due lists', 'One owner login'],
   [
     'Starter',
     '999',
@@ -437,15 +439,15 @@ export function SkyHome() {
       <section className="wrap block center" id="pricing">
         <span className="label">Pricing</span>
         <h2>
-          Start with a <em>free month.</em>
+          Choose the plan that <em>fits your shop.</em>
         </h2>
-        <p>Monthly plans for water treatment teams. No card required to start.</p>
+        <p>Mini starts at ₹499 a month, with no free trial. Other RO plans have a 30-day trial.</p>
         <div className="grid" id="plans">
-          {plans.map(([name, price, line, ...features], i) => (
-            <article key={name}>
+          {plans.map(([name, price, line, ...features]) => (
+            <article key={name} data-plan={name.toLowerCase()}>
               <h3>
                 {name}
-                {i === 1 && <small>Most popular</small>}
+                {name === 'Growth' && <small>Most popular</small>}
               </h3>
               <p>{line}</p>
               <div className="price">
@@ -459,8 +461,8 @@ export function SkyHome() {
                   </li>
                 ))}
               </ul>
-              <a href="https://app.leadbuddie.com" className={i === 1 ? 'btn primary' : 'btn light'}>
-                Start free <ArrowRight />
+              <a href={name === 'Mini' ? MINI_SIGNUP_URL : 'https://app.leadbuddie.com'} className={name === 'Growth' ? 'btn primary' : 'btn light'}>
+                {name === 'Mini' ? 'Get Mini' : 'Start free'} <ArrowRight />
               </a>
             </article>
           ))}

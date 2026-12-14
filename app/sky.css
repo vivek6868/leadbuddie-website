@@ -773,6 +773,13 @@
   margin: 45px 0 30px;
   text-align: left;
 }
+@media (min-width: 660px) {
+  .sky #plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1120px) {
+  .sky #plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 .sky article {
   padding: clamp(20px, 2.3vw, 36px);
   border-radius: 24px;
@@ -780,7 +787,8 @@
   color: var(--body);
   font-size: 15px;
 }
-.sky article:nth-child(2) {
+.sky article:nth-child(2):not([data-plan]),
+.sky #plans article[data-plan="growth"] {
   background: linear-gradient(165deg, #e2f1ff, white);
   border-color: #86bbff;
   box-shadow: var(--shadow);

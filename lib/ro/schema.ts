@@ -1,10 +1,12 @@
 import { SITE_URL } from '@/lib/seo'
 import { RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { formatRoPrice, RO_PLAN_LIST } from '@/lib/ro/pricing'
+import { MINI_MONTHLY } from '@/lib/ro/mini-plan'
 import type { RoFaq } from '@/lib/ro/types'
 
-export function roPriceOffers(url: string) {
-  return RO_PLAN_LIST.map((plan) => ({
+export function roPriceOffers(url: string, includeMini = true) {
+  const plans = includeMini ? [{ name: 'Mini', monthly: MINI_MONTHLY }, ...RO_PLAN_LIST] : RO_PLAN_LIST
+  return plans.map((plan) => ({
     '@type': 'Offer',
     name: `${plan.name} monthly plan`,
     price: String(plan.monthly),
@@ -88,7 +90,7 @@ export function leadbuddieRoSoftwareSchema(opts: {
       geographicArea: place ?? { '@type': 'Country', name: 'India' },
     },
     ...(place ? { areaServed: place } : {}),
-    offers: roPriceOffers(`${SITE_URL}${RO_PRICING_PATH}`),
+    offers: roPriceOffers(`${SITE_URL}${RO_PRICING_PATH}`, ['/ro', '/ro/ta', '/ro/hi', RO_PRICING_PATH].includes(opts.path)),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }
 }
