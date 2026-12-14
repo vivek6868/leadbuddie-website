@@ -8,18 +8,19 @@ import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { roMetadata } from '@/lib/ro/metadata'
 import { APP_URL, RO_PATH, RO_PRICING_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema, roPriceOffers } from '@/lib/ro/schema'
-import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { MiniPlanCard } from '@/components/ro/MiniPlanCard'
+import { MINI_MONTHLY, RO_PAID_TRIAL_LINE } from '@/lib/ro/mini-plan'
 import { formatRoPrice, RO_EXCEL_IMPORT_FEATURE, RO_PLAN_LIST, RO_PLANS, roReminderAllowance } from '@/lib/ro/pricing'
 import { quotationsGstLine } from '@/lib/seo-pages/facts'
 import { SITE_URL } from '@/lib/seo'
 
-const TITLE = `LeadBuddie RO pricing | ${PUBLIC_PRICE_LINE}`
-const DESCRIPTION = `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${formatRoPrice(RO_PLANS.starter.monthly)} a month, Growth is ${formatRoPrice(RO_PLANS.growth.monthly)} a month, and Scale is ${formatRoPrice(RO_PLANS.scale.monthly)} a month. ${GROWTH_FREE_LINE}`
+const TITLE = `LeadBuddie RO pricing | Starts from ${formatRoPrice(MINI_MONTHLY)}`
+const DESCRIPTION = `Mini is ${formatRoPrice(MINI_MONTHLY)} a month for solo RO shops. ${RO_PLANS.starter.name} is ${formatRoPrice(RO_PLANS.starter.monthly)} a month, Growth is ${formatRoPrice(RO_PLANS.growth.monthly)} a month, and Scale is ${formatRoPrice(RO_PLANS.scale.monthly)} a month. ${RO_PAID_TRIAL_LINE}`
 
 const FAQ = [
   {
     question: 'Is there a free trial?',
-    answer: GROWTH_FREE_LINE,
+    answer: RO_PAID_TRIAL_LINE,
   },
   {
     question: 'What are the monthly prices?',
@@ -109,14 +110,15 @@ export default function LeadbuddieRoPricingPage() {
           />
 
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-700">
-            {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
+            {RO_PAID_TRIAL_LINE}
           </p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
             Included on every plan, including Free: {RO_EXCEL_IMPORT_FEATURE}
           </p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">{quotationsGstLine}</p>
 
-          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <MiniPlanCard />
             {RO_PLAN_LIST.map((plan) => {
               const isGrowth = plan.name === 'Growth'
 

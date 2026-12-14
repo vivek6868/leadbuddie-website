@@ -14,6 +14,7 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
+import { MiniPlanCard } from '@/components/ro/MiniPlanCard'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import {
@@ -304,7 +305,8 @@ export function RoLanding({
           <Link href={RO_PRICING_PATH} className="mt-4 inline-flex text-sm font-extrabold text-[#1258f6] underline-offset-2 hover:underline">
             {copy.priceListLabel}
           </Link>
-          <div className="mt-10 grid gap-4 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <MiniPlanCard locale={localePath === RO_TA_PATH ? 'ta' : localePath === RO_HI_PATH ? 'hi' : 'en'} />
             <article className="rounded-[28px] border border-[#1258f6] bg-[#0b2046] p-6 text-white sm:p-8">
               <div className="flex flex-wrap items-center gap-3">
                 <h3 className="font-heading text-3xl font-extrabold tracking-[-0.04em]">{copy.growthName}</h3>

@@ -1,4 +1,4 @@
-import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { RO_PAID_TRIAL_LINE } from '@/lib/ro/mini-plan'
 import { formatRoPrice, RO_PLANS } from '@/lib/ro/pricing'
 import { quotationsGstLine } from '@/lib/seo-pages/facts'
 import type { RoCopy } from '@/lib/ro/types'
@@ -31,7 +31,7 @@ export const roCopyEn: RoCopy = {
     'Keep customers, AMC renewals, filter-change and service-due reminders, and technician jobs in one place. Send WhatsApp reminders when you are ready.',
   intro:
     'LeadBuddie RO is for owners who service RO and water purifiers anywhere in India. Tamil Nadu shops have their own city pages, linked below. Start from the customer list you already keep. WhatsApp is optional.',
-  priceLine: `${PUBLIC_PRICE_LINE}. ${GROWTH_FREE_LINE}`,
+  priceLine: `Mini from ₹499/month. ${RO_PAID_TRIAL_LINE}`,
   plansLink: 'See plans',
   primaryCta: 'Sign up and upload your Excel',
   secondaryCta: 'See the customer Excel template',
@@ -154,7 +154,7 @@ export const roCopyEn: RoCopy = {
   jobCardItems: ['Customer and address', 'Area and phone', 'Purifier model', 'What the visit is for'],
   pricingEyebrow: 'LeadBuddie RO pricing',
   pricingTitle: 'Compare LeadBuddie RO plans',
-  pricingLede: `${PUBLIC_PRICE_LINE}. ${RO_PLANS.starter.name} is ${starterPrice} a month, Growth is ${growthPrice} a month, and Scale is ${scalePrice} a month. ${quotationsGstLine}`,
+  pricingLede: `Mini from ₹499/month. ${RO_PLANS.starter.name} is ${starterPrice} a month, Growth is ${growthPrice} a month, and Scale is ${scalePrice} a month. ${quotationsGstLine}`,
   priceListLabel: 'See monthly prices and reminder limits',
   growthName: 'Growth',
   growthKicker: 'The plan for an RO service centre',
@@ -262,7 +262,7 @@ export const roCopyEn: RoCopy = {
     },
     {
       question: 'Is there a free trial?',
-      answer: GROWTH_FREE_LINE,
+      answer: RO_PAID_TRIAL_LINE,
     },
     {
       question: 'How do I contact support?',
@@ -282,6 +282,6 @@ export const roCopyEn: RoCopy = {
   supportLabel: 'Email support',
   finalEyebrow: 'Start from the file you have',
   finalTitle: 'Upload your customer Excel and open the service list.',
-  finalLede: `${GROWTH_FREE_LINE} Connect WhatsApp when you are ready to send reminders.`,
+  finalLede: `${RO_PAID_TRIAL_LINE} Connect WhatsApp when you are ready to send reminders.`,
   finalCta: 'Sign up and upload your Excel',
 }

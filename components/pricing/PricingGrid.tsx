@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/Badge'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { PRICING_PLANS } from '@/lib/constants'
 import { GROWTH_FREE_LINE, PUBLIC_PRICE_LINE } from '@/lib/public-pricing'
+import { RO_PAID_TRIAL_LINE } from '@/lib/ro/mini-plan'
 import { Check } from 'lucide-react'
 import { PlanGateTable } from './PlanGateTable'
 import { WtPlanCards } from './WtPlanCards'
@@ -68,14 +69,14 @@ export function PricingGrid() {
         </div>
 
         <p className="mb-8 text-center text-sm font-semibold text-text-secondary">
-          {PUBLIC_PRICE_LINE}. {GROWTH_FREE_LINE}
+          {isWt ? RO_PAID_TRIAL_LINE : `${PUBLIC_PRICE_LINE}. ${GROWTH_FREE_LINE}`}
         </p>
 
         {isWt ? (
           <>
             <WtPlanCards />
             <CustomerDataTrust className="mx-auto mb-10 max-w-6xl" />
-            <PlanGateTable title="What each Water Treatment plan unlocks" columns={WT_GATE_COLUMNS} rows={WT_GATE_ROWS} />
+            <PlanGateTable title="Compare Starter, Growth and Scale features" columns={WT_GATE_COLUMNS} rows={WT_GATE_ROWS} />
           </>
         ) : (
           <>

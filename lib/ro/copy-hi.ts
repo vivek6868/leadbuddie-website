@@ -29,7 +29,7 @@ export const roCopyHi: RoCopy = {
     'ग्राहक, AMC रिन्यूअल, फ़िल्टर बदलने और सर्विस ड्यू के रिमाइंडर, और टेक्नीशियन के काम एक जगह। तैयार होने पर WhatsApp रिमाइंडर भेजें।',
   intro:
     'भारत में कहीं भी RO और वॉटर प्यूरीफायर सर्विस करने वाले मालिकों के लिए LeadBuddie RO। तमिलनाडु एक इलाका है, पूरा बाज़ार यहीं तक सीमित नहीं। जो ग्राहक सूची आपके पास है, उसी से शुरू करें। WhatsApp ज़रूरी नहीं।',
-  priceLine: '₹999 से शुरू। हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।',
+  priceLine: 'Mini ₹499 प्रति महीने से। अन्य RO प्लान में 30 दिन का ट्रायल है। Mini पहले दिन से सशुल्क है।',
   plansLink: 'प्लान देखें',
   primaryCta: 'साइन अप करें और Excel अपलोड करें',
   secondaryCta: 'ग्राहक Excel नमूना देखें',
@@ -152,7 +152,7 @@ export const roCopyHi: RoCopy = {
   jobCardItems: ['ग्राहक और पता', 'एरिया और फ़ोन', 'प्यूरीफायर मॉडल', 'विज़िट किस लिए है'],
   pricingEyebrow: 'LeadBuddie RO कीमत',
   pricingTitle: 'LeadBuddie RO के प्लान देखें',
-  pricingLede: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह। Growth ${growthPrice} प्रति माह। Scale ${scalePrice} प्रति माह। हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।`,
+  pricingLede: `Starter (LeadBuddie Lite) ${starterPrice} प्रति माह। Growth ${growthPrice} प्रति माह। Scale ${scalePrice} प्रति माह। अन्य RO प्लान में 30 दिन का ट्रायल है। Mini पहले दिन से सशुल्क है।`,
   priceListLabel: 'मासिक कीमतें और रिमाइंडर की सीमा देखें',
   growthName: 'Growth',
   growthKicker: 'RO सर्विस सेंटर के लिए प्लान',
@@ -254,7 +254,7 @@ export const roCopyHi: RoCopy = {
     },
     {
       question: 'क्या मुफ़्त ट्रायल है?',
-      answer: 'हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है।',
+      answer: 'अन्य RO प्लान में 30 दिन का ट्रायल है। Mini पहले दिन से सशुल्क है।',
     },
     {
       question: 'सपोर्ट से कैसे बात करें?',
@@ -274,6 +274,6 @@ export const roCopyHi: RoCopy = {
   supportLabel: 'सपोर्ट ईमेल',
   finalEyebrow: 'जो फ़ाइल आपके पास है, उसी से शुरू करें',
   finalTitle: 'ग्राहक Excel अपलोड करें और सर्विस लिस्ट खोलें।',
-  finalLede: 'हर नए साइनअप को Growth प्लान 1 महीने के लिए मुफ़्त मिलता है। WhatsApp जोड़ें तो LeadBuddie भरा हुआ मैसेज खोलता है। Send दबाने तक कुछ नहीं जाता।',
+  finalLede: 'अन्य RO प्लान में 30 दिन का ट्रायल है। Mini पहले दिन से सशुल्क है। WhatsApp जोड़ें तो LeadBuddie भरा हुआ मैसेज खोलता है। Send दबाने तक कुछ नहीं जाता।',
   finalCta: 'साइन अप करें और Excel अपलोड करें',
 }
