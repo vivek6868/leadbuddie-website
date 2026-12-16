@@ -4,7 +4,7 @@ export type RoFaq = {
 }
 
 export type RoCapability = {
-  id: 'customers' | 'installations' | 'dues' | 'requests' | 'engineers' | 'history' | 'amc' | 'stock' | 'reports' | 'roles'
+  id: 'customers' | 'installations' | 'dues' | 'requests' | 'engineers' | 'history' | 'amc'
   title: string
   copy: string
 }
@@ -37,7 +37,11 @@ export type RoCopy = {
   capabilityEyebrow: string
   capabilityTitle: string
   capabilityLede: string
-  capabilities: RoCapability[]
+  capabilities: (RoCapability | {
+    id: 'stock' | 'reports' | 'roles'
+    title: string
+    copy: string
+  })[]
   whatsappEyebrow: string
   whatsappTitle: string
   whatsappLede: string
