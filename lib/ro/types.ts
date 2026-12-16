@@ -4,7 +4,7 @@ export type RoFaq = {
 }
 
 export type RoCapability = {
-  id: 'customers' | 'installations' | 'dues' | 'requests' | 'engineers' | 'history' | 'amc'
+  id: 'customers' | 'installations' | 'dues' | 'requests' | 'engineers' | 'history' | 'amc' | 'stock' | 'reports' | 'roles'
   title: string
   copy: string
 }

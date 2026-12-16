@@ -11,7 +11,7 @@ export const RO_EXCEL_IMPORT_FEATURE = 'Import customer records from Excel.'
 type RoPlan = {
   name: string
   monthly: number
-  reminders: { count: number; mode: 'prefilled' }
+  reminders: { count: number; mode: 'prefilled' | 'autopilot' }
   features: readonly string[]
 }
 
@@ -38,10 +38,10 @@ export const RO_PLANS = {
   scale: {
     name: 'Scale',
     monthly: PUBLIC_MONTHLY.scale,
-    reminders: { count: 2000, mode: 'prefilled' },
+    reminders: { count: 2000, mode: 'autopilot' },
     features: [
       'Everything in Growth, with more engineer logins.',
-      'A payment reminder opens in WhatsApp pre-filled, and the owner taps send.',
+      'Send payment reminders manually.',
       'Priority support.',
     ],
   },
@@ -53,6 +53,6 @@ export function formatRoPrice(amount: number) {
   return `₹${amount.toLocaleString('en-IN')}`
 }
 
-export function roReminderAllowance({ count }: RoPlan['reminders']) {
-  return `${count.toLocaleString('en-IN')} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send.`
+export function roReminderAllowance({ count, mode }: RoPlan['reminders']) {
+  return `${count.toLocaleString('en-IN')} service and AMC reminders a month. ${mode === 'autopilot' ? 'Enable Autopilot for automatic WhatsApp reminders.' : 'Your team sends these manually.'}`
 }

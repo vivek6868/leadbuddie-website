@@ -1,7 +1,13 @@
+import { RoActions, RoOverview, RoComparison } from '@/components/ro/RoOverview'
+import { RoTour } from '@/components/ro/RoTour'
+import { CONTACT } from '@/lib/constants'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
   ArrowRight,
+  Package,
+  BarChart3,
+  Users,
   CalendarClock,
   Check,
   ClipboardCheck,
@@ -25,7 +31,7 @@ import {
   JobCardMock,
   ServiceDueMock,
 } from '@/components/ro/RoMocks'
-import { APP_URL, RO_EXCEL_PATH, RO_HI_PATH, RO_LOCALES, RO_PRICING_PATH, RO_TA_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
+import { RO_PATH, APP_URL, RO_EXCEL_PATH, RO_HI_PATH, RO_LOCALES, RO_PRICING_PATH, RO_TA_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import type { RoCopy } from '@/lib/ro/types'
 import { visualsEn, visualsHi, visualsTa } from '@/lib/ro/visuals'
 
@@ -37,6 +43,9 @@ const ICONS: Record<RoCopy['capabilities'][number]['id'], LucideIcon> = {
   engineers: Wrench,
   history: ClipboardCheck,
   amc: RefreshCw,
+  stock: Package,
+  reports: BarChart3,
+  roles: Users,
 }
 
 function SignupLink({
@@ -74,10 +83,11 @@ export function RoLanding({
     groups: { region: string; links: { href: string; label: string }[] }[]
   }
 }) {
+  const overview = localePath === RO_PATH
   const visuals = localePath === RO_HI_PATH ? visualsHi : localePath === RO_TA_PATH ? visualsTa : visualsEn
   return (
     <>
-      <section className="cloud-hero ro-hero relative isolate overflow-hidden bg-white px-4 pb-16 pt-28 text-text-primary sm:px-6 md:pb-24 md:pt-36 lg:px-8">
+      <section className="cloud-hero ro-hero relative isolate overflow-hidden bg-white px-4 pb-10 pt-24 text-text-primary sm:px-6 md:pb-12 md:pt-28 lg:px-8">
         <div className="relative mx-auto grid w-full min-w-0 max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
           <div className="w-full min-w-0 max-w-2xl">
             <div className="flex flex-wrap items-center gap-3">
@@ -104,6 +114,13 @@ export function RoLanding({
             <h1 className="mt-4 font-heading text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-text-primary sm:text-5xl lg:text-[3.4rem]">
               {copy.h1}
             </h1>
+            {overview ? (
+              <>
+                <p className="mt-4 text-base leading-relaxed text-slate-700">{copy.lede}</p>
+                <RoActions />
+              </>
+            ) : (
+              <>
             <p className="mt-4 text-sm font-extrabold text-brand">{copy.priceLine}</p>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">{copy.lede}</p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">{copy.intro}</p>
@@ -131,11 +148,28 @@ export function RoLanding({
                 </li>
               ))}
             </ul>
+              </>
+            )}
           </div>
 
-          <CustomerListMock copy={visuals} tone="light" />
+          {overview ? <RoOverview /> : <CustomerListMock copy={visuals} tone="light" />}
         </div>
       </section>
+      {overview && (
+        <>
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-y border-blue-100 py-5 text-sm font-semibold text-slate-800">
+              <p>In November 2026, one RO service centre had over 9,000 customers and 2,300 visits on record in LeadBuddie.</p>
+              <a className="text-blue-800 underline" href={'tel:' + CONTACT.phone.replace(/\s/g, '')}>Support {CONTACT.phone}</a>
+            </div>
+          </div>
+          <RoTour />
+          <div className="mx-auto max-w-6xl px-4">
+            <CustomerDataTrust compact />
+            <Link className="mt-3 inline-block text-sm font-bold text-brand underline" href={RO_EXCEL_PATH}>{copy.secondaryCta}</Link>
+          </div>
+        </>
+      )}
 
       <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
@@ -367,6 +401,7 @@ export function RoLanding({
         </div>
       </section>
 
+      {overview && <RoComparison />}
       <section id="guides" className="scroll-mt-24 bg-[#091b3e] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#a6cfff]">{copy.guidesEyebrow}</p>

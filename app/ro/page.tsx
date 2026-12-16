@@ -9,7 +9,7 @@ import { leadbuddieRoSoftwareSchema, roBreadcrumbSchema, roFaqSchema } from '@/l
 
 const TITLE = 'RO service software for India | LeadBuddie'
 const DESCRIPTION =
-  'LeadBuddie for RO and water-purifier service businesses across India. Customers, AMC renewals, filter-change and service-due reminders, technician jobs and WhatsApp reminders. Starts from ₹999 a month.'
+  'Run your RO business from enquiry to installation, engineer visits, GST billing and AMC renewals. Start a 30-day trial with no card. Mini is paid from day one.'
 
 export const metadata: Metadata = roMetadata({
   title: TITLE,
@@ -29,7 +29,7 @@ export default function LeadbuddieRoPage() {
         data={[
           leadbuddieRoSoftwareSchema({
             path: RO_PATH,
-            name: 'RO service software for businesses across India',
+            name: roCopyEn.h1,
             description: DESCRIPTION,
             inLanguage: 'en-IN',
           }),
