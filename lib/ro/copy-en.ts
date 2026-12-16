@@ -26,9 +26,9 @@ const counts = {
 export const roCopyEn: RoCopy = {
   eyebrow: 'For RO and water-purifier service businesses across India',
   productName: 'LeadBuddie RO',
-  h1: 'Run your full RO business in one app, not only AMC reminders',
+  h1: 'Run your entire RO business in one app.',
   lede:
-    'Turn a WhatsApp enquiry into an installation, assign the next service visit and see what the engineer collected. Keep every job, bill and renewal with the customer.',
+    'From the first WhatsApp enquiry to the next AMC renewal, track installations, engineer visits and payments for every water purifier.',
   intro:
     'LeadBuddie RO is for owners who service RO and water purifiers anywhere in India. Tamil Nadu shops have their own city pages, linked below. Start from the customer list you already keep. WhatsApp is optional.',
   priceLine: `Mini from ₹499/month. ${RO_PAID_TRIAL_LINE}`,

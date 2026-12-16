@@ -1,12 +1,10 @@
 import { CONTACT } from '@/lib/constants'
-import { APP_URL } from '@/lib/ro/paths'
+import { APP_URL, RO_HI_PATH, RO_TA_PATH } from '@/lib/ro/paths'
 import { RO_PLANS, formatRoPrice } from '@/lib/ro/pricing'
-import { CalendarClock, ClipboardCheck, CreditCard, Droplets, MessageCircle, RefreshCw, User, Wrench } from 'lucide-react'
-
-const steps = [
-  ['Lead capture', MessageCircle], ['Customer', User], ['Installation', Droplets], ['Visit', CalendarClock],
-  ['Engineer', Wrench], ['Payment', CreditCard], ['AMC renewal', RefreshCw], ['Feedback', ClipboardCheck],
-] as const
+import Link from 'next/link'
+import { ArrowRight, CheckCircle2, Droplet, MessageCircle } from 'lucide-react'
+import { RoJourney } from './RoJourney'
+import styles from './RoJourney.module.css'
 
 const plans = [
   ['starter', 'Starter', 'Solo owners', 'Visits & billing'],
@@ -18,31 +16,37 @@ function chat(message: string) {
   return CONTACT.whatsappUrl + '?text=' + encodeURIComponent(message)
 }
 
-export function RoActions() {
+export function RoHero({ lede }: { lede: string }) {
   return (
-    <div data-cta-location="ro-hero" className="mt-5">
-      <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
-        <a href={APP_URL + '/signup'} data-cta="signup" className="rounded-full bg-brand px-5 py-3 text-white hover:bg-blue-800">Start 30-day free trial</a>
-        <a href={chat('Hi, can I see a LeadBuddie RO demo?')} data-cta="whatsapp" data-cta-location="ro-demo" className="rounded-full bg-emerald-800 px-4 py-3 text-white hover:bg-emerald-900">WhatsApp demo</a>
-        <a href={chat('Hi, I need free help importing my RO customer Excel file.')} data-cta="whatsapp" data-cta-location="ro-excel" className="py-3 text-blue-800 underline underline-offset-4">Free Excel upload help</a>
+    <RoJourney>
+      <div className={styles.intro} data-cta-location="ro-hero">
+        <div className={styles.eyebrow}>
+          <Droplet size={18} aria-hidden /> RO service software for India
+          <nav aria-label="Language">
+            <Link href={RO_HI_PATH} lang="hi" hrefLang="hi-IN">हिन्दी</Link>
+            <Link href={RO_TA_PATH} lang="ta" hrefLang="ta-IN">தமிழ்</Link>
+          </nav>
+        </div>
+        <h1 className="font-heading">Run your entire<br />RO business <span>in one app.</span></h1>
+        <p>{lede}</p>
+        <div className={styles.actions}>
+          <a href={APP_URL + '/signup'} data-cta="signup">Start 30-day free trial <ArrowRight size={17} aria-hidden /></a>
+          <a href={chat('Hi, can I see a LeadBuddie RO demo?')} data-cta="whatsapp" data-cta-location="ro-demo">
+            <MessageCircle size={18} aria-hidden /> WhatsApp demo
+          </a>
+        </div>
+        <div className={styles.help}>
+          <CheckCircle2 size={16} aria-hidden /> No card needed
+          <a href={chat('Hi, I need free help importing my RO customer Excel file.')} data-cta="whatsapp" data-cta-location="ro-excel">Free setup &amp; Excel upload help ↗</a>
+        </div>
       </div>
-      <p className="mt-2 text-sm text-slate-700">Free setup. No card needed. Your trial plan depends on team size. Mini is paid from day one.</p>
-    </div>
+    </RoJourney>
   )
 }
 
 export function RoOverview() {
   return (
-    <div className="min-w-0">
-      <ol className="grid grid-cols-4 gap-x-1 gap-y-5 rounded-3xl bg-[#091b3e] px-2 py-6 text-white shadow-lg sm:px-5">
-        {steps.map(([label, Icon], index) => (
-          <li key={label} className="relative flex flex-col items-center gap-2 text-center text-[11px] font-semibold sm:text-sm">
-            <Icon className="h-9 w-9 rounded-xl bg-white/10 p-2 text-cyan-200" aria-hidden />
-            {index + 1}. {label}
-            {index % 4 !== 3 && <span aria-hidden className="absolute -right-2 top-1 text-lg text-blue-300">→</span>}
-          </li>
-        ))}
-      </ol>
+    <div className="mx-auto mb-8 max-w-4xl px-4">
       <div className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-3">
         {plans.map(([key, name, audience, benefit]) => (
           <a key={key} href="#pricing" className={key === 'growth'
@@ -55,7 +59,7 @@ export function RoOverview() {
           </a>
         ))}
       </div>
-      <p className="mt-3 text-center text-sm font-semibold">Have field engineers? Try Growth. <a href="#ro-tour" className="text-brand underline">Watch the 60-second tour</a></p>
+      <p className="mt-3 text-center text-sm font-semibold">Try Growth for field teams. Your trial plan depends on team size. Mini is paid from day one. <a href="#ro-tour" className="text-brand underline">Watch the 60-second tour</a></p>
     </div>
   )
 }
@@ -79,7 +83,7 @@ export function RoComparison() {
           </tr>
         ))}</tbody>
       </table>
-      <p className="mt-4 text-sm text-slate-600">Based on <a className="underline" href="https://uvcrm.in/software/ro-water-purifier">UV CRM’s RO page</a> on 16 December 2026. If you’re also evaluating FrogBill, ask each vendor to show a filter change, the engineer’s bill and the next reminder for the same purifier.</p>
+      <p className="mt-4 text-sm text-slate-600">Based on <a className="underline" href="https://uvcrm.in/software/ro-water-purifier">UV CRM’s RO page</a> on 16 December 2026.</p>
     </section>
   )
 }
