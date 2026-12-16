@@ -1,0 +1,126 @@
+.hero {
+  --blue: #1258ef;
+  color: #0a214b;
+  width: min(90%, 1280px);
+  margin: auto;
+  padding: 108px 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 18px;
+}
+.hero h1 {
+  font-size: clamp(50px,5.1vw,74px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.055;
+  margin: 18px 0;
+  text-wrap: balance;
+}
+.hero h1 span { color: var(--blue); display: block }
+.scene {
+  position: relative;
+  aspect-ratio: 1.08;
+  width: 100%;
+  background: radial-gradient(ellipse, #d9f5ff, white 72%);
+}
+.scene img {
+  width: 87%;
+  height: 94%;
+  margin: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, black 8% 92%,transparent);
+}
+.card, .result {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: clamp(14px,1.3vw,19px);
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 12px 32px #12377021, 0 2px 6px #12377009;
+  max-width: 100%;
+}
+.card { top: 4%; left: 0; background: white; border: 1px solid #e1ecff }
+.result { bottom: 3%; right: 0; background: #0a2452; color: white }
+.card small,.result small { display: block; font-weight: 500; color: #516481; margin-bottom: 2px }
+.result small { color: #b1d4ff }
+.card svg,.result svg { width: 44px; height: 44px; padding: 10px; border-radius: 14px; background: #078453; color: white }
+.result svg { background: #194782; color: #99f7de; border-radius: 50% }
+@keyframes enter { from { opacity: 0; transform: translateY(14px) scale(.97) } }
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: enter .35s ease-out backwards }
+  .result { animation: enter .4s .45s ease-out backwards }
+  .steps svg { transition: background-color .25s, color .25s }
+}
+.panel { grid-column: 1/-1; background: #f3f7ff; border-radius: 24px; padding: 12px 24px 20px }
+.bar,.bar button { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.bar { font-size: 18px }
+.bar button { padding: 10px; color: #465c79; font-size: 15px; min-height: 44px }
+.steps { display: flex; margin: 8px 0 0; list-style: none; padding: 0 }
+.steps li { position: relative; flex: 1; min-width: 0 }
+.steps li + li::before {
+  content: ''; position: absolute; top: 21px; right: 50%; width: 100%; height: 3px; background: #d6e3f7;
+}
+.steps li.reached::before { background: var(--blue) }
+.steps button {
+  display: flex; flex-direction: column; align-items: center; width: 100%;
+  gap: 9px; position: relative; z-index: 1; color: #4e6380; font-weight: 700; font-size: 14px;
+}
+.steps svg { width: 44px; height: 44px; padding: 10px; background: white; border: 1px solid #d8e2f2; border-radius: 50% }
+.reached svg,.steps button:hover svg { background: #dce9ff; color: var(--blue) }
+.steps button[aria-current] { color: var(--blue) }
+.steps button[aria-current] svg { background: var(--blue); color: white; border-color: var(--blue); box-shadow: 0 0 0 5px #dce9ff }
+.mobile { display: none }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; max-width: 580px; padding-top: 90px; text-align: center; gap: 10px }
+  .hero h1 { font-size: clamp(34px,9.6vw,54px); margin: 10px 0 }
+  .scene { max-width: 450px; margin: auto; aspect-ratio: 1.1; text-align: left }
+  .scene img { width: 85% }
+  .card,.result { font-size: 14px; padding: 9px 12px; gap: 8px; border-radius: 14px }
+  .card svg,.result svg { width: 33px; height: 33px; padding: 7px }
+  .panel { padding: 0 10px 10px; border-radius: 16px }
+  .bar { font-size: 14px; padding-left: 4px }
+  .bar button { font-size: 12px; padding: 4px }
+  .steps { margin: 0 }
+  .steps button { height: 42px; justify-content: center }
+  .steps li + li::before { top: 20px }
+  .steps svg { width: 28px; height: 28px; padding: 5px }
+  .steps button span { display: none }
+  .mobile { display: block; font-size: 14px; color: var(--blue) }
+}
+.intro { min-width: 0 }
+.eyebrow,.actions,.eyebrow nav,.actions a,.help { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.eyebrow,.help a { color: #1156ce; font-weight: 700 }
+.eyebrow { font-size: 15px }
+.eyebrow nav { font-size: 13px; color: #425977 }
+.eyebrow a:hover,.help a:hover { text-decoration: underline }
+.intro p { max-width: 530px; font-size: clamp(17px,1.5vw,21px); color: #475b76; line-height: 1.5 }
+.actions { margin-top: 26px }
+.actions a { background: var(--blue); color: white; font-weight: 700; padding: 0 19px; gap: 8px; min-height: 54px; border-radius: 14px; box-shadow: 0 6px 18px #195df526 }
+.actions a + a { background: white; border: 1px solid #80cdb7; color: #05714d; box-shadow: none }
+.actions a:hover { filter: brightness(.93) }
+.help { margin-top: 16px; color: #415372; font-size: 14px; gap: 6px }
+.help a { margin-left: 5px }
+.help svg { color: #078453 }
+@media (max-width: 1100px) {
+  .actions a { font-size: 14px; padding: 0 12px }
+}
+@media (max-width: 900px) {
+  .eyebrow,.actions,.help { justify-content: center; gap: 6px }
+  .eyebrow,.eyebrow nav { font-size: 12px }
+  .eyebrow nav { gap: 6px }
+  .intro p { margin: auto; font-size: 15px }
+  .actions { margin-top: 14px }
+  .actions a { padding: 0 10px; min-height: 44px; font-size: 13px; gap: 5px; border-radius: 11px }
+  .help { margin-top: 10px; font-size: 12px; gap: 3px }
+}
+@media (max-width: 400px) {
+  .actions svg,.eyebrow svg { display: none }
+  .actions a { font-size: 12px; padding: 0 8px }
+  .help { font-size: 11px }
+}

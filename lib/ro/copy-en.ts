@@ -26,9 +26,9 @@ const counts = {
 export const roCopyEn: RoCopy = {
   eyebrow: 'For RO and water-purifier service businesses across India',
   productName: 'LeadBuddie RO',
-  h1: 'RO service software for businesses across India',
+  h1: 'Run your entire RO business in one app.',
   lede:
-    'Keep customers, AMC renewals, filter-change and service-due reminders, and technician jobs in one place. Send WhatsApp reminders when you are ready.',
+    'From the first WhatsApp enquiry to the next AMC renewal, track installations, engineer visits and payments for every water purifier.',
   intro:
     'LeadBuddie RO is for owners who service RO and water purifiers anywhere in India. Tamil Nadu shops have their own city pages, linked below. Start from the customer list you already keep. WhatsApp is optional.',
   priceLine: `Mini from ₹499/month. ${RO_PAID_TRIAL_LINE}`,
@@ -63,9 +63,9 @@ export const roCopyEn: RoCopy = {
     },
   ],
   capabilityEyebrow: 'What you can run',
-  capabilityTitle: 'The service work, not a new way to sell.',
+  capabilityTitle: 'From the first enquiry to repeat service',
   capabilityLede:
-    'These are the parts of an RO service business LeadBuddie RO actually keeps. Nothing here is a future idea.',
+    'Choose Growth for a field team. Add Scale when you want automatic service and AMC reminders.',
   capabilities: [
     {
       id: 'customers',
@@ -74,8 +74,8 @@ export const roCopyEn: RoCopy = {
     },
     {
       id: 'installations',
-      title: 'RO purifier and installation records',
-      copy: 'Model, installation date and the address stay on the customer, so nobody asks “which unit was it?” again.',
+      title: 'Installation requests',
+      copy: 'On Growth and Scale, paste installation orders from WhatsApp or Excel for review. Save the model, date and address together.',
     },
     {
       id: 'dues',
@@ -84,29 +84,44 @@ export const roCopyEn: RoCopy = {
     },
     {
       id: 'requests',
-      title: 'Customer service requests',
-      copy: 'When a customer asks for service, the request sits on their record for the office to act on.',
+      title: 'WhatsApp enquiries and support',
+      copy: 'Connect WhatsApp on Growth or Scale to capture leads, send automatic replies and handle support requests.',
     },
     {
       id: 'engineers',
       title: 'Engineer assignment and digital job cards',
-      copy: 'Assign an engineer and hand over a digital job card with the customer and the purifier.',
+      copy: 'Book a visit and assign a job card. With location permission, the engineer can record GPS coordinates on arrival.',
     },
     {
       id: 'history',
-      title: 'Job completion, history and payments',
-      copy: 'Close the job, keep the service history, and track what was paid against that visit.',
+      title: 'GST invoices, payments and feedback',
+      copy: 'Issue a GST invoice, record what the customer paid and ask for feedback after the visit.',
+    },
+    {
+      id: 'stock',
+      title: 'Spare parts and stock',
+      copy: 'See what remains in the office and what each engineer carries. Stock tracking is rolling out gradually. Ask us about access.',
+    },
+    {
+      id: 'reports',
+      title: 'Owner dashboard and reports',
+      copy: 'Compare booked visits with completed jobs, check engineer reports and review collections before closing the day.',
+    },
+    {
+      id: 'roles',
+      title: 'Staff roles and permissions',
+      copy: 'On Growth and Scale, give office staff and engineers separate access. The office assigns visits and engineers report on their jobs.',
     },
     {
       id: 'amc',
       title: 'AMC Renewals list',
-      copy: 'Cover from, Cover to and the amount stay on the customer in the AMC Renewals list, so a renewal is a row, not a memory.',
+      copy: 'Check the coverage dates and amount before you call. Scale can send service and AMC reminders automatically with WhatsApp and Autopilot enabled.',
     },
   ],
   whatsappEyebrow: 'WhatsApp is optional',
-  whatsappTitle: 'The whole flow works manually. WhatsApp only prepares the message.',
+  whatsappTitle: 'Choose who sends the next reminder',
   whatsappLede:
-    'Sign up and upload your customer Excel. You can run the service business by hand. Connect WhatsApp when you want a reminder to open pre-filled, so you can tap send.',
+    'Use your due lists without connecting WhatsApp. Mini tracks dates only. Starter and Growth let you send reminders yourself.',
   withoutKicker: 'Without WhatsApp',
   withoutTitle: 'The whole flow works manually',
   withoutPoints: [
@@ -121,7 +136,7 @@ export const roCopyEn: RoCopy = {
   withKicker: 'When you connect WhatsApp',
   withTitle: 'Reminders, follow-ups and more',
   withCopy:
-    'A WhatsApp reminder opens pre-filled, and the owner taps send. The same is true of a follow-up. WhatsApp conversation charges may apply separately via your Meta account.',
+    'Growth adds automatic replies and support. Scale adds automatic service reminders and AMC follow-ups when you enable Autopilot with your connected number and approved templates. Meta charges may apply.',
   engineerEyebrow: 'Included with Growth',
   engineerTitle: 'LeadBuddie Engineer, on the engineer’s phone.',
   engineerLede:
@@ -161,7 +176,7 @@ export const roCopyEn: RoCopy = {
   growthPrice,
   growthIncludes: 'What you run on Growth',
   growthPoints: [
-    `${counts.growth} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send`,
+    `${counts.growth} service and AMC reminders a month. Your team sends these manually`,
     'Customer database (Excel import on every plan)',
     'RO purifier and installation records',
     'Service Due list',
@@ -172,18 +187,18 @@ export const roCopyEn: RoCopy = {
     'LeadBuddie Engineer app for field engineers',
     'Full manual use without WhatsApp',
   ],
-  growthCta: 'Start Growth and upload Excel',
+  growthCta: 'Start 30-day free trial',
   scaleName: 'Scale',
   scalePrice,
   scaleKicker: 'More room for a growing team',
-  scaleCopy: 'Scale includes everything in Growth, with more engineer logins and a larger reminder allowance.',
+  scaleCopy: 'Scale adds Service Autopilot and more engineer logins to Growth.',
   scalePoints: [
-    `${counts.scale} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send`,
-    'A payment reminder opens in WhatsApp pre-filled, and the owner taps send',
+    `${counts.scale} service and AMC reminders a month. Enable Autopilot for automatic sends`,
+    'Your team can send payment reminders manually',
     'Priority support',
   ],
-  scaleCta: 'Sign up for Scale',
-  starterNote: `${RO_PLANS.starter.name} is ${starterPrice} per month and includes ${counts.starter} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send.`,
+  scaleCta: 'Start 30-day free trial',
+  starterNote: `${RO_PLANS.starter.name} is ${starterPrice} per month and includes ${counts.starter} service and AMC reminders a month. Your team sends these manually.`,
   pricingNote:
     'WhatsApp conversation charges may apply separately via your Meta account. You can use LeadBuddie RO fully without connecting WhatsApp.',
   guidesEyebrow: 'Practical guides',
@@ -253,7 +268,7 @@ export const roCopyEn: RoCopy = {
     {
       question: 'Do I need WhatsApp?',
       answer:
-        'No. Without WhatsApp the whole flow works manually: customers, the Service Due list, booking, engineer assignment, job cards, payments and the AMC Renewals list. A WhatsApp reminder opens pre-filled, and the owner taps send. WhatsApp conversation charges may apply separately via your Meta account.',
+        'No. Use the service and AMC lists without WhatsApp. Scale adds automatic customer reminders after you connect WhatsApp and enable Autopilot. Meta charges may apply.',
     },
     {
       question: 'Can I import my Excel?',
@@ -276,7 +291,7 @@ export const roCopyEn: RoCopy = {
     {
       question: 'What does Scale add?',
       answer:
-        `Scale gives you more engineer logins and ${counts.scale} service and AMC reminders a month. Each opens in WhatsApp pre-filled, and the owner taps send. Buddie also prepares a payment reminder the same way, for your team to send.`,
+        `Scale includes more engineer logins and ${counts.scale} service and AMC reminders a month. Enable Autopilot to send routine reminders automatically.`,
     },
   ],
   supportLabel: 'Email support',

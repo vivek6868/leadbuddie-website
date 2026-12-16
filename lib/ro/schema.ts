@@ -80,8 +80,15 @@ export function leadbuddieRoSoftwareSchema(opts: {
     url: `${SITE_URL}${opts.path}`,
     inLanguage: opts.inLanguage,
     description: opts.description,
-    image: `${SITE_URL}/images/og/home.jpg`,
-    featureList: opts.city ? CITY_FEATURES : FEATURES,
+    image: opts.path === '/ro' ? `${SITE_URL}/images/ro/ro-service-journey.webp` : `${SITE_URL}/images/og/home.jpg`,
+    featureList: opts.path === '/ro' || opts.path === RO_PRICING_PATH
+      ? [
+          ...FEATURES.slice(0, -1),
+          'Manual service and AMC reminders on Starter and Growth',
+          'Automatic service and AMC reminders with Scale Autopilot and connected WhatsApp',
+          'GST invoices and quotations on Starter, Growth and Scale',
+        ]
+      : opts.city ? CITY_FEATURES : FEATURES,
     audience: {
       '@type': 'BusinessAudience',
       audienceType: opts.city

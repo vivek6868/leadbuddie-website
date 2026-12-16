@@ -37,7 +37,11 @@ export type RoCopy = {
   capabilityEyebrow: string
   capabilityTitle: string
   capabilityLede: string
-  capabilities: RoCapability[]
+  capabilities: (RoCapability | {
+    id: 'stock' | 'reports' | 'roles'
+    title: string
+    copy: string
+  })[]
   whatsappEyebrow: string
   whatsappTitle: string
   whatsappLede: string
