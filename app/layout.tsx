@@ -1,3 +1,4 @@
+import { OutsideUae } from '@/components/layout/OutsideUae'
 import type { Metadata } from 'next'
 import { bricolage } from '@/lib/fonts/bricolage'
 import { hindiFont } from '@/lib/fonts/devanagari'
@@ -72,6 +73,7 @@ export const metadata: Metadata = {
 }
 
 function documentLang(pathname: string) {
+  if (pathname === '/uae') return 'en-AE'
   if (pathname === '/ro/ta' || pathname.startsWith('/ro/ta/')) return 'ta'
   if (pathname === '/ro/hi' || pathname.startsWith('/ro/hi/')) return 'hi'
   if (/^\/blog\/[^/]+-hindi$/.test(pathname)) return 'hi'
@@ -181,21 +183,21 @@ export default async function RootLayout({
       <body className="bg-bg-primary text-text-primary">
         <DocumentLang />
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[2147483647] rounded-lg bg-white px-4 py-2 font-semibold text-slate-950 shadow-lg focus:not-sr-only">Skip to content</a>
-        <JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA]} />
+        <OutsideUae><JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, MOBILE_APPLICATION_SCHEMA]} /></OutsideUae>
         <MetaPixel />
         <Analytics />
         <CtaTracker />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <DemoModalProvider>
             <ScrollRevealClient />
-            <Navbar />
+            <OutsideUae><Navbar /></OutsideUae>
             <main id="main-content" className="min-h-screen" tabIndex={-1}>
               {children}
             </main>
-            <Footer />
+            <OutsideUae><Footer /></OutsideUae>
             {/* Persistent "Chat on WhatsApp" bubble. Hides on pages that already end on a
                 WhatsApp action. Renders once, follows the user across navigation. */}
-            <WhatsAppFloatingButton />
+            <OutsideUae><WhatsAppFloatingButton /></OutsideUae>
           </DemoModalProvider>
         </ThemeProvider>
       </body>
