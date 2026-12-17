@@ -1,0 +1,8 @@
+{
+  "ignoreCommand": "git log -1 --format=%s | grep -Fxq 'Merge UAE pilot into main [uae-merge-no-deploy-bb5260b]'",
+  "git": {
+    "deploymentEnabled": {
+      "feature/uae-pilot": false
+    }
+  }
+}

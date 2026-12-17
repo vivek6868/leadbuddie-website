@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
 function langFor(pathname: string) {
+  if (pathname === '/uae') return 'en-AE'
   if (pathname === '/ro/ta' || pathname.startsWith('/ro/ta/')) return 'ta'
   if (pathname === '/ro/hi' || pathname.startsWith('/ro/hi/')) return 'hi'
   if (/^\/blog\/[^/]+-hindi$/.test(pathname)) return 'hi'
