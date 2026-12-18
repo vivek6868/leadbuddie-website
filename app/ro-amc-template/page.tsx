@@ -38,9 +38,13 @@ export default function RoAmcTemplate() {
             </div>
             <p className="mt-4 text-sm leading-relaxed">Works in Microsoft Excel, LibreOffice and Google Sheets (upload the .xlsx to Google Drive). Print the service card on A4; one sheet gives two A5 cards.</p>
           </div>
-          <div className="relative mx-auto w-full max-w-lg">
-            <Image src="/images/ro/amc-card.webp" alt="Two printable service cards on one A4 sheet" width={1350} height={955} unoptimized className="ml-auto w-[90%] rotate-2 rounded-lg bg-white shadow-xl" />
-            <Image src="/images/ro/amc-register.webp" alt="Five example customer rows from the AMC register" width={1160} height={343} unoptimized className="relative -mt-7 w-[93%] -rotate-2 rounded-lg border-4 border-white shadow-xl" />
+          <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 items-center gap-3 sm:block">
+            <a href="/images/ro/amc-card.webp" className="block cursor-zoom-in">
+              <Image src="/images/ro/amc-card.webp" alt="Two printable service cards on one A4 sheet" width={920} height={651} unoptimized preload className="ml-auto w-full rotate-2 rounded-lg bg-white shadow-xl sm:w-[90%]" />
+            </a>
+            <a href="/images/ro/amc-register.webp" className="relative block cursor-zoom-in sm:-mt-7">
+              <Image src="/images/ro/amc-register.webp" alt="Five example customer rows from the AMC register" width={1160} height={343} unoptimized className="w-full -rotate-2 rounded-lg border-4 border-white shadow-xl sm:w-[93%]" />
+            </a>
           </div>
         </div>
       </section>
