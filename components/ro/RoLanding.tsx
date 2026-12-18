@@ -31,7 +31,7 @@ import {
   JobCardMock,
   ServiceDueMock,
 } from '@/components/ro/RoMocks'
-import { RO_PATH, APP_URL, RO_EXCEL_PATH, RO_HI_PATH, RO_LOCALES, RO_PRICING_PATH, RO_TA_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
+import { RO_PATH, APP_URL, RO_EXCEL_PATH, RO_EXCEL_ALTERNATIVE_PATH, RO_REMINDER_APP_PATH, RO_HI_PATH, RO_LOCALES, RO_PRICING_PATH, RO_TA_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import type { RoCopy } from '@/lib/ro/types'
 import { visualsEn, visualsHi, visualsTa } from '@/lib/ro/visuals'
 
@@ -136,6 +136,14 @@ export function RoLanding({
                   className="inline-flex w-full items-center justify-center rounded-full border border-blue-100 bg-white/80 px-5 py-3.5 text-sm font-bold text-text-primary backdrop-blur sm:w-auto transition hover:bg-white/80 sm:w-auto"
                 >
                   {copy.secondaryCta}
+                </Link>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-brand underline underline-offset-4">
+                <Link href={RO_REMINDER_APP_PATH} hrefLang="en-IN">
+                  {localePath === RO_TA_PATH ? 'AMC புதுப்பிப்பு நினைவூட்டல் ஆப்' : 'AMC रिन्यूअल रिमाइंडर ऐप'}
+                </Link>
+                <Link href={RO_EXCEL_ALTERNATIVE_PATH} hrefLang="en-IN">
+                  {localePath === RO_TA_PATH ? 'Excel அல்லது பதிவேட்டுக்கு மாற்று' : 'Excel या रजिस्टर का विकल्प'}
                 </Link>
               </div>
               <CustomerDataTrust compact className="mt-6" />

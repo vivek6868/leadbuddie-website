@@ -1,5 +1,5 @@
 import { CONTACT } from '@/lib/constants'
-import { APP_URL, RO_HI_PATH, RO_TA_PATH } from '@/lib/ro/paths'
+import { APP_URL, RO_EXCEL_ALTERNATIVE_PATH, RO_REMINDER_APP_PATH, RO_HI_PATH, RO_TA_PATH } from '@/lib/ro/paths'
 import { RO_PLANS, formatRoPrice } from '@/lib/ro/pricing'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Droplet, MessageCircle } from 'lucide-react'
@@ -38,6 +38,11 @@ export function RoHero({ lede }: { lede: string }) {
         <div className={styles.help}>
           <CheckCircle2 size={16} aria-hidden /> No card needed
           <a href={chat('Hi, I need free help importing my RO customer Excel file.')} data-cta="whatsapp" data-cta-location="ro-excel">Free setup &amp; Excel upload help ↗</a>
+        </div>
+        <div className={styles.help}>
+          <Link href={RO_EXCEL_ALTERNATIVE_PATH}>Excel/register alternative</Link>
+          <span aria-hidden="true">·</span>
+          <Link href={RO_REMINDER_APP_PATH}>AMC renewal reminder app</Link>
         </div>
       </div>
     </RoJourney>

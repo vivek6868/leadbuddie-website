@@ -20,6 +20,9 @@ export const RO_HREFLANG = {
   'ta-IN': RO_TA_PATH,
   'x-default': RO_PATH,
 } as const
+export const RO_REMINDER_APP_PATH = '/ro/amc-renewal-reminder-app'
+export const RO_EXCEL_ALTERNATIVE_PATH = '/ro/excel-alternative-for-ro-dealers'
+export const SHOP_GUIDES_UPDATED = '2026-12-18'
 export const RO_AMC_PATH = '/ro/amc-renewal-tracking'
 export const RO_DUE_PATH = '/ro/service-due-reminders'
 export const RO_EXCEL_PATH = '/ro/excel-customers'

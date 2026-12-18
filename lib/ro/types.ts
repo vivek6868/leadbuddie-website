@@ -109,6 +109,7 @@ export type GuideBlock =
   | { type: 'downloads' }
 
 export type RoGuideContent = {
+  intro?: string
   path: string
   eyebrow: string
   title: string

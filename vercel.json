@@ -1,5 +1,5 @@
 {
-  "ignoreCommand": "git log -1 --format=%s | grep -Fxq 'Merge UAE pilot into main [uae-merge-no-deploy-bb5260b]'",
+  "ignoreCommand": "git log -1 --format=%s | grep -Fxq -e 'Merge UAE pilot into main [uae-merge-no-deploy-bb5260b]' -e 'Add RO renewal reminder and Excel alternative guides [ro-drafts-5bd20f4]'",
   "git": {
     "deploymentEnabled": {
       "feature/uae-pilot": false

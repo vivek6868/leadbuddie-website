@@ -26,7 +26,7 @@ import { CITY_CHROME } from '@/lib/ro/city-chrome'
 import { CITY_SAMPLES } from '@/lib/ro/city-samples'
 import type { RoCityCopy } from '@/lib/ro/city-types'
 import { cityPath, citySignupUrl, linkedCities, type RoCityEntry } from '@/lib/ro/cities'
-import { RO_AMC_PATH, RO_DUE_PATH, RO_PATH, RO_PRICING_PATH, RO_TA_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
+import { RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_ALTERNATIVE_PATH, RO_REMINDER_APP_PATH, RO_PATH, RO_PRICING_PATH, RO_TA_PATH, SUPPORT_EMAIL } from '@/lib/ro/paths'
 import type { RoCapability } from '@/lib/ro/types'
 import type { RoVisualCopy } from '@/lib/ro/visuals'
 import { visualsEn, visualsTa } from '@/lib/ro/visuals'
@@ -385,6 +385,20 @@ export function RoCityLanding({ city, copy, lang }: { city: RoCityEntry; copy: R
                 {chrome.dueGuide}
               </Link>
             </li>
+            {['chennai', 'madurai', 'tiruppur', 'coimbatore'].includes(city.slug) && (
+              <>
+                <li>
+                  <Link href={RO_REMINDER_APP_PATH} hrefLang="en-IN" className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#1258f6] hover:text-[#1258f6]">
+                    {lang === 'ta' ? 'AMC புதுப்பிப்பு நினைவூட்டல் ஆப்' : 'AMC renewal reminder app'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={RO_EXCEL_ALTERNATIVE_PATH} hrefLang="en-IN" className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:border-[#1258f6] hover:text-[#1258f6]">
+                    {lang === 'ta' ? 'Excel அல்லது பதிவேட்டுக்கு மாற்று' : 'Excel/register alternative'}
+                  </Link>
+                </li>
+              </>
+            )}
           </ul>
           {nearby.length > 0 ? (
             <div className="mt-10">

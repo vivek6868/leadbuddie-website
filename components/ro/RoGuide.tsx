@@ -1,10 +1,11 @@
 import Link from 'next/link'
-import { ArrowRight, Download } from 'lucide-react'
+import { CONTACT } from '@/lib/constants'
+import { ArrowRight, Download, MessageCircle } from 'lucide-react'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { AmcListMock, CustomerListMock, EngineerPhoneMock, ExcelUploadMock, ServiceDueMock } from '@/components/ro/RoMocks'
-import { APP_URL, RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_PATH, RO_PATH, RO_PRICING_PATH, RO_TEMPLATE_CSV, RO_TEMPLATE_XLSX, RO_UPDATED } from '@/lib/ro/paths'
+import { APP_URL, RO_REMINDER_APP_PATH, RO_EXCEL_ALTERNATIVE_PATH, RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_PATH, RO_PATH, RO_PRICING_PATH, RO_TEMPLATE_CSV, RO_TEMPLATE_XLSX, RO_UPDATED } from '@/lib/ro/paths'
 import type { RoGuideContent } from '@/lib/ro/types'
 import { visualsEn } from '@/lib/ro/visuals'
 
@@ -17,7 +18,27 @@ function formatUpdated(iso: string) {
   })
 }
 
-export function RoGuide({ guide }: { guide: RoGuideContent }) {
+const uploadUrl = CONTACT.whatsappUrl + '?text=' + encodeURIComponent(
+  'I want LeadBuddie free trial. I will send my customer Excel/register photo.',
+)
+
+function TrialActions() {
+  return (
+    <div className="mt-6 flex flex-wrap gap-3 text-center text-sm font-extrabold">
+      <a href={RO_PATH} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-white sm:w-auto">
+        Start 30-day free trial
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a href={uploadUrl} data-cta="whatsapp" data-cta-location="ro-guide-upload"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-emerald-900 sm:w-auto">
+        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        WhatsApp your Excel/register photo
+      </a>
+    </div>
+  )
+}
+
+export function RoGuide({ guide, trialActions = false }: { guide: RoGuideContent; trialActions?: boolean }) {
   return (
     <>
       <section className="cloud-hero ro-hero bg-white px-4 pb-14 pt-28 text-text-primary sm:px-6 md:pt-36 lg:px-8">
@@ -26,17 +47,27 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
           <h1 className="mt-4 font-heading text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
             {guide.title}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{guide.description}</p>
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">{guide.intro ?? guide.description}</p>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
             LeadBuddie · {formatUpdated(guide.updated || RO_UPDATED)}
           </p>
-          <a
-            href={APP_URL}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white sm:w-auto"
-          >
-            Sign up and upload your Excel
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          {trialActions ? (
+            <>
+              <TrialActions />
+              <p className="mt-3 text-sm text-slate-600">
+                Free trial on Starter, Growth and Scale. Mini is paid from day one.{' '}
+                <Link href={RO_PRICING_PATH} className="font-bold text-brand underline">See plans and reminder limits</Link>
+              </p>
+            </>
+          ) : (
+            <a
+              href={APP_URL}
+              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white sm:w-auto"
+            >
+              Sign up and upload your Excel
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
           <CustomerDataTrust compact className="mt-6" />
         </div>
       </section>
@@ -51,13 +82,14 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
             ]}
           />
           <div className="mb-10 grid gap-8">
-            {guide.path === RO_AMC_PATH ? <AmcListMock copy={visualsEn} /> : null}
+            {(guide.path === RO_AMC_PATH || guide.path === RO_REMINDER_APP_PATH) ? <AmcListMock copy={visualsEn} /> : null}
             {guide.path === RO_DUE_PATH ? (
               <>
                 <ServiceDueMock copy={visualsEn} />
                 <EngineerPhoneMock copy={visualsEn} tone="light" />
               </>
             ) : null}
+            {guide.path === RO_EXCEL_ALTERNATIVE_PATH ? <CustomerListMock copy={visualsEn} tone="light" /> : null}
             {guide.path === RO_EXCEL_PATH ? (
               <>
                 <CustomerListMock copy={visualsEn} />
@@ -162,19 +194,25 @@ export function RoGuide({ guide }: { guide: RoGuideContent }) {
           <div className="mt-12 rounded-[28px] bg-[#0b2046] p-6 text-white sm:p-8">
             <h2 className="font-heading text-2xl font-extrabold tracking-[-0.04em]">Start with the customer file you have.</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Every new signup gets 1 month of Growth free. Starts from ₹999.{' '}
+              {trialActions
+                ? 'Try Starter, Growth or Scale free for 30 days. Mini has no trial. '
+                : 'Every new signup gets 1 month of Growth free. Starts from ₹999. '}
               <Link href={RO_PRICING_PATH} className="font-bold text-[#a6cfff] underline underline-offset-2">
                 Compare monthly prices
               </Link>
               .
             </p>
-            <a
-              href={APP_URL}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white sm:w-auto"
-            >
-              Sign up and upload your Excel
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            {trialActions ? (
+              <TrialActions />
+            ) : (
+              <a
+                href={APP_URL}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white sm:w-auto"
+              >
+                Sign up and upload your Excel
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
             <CustomerDataTrust tone="dark" className="mt-6" />
           </div>
 
