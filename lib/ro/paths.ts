@@ -50,3 +50,7 @@ export const RO_TEMPLATE_CSV = '/downloads/leadbuddie-ro-customer-template.csv'
 export const RO_TEMPLATE_XLSX = '/downloads/leadbuddie-ro-customer-template.xlsx'
 
 export const RO_UPDATED = '2026-11-22'
+
+export const RO_AMC_TEMPLATE_PATH = '/ro-amc-template'
+export const RO_AMC_REGISTER_XLSX = '/downloads/LeadBuddie-RO-AMC-Service-Register.xlsx'
+export const RO_SERVICE_CARD_PDF = '/downloads/LeadBuddie-RO-Service-Card.pdf'

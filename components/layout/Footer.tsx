@@ -1,3 +1,4 @@
+import { RO_AMC_TEMPLATE_PATH } from '@/lib/ro/paths'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
@@ -30,6 +31,7 @@ const columns = [
   {
     title: 'RO software',
     links: [
+      { name: 'Free RO AMC template', href: RO_AMC_TEMPLATE_PATH },
       { name: 'RO AMC software', href: '/ro/amc-software' },
       { name: 'RO AMC software in Tamil', href: '/ro/ta/amc-software' },
       { name: 'Water purifier service software', href: '/ro/water-purifier-service-software' },
