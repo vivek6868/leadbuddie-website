@@ -1,5 +1,6 @@
 'use client'
 
+import { landingTouch } from '@/lib/analytics/signup-touch'
 import { useState, FormEvent, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from '@/components/ui/Button'
@@ -27,6 +28,7 @@ export function DemoRequestModal({ isOpen, onClose }: DemoRequestModalProps) {
           phone: formData.phone,
           message: formData.message.trim() || undefined,
           subjectType: 'demo',
+          attribution: { src: 'demo', ...landingTouch() },
         }),
       })
       const data = await response.json()

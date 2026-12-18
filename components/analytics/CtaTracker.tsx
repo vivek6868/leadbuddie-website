@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { observeAppLinks } from '@/lib/analytics/signup-touch'
 import { track } from '@vercel/analytics'
 import { anchorLabel, classifyTrackedCta, ctaLocation, pagePath, type CtaEventName, type CtaProps } from '@/lib/analytics/cta'
 
@@ -23,6 +24,7 @@ declare global {
 export function CtaTracker() {
   useEffect(() => {
     ensureVercelQueue()
+    const stopObserving = observeAppLinks()
 
     const onPointer = (event: MouseEvent) => {
       if (!isTrackableClick(event)) return
@@ -44,6 +46,7 @@ export function CtaTracker() {
     document.addEventListener('click', onPointer, true)
     document.addEventListener('auxclick', onPointer, true)
     return () => {
+      stopObserving()
       document.removeEventListener('click', onPointer, true)
       document.removeEventListener('auxclick', onPointer, true)
     }

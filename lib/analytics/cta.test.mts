@@ -169,3 +169,24 @@ function matchesOne(node: FakeNode, selector: string): boolean {
   if (attr) return node.getAttribute(attr[1]) != null
   return node.tag === selector
 }
+
+import { attributedUrl, cleanTouch } from './signup-touch.ts'
+
+test('website links carry campaign and original referral without dropping the Mini plan or fragment', () => {
+  const url = new URL(attributedUrl('https://app.leadbuddie.com/signup?plan=wt_mini&src=pricing_mini#pay','/pricing','hero',
+    { src: 'partner', ref: 'r', utm_source: 'visit', referrer_host: 'example.org', token: 'secret' }))
+  assert.equal(url.hash, '#pay')
+  assert.deepEqual(Object.fromEntries(url.searchParams), {
+    plan: 'wt_mini', src: 'partner', ref: 'r', utm_source: 'visit', referrer_host: 'example.org',
+  })
+})
+test('CTA defaults, explicit links, non-app targets and sanitisation', () => {
+  const app = 'https://app.leadbuddie.com/'
+  assert.equal(attributedUrl(app,'/','hero',{}),app+'?src=hero')
+  assert.equal(attributedUrl(app,'/pricing','mini',{}),app+'?src=pricing_mini')
+  assert.equal(attributedUrl(app+'?src=fixed','/','hero',{}),app+'?src=fixed')
+  for (const url of ['https://app.leadbuddie.com.example.com/',app+'widget.js','https://wa.me/']) {
+    assert.equal(attributedUrl(url,'/','hero',{}),url)
+  }
+  assert.deepEqual(cleanTouch({src:'a'.repeat(100),code:'secret',utm_content:'<>',referrer_host:'https://example.com/private'}),{src:'a'.repeat(64)})
+})
