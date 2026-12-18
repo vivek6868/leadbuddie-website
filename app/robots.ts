@@ -1,3 +1,4 @@
+import { RO_AMC_REGISTER_XLSX, RO_SERVICE_CARD_PDF, RO_AMC_TEMPLATE_PATH } from '@/lib/ro/paths'
 import { MetadataRoute } from 'next'
 import { publishedCityPaths } from '@/lib/ro/city-routes'
 import { SITE_URL } from '@/lib/seo'
@@ -7,6 +8,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: [
+        RO_AMC_TEMPLATE_PATH,
+        RO_AMC_REGISTER_XLSX,
+        RO_SERVICE_CARD_PDF,
         '/',
         '/ro',
         '/ro/pricing',

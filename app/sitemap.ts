@@ -3,6 +3,7 @@ import { blogLanguageAlternates, getAllPosts, getCategories, categoryPath } from
 import { RO_CITIES, cityPath as tnCityPath } from '@/lib/ro/cities'
 import { INDIA_CITIES, cityHreflang, cityPath as indiaCityPath } from '@/lib/ro/india-cities'
 import {
+  RO_AMC_TEMPLATE_PATH,
   AMC_SOFTWARE_HREFLANG,
   RO_AMC_SOFTWARE_PATH,
   RO_AMC_SOFTWARE_TA_PATH,
@@ -104,6 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(RO_EXCEL_ALTERNATIVE_PATH, 0.85, 'monthly', new Date(SHOP_GUIDES_UPDATED)),
     entry('/ro/amc-renewal-tracking', 0.85, 'monthly'),
     entry('/ro/service-due-reminders', 0.85, 'monthly'),
+    entry(RO_AMC_TEMPLATE_PATH, 0.8, 'monthly', new Date('2026-12-18T00:00:00Z')),
     entry('/ro/excel-customers', 0.85, 'monthly'),
     ...RO_CITIES.flatMap((city) => {
       const languages = {
