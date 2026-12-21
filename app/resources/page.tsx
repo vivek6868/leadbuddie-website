@@ -1,8 +1,9 @@
+import { RO_AMC_TEMPLATE_PATH } from '@/lib/ro/paths'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Calculator, BookOpen, MessageCircle, ShieldCheck } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { breadcrumbSchema, collectionPageSchema, pageMetadata, SITE_URL } from '@/lib/seo'
+import { breadcrumbSchema, collectionPageSchema, pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Resources — Guides & Tools for Service Businesses | LeadBuddie',
@@ -14,6 +15,13 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const resources = [
+  {
+    icon: BookOpen,
+    title: 'Free RO AMC Excel sheet and printable service card',
+    description: 'Track service dues, filter changes, AMC renewals and payments. No signup.',
+    href: RO_AMC_TEMPLATE_PATH,
+    cta: 'Download the register and card',
+  },
   {
     icon: BookOpen,
     title: 'Water-treatment operations guides',

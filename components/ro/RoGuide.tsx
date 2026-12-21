@@ -5,7 +5,7 @@ import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import { FAQAccordion } from '@/components/ui/FAQAccordion'
 import { CustomerDataTrust } from '@/components/trust/CustomerDataTrust'
 import { AmcListMock, CustomerListMock, EngineerPhoneMock, ExcelUploadMock, ServiceDueMock } from '@/components/ro/RoMocks'
-import { APP_URL, RO_REMINDER_APP_PATH, RO_EXCEL_ALTERNATIVE_PATH, RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_PATH, RO_PATH, RO_PRICING_PATH, RO_TEMPLATE_CSV, RO_TEMPLATE_XLSX, RO_UPDATED } from '@/lib/ro/paths'
+import { RO_AMC_TEMPLATE_PATH, APP_URL, RO_REMINDER_APP_PATH, RO_EXCEL_ALTERNATIVE_PATH, RO_AMC_PATH, RO_DUE_PATH, RO_EXCEL_PATH, RO_PATH, RO_PRICING_PATH, RO_TEMPLATE_CSV, RO_TEMPLATE_XLSX, RO_UPDATED } from '@/lib/ro/paths'
 import type { RoGuideContent } from '@/lib/ro/types'
 import { visualsEn } from '@/lib/ro/visuals'
 
@@ -151,6 +151,11 @@ export function RoGuide({ guide, trialActions = false }: { guide: RoGuideContent
                       <Download className="h-4 w-4" aria-hidden="true" />
                       Download CSV
                     </a>
+                    {guide.path === RO_EXCEL_PATH && (
+                      <Link className="self-center text-sm font-bold text-brand underline" href={RO_AMC_TEMPLATE_PATH}>
+                        Free RO AMC register and printable service card
+                      </Link>
+                    )}
                   </div>
                 )
               }
