@@ -65,7 +65,8 @@ export default function RefundPolicyPage() {
               <div>
                 <h2 className="text-xl font-bold text-text-primary mb-3">Cancellations</h2>
                 <ul className="list-disc list-inside space-y-2.5 text-text-secondary mb-4 ml-4 leading-relaxed font-medium">
-                  <li>You can cancel your subscription at any time from the Billing page.</li>
+                  <li>Subscriptions paid by UPI AutoPay, e-mandate or saved card renew automatically each billing cycle until cancelled. You are notified before each automatic debit.</li>
+                  <li>You can cancel your subscription at any time from the Billing page. Cancelling stops all future automatic charges.</li>
                   <li>Unless you choose immediate cancellation, the service remains active until the end of the paid billing cycle.</li>
                   <li>No cancellation fees apply.</li>
                 </ul>
